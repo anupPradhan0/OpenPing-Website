@@ -11,3 +11,5 @@ pnpm build   # static site in dist/client
 Deploy `dist/client` to any static host. The "Sign in" links go to `$VITE_APP_URL/login` (default `https://app.openping.in`); set `VITE_APP_URL` at build time if the app lives elsewhere.
 
 Static hosts must serve `/features` from `features.html`, e.g. Caddy `try_files {path} {path}.html`.
+
+PostHog analytics are off by default. To turn them on, set `VITE_POSTHOG_PROJECT_TOKEN` (and `VITE_POSTHOG_HOST` for EU Cloud: `https://eu.i.posthog.com`) at build time. The token is public: it ships in the browser bundle.
