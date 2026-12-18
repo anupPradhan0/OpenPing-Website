@@ -1,0 +1,19 @@
+# OpenPing
+
+> OpenPing is a WhatsApp workspace for businesses using Meta's official WhatsApp Business Cloud API. Teams can send campaigns, follow conversations in a shared inbox, import and manage contacts, create templates and automate keyword replies.
+
+## Features
+
+- Campaigns: send approved templates to contacts selected from a list or uploaded file. Personalize variables, add media headers, schedule sends, pause or resume pending messages, and review or export per-recipient delivery results.
+- Shared inbox: follow WhatsApp conversations live, search by name or number, filter unread conversations, and see delivery status and the 24-hour reply window. Inbox sending and attachments depend on deployment settings.
+- Contacts: import CSV and Excel files with column mapping and phone-number deduplication. Manage custom fields, filter by those fields, and record campaign opt-outs.
+- Templates: build and preview templates, submit them for Meta review, and sync templates, approval status and quality ratings from Meta.
+- Automation: start a WhatsApp flow when an incoming message matches a keyword. Flows can send messages, approved templates and interactive reply buttons.
+- Workspace: connect multiple WhatsApp numbers and use custom roles to govern access to tools and numbers. Resellers can manage client workspaces and use custom branding and domains configured by the platform admin.
+
+## Pages
+
+- [Home](https://openping.in/): product overview and questions
+- [Features](https://openping.in/features): campaigns, inbox, contacts and templates
+- [WhatsApp setup](https://openping.in/developers): connect a WhatsApp Business number and configure Meta webhooks
+- [What’s available](https://openping.in/roadmap): WhatsApp, workspace and reseller tools
