@@ -1,0 +1,16 @@
+import { seo } from "./seo"
+
+// Every page under /docs, in reading order. The sidebar, the sitemap and the prerender list read this.
+// `ee` marks a page about something only the Enterprise Edition has.
+export type DocPage = { slug: string; nav: string; title: string; text: string; ee?: boolean }
+
+export const DOCS: { group: string; pages: DocPage[] }[] = [
+]
+
+export const docPages = () => DOCS.flatMap((g) => g.pages)
+
+// Head tags for one docs page.
+export function docHead(slug: string) {
+  const page = docPages().find((p) => p.slug === slug)!
+  return seo({ path: `/docs/${slug}`, title: `${page.title} | OpenPing docs`, description: page.text })
+}

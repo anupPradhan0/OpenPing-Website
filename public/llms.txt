@@ -17,3 +17,4 @@
 - [Features](https://openping.in/features): campaigns, inbox, contacts and templates
 - [WhatsApp setup](https://openping.in/developers): connect a WhatsApp Business number and configure Meta webhooks
 - [What’s available](https://openping.in/roadmap): WhatsApp, workspace and reseller tools
+- [Documentation](https://openping.in/docs): step-by-step guides for every page of the app

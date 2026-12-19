@@ -10,6 +10,7 @@ const NAV = [
   { to: "/features", label: "Features" },
   { to: "/developers", label: "Setup" },
   { to: "/roadmap", label: "What’s available" },
+  { to: "/docs", label: "Docs" },
 ] as const
 
 export const sitePrimary =
@@ -81,6 +82,7 @@ function SiteFooter() {
         </div>
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-[var(--op-muted)]">Get started</span>
+          <Link to="/docs" className="text-[var(--op-ink)] no-underline hover:underline">Documentation</Link>
           <Link to="/developers" className="text-[var(--op-ink)] no-underline hover:underline">WhatsApp setup</Link>
           <a href={LOGIN_URL} className="text-[var(--op-ink)] no-underline hover:underline">Sign in</a>
         </div>
