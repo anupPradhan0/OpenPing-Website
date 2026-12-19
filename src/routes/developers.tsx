@@ -1,98 +1,171 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { Link, createFileRoute } from "@tanstack/react-router"
 
-import { LOGIN_URL, seo } from "@/lib/seo"
-import { SiteLayout, sitePrimary } from "@/components/site"
+import { docPath } from "@/components/docs"
+import { SiteLayout, siteOutline, sitePrimary } from "@/components/site"
 import { Glyph, ICON, type IconName } from "@/components/site-cards"
+import { REPO_URL, SITE_URL, seo } from "@/lib/seo"
+
+const TITLE = "Open-source AiSensy and Wati alternative | OpenPing"
+const DESCRIPTION =
+  "OpenPing is a free, open-source alternative to AiSensy, Wati and Interakt. Run WhatsApp campaigns, inbox and automation on your own server with Docker."
+
+// Shown on the page and given to search engines, so both always say the same.
+const FAQ: [string, string][] = [
+  [
+    "Is OpenPing a free alternative to AiSensy?",
+    "Yes. The open-source edition has no subscription and no fee per message from us. You pay for your own server, and you pay Meta for WhatsApp messages.",
+  ],
+  [
+    "Do I still pay Meta for messages?",
+    "Yes. Meta charges for WhatsApp Business messages on every platform. With OpenPing you use your own Meta account, so you pay Meta directly.",
+  ],
+  [
+    "Does it use the official WhatsApp API?",
+    "Yes. OpenPing uses Meta’s official WhatsApp Business Cloud API. It does not control WhatsApp Web, and you do not scan a QR code.",
+  ],
+  [
+    "Can I change the code and use it for my business?",
+    "Yes. The code has the Apache 2.0 license. You can use it, change it and host it for commercial work.",
+  ],
+  [
+    "Can I try it without a WhatsApp number?",
+    "You can start it and create your account. To send messages, you must connect a WhatsApp Business number from Meta.",
+  ],
+  [
+    "What is not in the open-source edition?",
+    "It has one owner and one WhatsApp number. Teams with roles, many numbers, CRM pipelines, billing and reseller tools are in the Enterprise Edition.",
+  ],
+]
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "OpenPing",
+      url: `${SITE_URL}/developers`,
+      description: DESCRIPTION,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Linux, macOS, Windows (Docker)",
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "OpenPing",
+      codeRepository: REPO_URL,
+      programmingLanguage: ["Python", "TypeScript"],
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    },
+  ],
+}
 
 export const Route = createFileRoute("/developers")({
   ssr: true,
-  head: () =>
-    seo({
-      path: "/developers",
-      title: "Connect WhatsApp to OpenPing · Setup guide",
-      description:
-        "Connect your WhatsApp Business number, configure Meta webhooks, and sync approved templates in OpenPing.",
-    }),
+  head: () => ({
+    ...seo({ path: "/developers", title: TITLE, description: DESCRIPTION }),
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(STRUCTURED_DATA) }],
+  }),
   component: Developers,
 })
 
-const STEPS: { icon: IconName; title: string; note: string }[] = [
-  { icon: "users", title: "Sign in", note: "Open your OpenPing workspace. If your provider manages WhatsApp for you, they connect your number." },
-  { icon: "key", title: "Add your number", note: "If you manage the connection, enter your Meta credentials in onboarding or WhatsApp accounts." },
-  { icon: "globe", title: "Set up the webhook", note: "Copy the callback URL and verify token OpenPing gives you into your Meta app’s webhook settings." },
-  { icon: "templates", title: "Sync templates", note: "Open Templates and choose Sync with Meta to import templates from your connected account." },
+const STEPS: { title: string; text: string; code: string }[] = [
+  {
+    title: "Get the code",
+    text: "You need Git and Docker with Compose. Nothing else.",
+    code: `git clone https://github.com/openping-in/OpenPing.git
+cd OpenPing`,
+  },
+  {
+    title: "Make your settings file",
+    text: "This copies the example settings and puts in a random secret.",
+    code: `cp api/.env.example api/.env
+SECRET=$(openssl rand -hex 32)
+sed -i.bak "s/change-me.*/$SECRET/" api/.env`,
+  },
+  {
+    title: "Install the web app’s packages",
+    text: "This runs inside Docker, so you do not install Node.js yourself.",
+    code: `docker compose run --rm --no-deps -e CI=true \\
+  frontend pnpm install --frozen-lockfile`,
+  },
+  {
+    title: "Start OpenPing",
+    text: "The first start downloads and builds everything. Later starts are quick.",
+    code: "docker compose up -d --build",
+  },
+  {
+    title: "Open it and create your account",
+    text: "Go to localhost:3000. The first account becomes the owner, and sign-up closes after it.",
+    code: "http://localhost:3000",
+  },
+  {
+    title: "Run the start command once more",
+    text: "Only after the first start. The worker that sends campaigns can stop if it starts before the database is ready. This starts it again.",
+    code: "docker compose up -d",
+  },
 ]
 
-const CREDENTIALS = [
-  ["System user access token", "Use the WhatsApp permissions shown below."],
-  ["WhatsApp Business Account ID", "Find it in the WhatsApp API Setup screen in Meta."],
-  ["Phone number ID", "Use the ID for the number you want to connect."],
-  ["App secret", "Find it in your Meta app’s basic settings."],
+const COMMANDS = [
+  ["docker compose ps", "See what is running"],
+  ["docker compose logs -f api", "Follow the API log"],
+  ["docker compose stop", "Stop it and keep your data"],
+  ["git pull", "Get the newest code. Then do steps 3 and 4 again"],
 ]
 
-const PERMISSIONS = [
-  ["whatsapp_business_management", "Manage WhatsApp Business Account resources such as message templates."],
-  ["whatsapp_business_messaging", "Send WhatsApp messages through the Cloud API."],
+const ADDRESSES = [
+  ["localhost:3000", "The app"],
+  ["localhost:8000/health", "Shows if the API is up"],
+  ["localhost:8233", "Temporal: campaign and automation runs"],
+  ["localhost:15672", "RabbitMQ (openping / openping)"],
 ]
 
-const TOOLS: { icon: IconName; name: string; job: string }[] = [
-  { icon: "campaigns", name: "Campaigns", job: "Send approved templates and track delivery" },
-  { icon: "inbox", name: "Shared inbox", job: "Follow conversations and status updates" },
-  { icon: "templates", name: "Templates", job: "Create, submit and sync templates" },
-  { icon: "flow", name: "Automation", job: "Respond when messages match a keyword" },
+const COMPARE = [
+  ["Source code", "Open, Apache 2.0", "Not public"],
+  ["Where it runs", "Your computer or server", "The vendor’s servers"],
+  ["Platform fee", "None", "Usually a monthly plan"],
+  ["Your contacts and chats", "In your own database", "In the vendor’s database"],
+  ["Change how it works", "Edit the code", "Ask the vendor"],
+  ["WhatsApp connection", "Official Cloud API", "Official API"],
+  ["Servers, updates and backups", "You look after them", "The vendor does it"],
 ]
 
-const WEBHOOK_FIELDS = [
-  "messages",
-  "user_preferences",
-  "message_template_status_update",
-  "message_template_quality_update",
-  "message_template_components_update",
-  "template_category_update",
+const FEATURES: { icon: IconName; title: string; text: string; doc: string }[] = [
+  { icon: "campaigns", title: "Campaigns", text: "Send approved templates to an Excel or CSV list, now or later, with a report for each person.", doc: "send-a-campaign" },
+  { icon: "inbox", title: "Inbox", text: "Read and answer WhatsApp chats live, with the 24-hour reply window shown.", doc: "inbox" },
+  { icon: "flow", title: "Automation", text: "Build keyword flows with buttons, questions, media and templates.", doc: "automation" },
+  { icon: "templates", title: "Templates", text: "Write templates, send them to Meta and keep their status in sync.", doc: "templates" },
+  { icon: "contacts", title: "Contacts", text: "Import big lists, remove doubles and respect STOP replies.", doc: "contacts" },
+  { icon: "code", title: "API", text: "Use access tokens to work with contacts, campaigns and chats from your code.", doc: "api" },
 ]
+
+const STACK = ["Python", "FastAPI", "PostgreSQL", "RabbitMQ", "ClickHouse", "Redis", "Temporal", "React", "TypeScript", "Tailwind CSS"]
 
 const card = "rounded-[24px] border border-[var(--op-line)] bg-[var(--op-card)] p-5 sm:p-6"
-const h2 = "op-display m-0 text-[24px] leading-tight font-semibold tracking-[-0.02em]"
+const h2 = "op-display m-0 text-[26px] leading-tight font-bold tracking-[-0.02em] sm:text-[34px]"
+const lead = "m-0 mt-2 max-w-2xl text-[15px] leading-relaxed text-[var(--op-muted)]"
+const textLink = "font-semibold text-[var(--op-rust)] underline underline-offset-[3px]"
+const chip = "rounded-full bg-[var(--op-card)] px-3 py-1.5 shadow-[0_0_0_1px_var(--op-line)]"
 
-function ConnectionChecklist() {
-  return (
-    <div className="op-ember flex flex-col overflow-hidden rounded-[24px] lg:col-span-6">
-      <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
-        <span className="size-3 rounded-full bg-[#FF7A6E]" />
-        <span className="size-3 rounded-full bg-[#F5C454]" />
-        <span className="size-3 rounded-full bg-[#4ADE80]" />
-        <span className="ml-2 font-mono text-[12px] text-[#D6CCC6]">Meta connection checklist</span>
-      </div>
-      <dl className="m-0 flex-1 px-5 py-5 font-mono text-[13px] leading-[1.9] text-[#F5F0EC] sm:text-[14px]">
-        {CREDENTIALS.map(([label, hint]) => (
-          <div key={label} className="mb-3 last:mb-0">
-            <dt className="text-[#FFB27A]">{label}</dt>
-            <dd className="m-0">{hint}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  )
+function Code({ children }: { children: string }) {
+  return <pre tabIndex={0} className="m-0 overflow-x-auto rounded-2xl bg-[#1C1714] px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-[#F5F0EC]"><code>{children}</code></pre>
 }
 
-function Box({ icon, name, sub, tone = "white" }: { icon: IconName; name: string; sub: string; tone?: "white" | "flame" | "dark" }) {
-  const bg = tone === "flame" ? "op-flame text-white" : tone === "dark" ? "bg-[var(--op-solid)] text-white" : "bg-[var(--op-panel)] text-[var(--op-ink)]"
+function Rows({ rows }: { rows: string[][] }) {
   return (
-    <div className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 ${bg}`}>
-      <Glyph d={ICON[icon]} tone={tone === "white" ? "peach" : "white"} size={34} />
-      <span className="min-w-0">
-        <span className="block text-[14px] font-semibold">{name}</span>
-        <span className={`block text-[12px] ${tone === "white" ? "text-[var(--op-muted)]" : "text-white/75"}`}>{sub}</span>
-      </span>
-    </div>
-  )
-}
-
-function Down() {
-  return (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mx-auto">
-      <path d="M12 5v14M6 13l6 6 6-6" />
-    </svg>
+    <dl className="m-0 mt-3 flex flex-col">
+      {rows.map(([k, v]) => (
+        <div key={k} className="flex flex-col gap-0.5 border-b border-[var(--op-chip)] py-2.5 last:border-b-0">
+          <dt className="font-mono text-[13px] break-words text-[var(--op-ink)]">{k}</dt>
+          <dd className="m-0 text-[13px] text-[var(--op-muted)]">{v}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
@@ -100,130 +173,137 @@ function Developers() {
   return (
     <SiteLayout>
       <section className="grid gap-3 lg:grid-cols-12">
-        <div className="flex flex-col justify-between gap-8 rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10 lg:col-span-6">
-          <span className="w-fit rounded-2xl bg-[var(--op-card)] px-3 py-1.5 text-[12px] font-semibold text-[var(--op-ink-3)] shadow-[0_0_0_1px_var(--op-line)] sm:rounded-full">WhatsApp setup</span>
+        <div className="flex min-w-0 flex-col justify-between gap-8 rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10 lg:col-span-7">
+          <div className="flex flex-wrap gap-2 text-[12px] font-semibold text-[var(--op-ink-3)]">
+            <span className={chip}>Apache 2.0</span>
+            <span className={chip}>Self-hosted</span>
+            <span className={chip}>Official WhatsApp Cloud API</span>
+          </div>
           <div>
-            <h1 className="op-display m-0 text-[40px] leading-[1.04] font-bold tracking-[-0.035em] text-balance min-[400px]:text-[46px] sm:text-[58px]">
-              Connect your <span className="text-[#C2410C]">WhatsApp Business number.</span>
+            <h1 className="op-display m-0 text-[36px] leading-[1.06] font-bold tracking-[-0.035em] text-balance min-[400px]:text-[42px] sm:text-[54px]">
+              The open-source alternative to <span className="text-[#C2410C]">AiSensy, Wati and Interakt.</span>
             </h1>
             <p className="m-0 mt-5 max-w-lg text-[17px] leading-relaxed text-[var(--op-ink-3)]">
-              Connect a number through Meta’s Cloud API to send campaigns, track delivery and receive customer messages in OpenPing.
+              Run WhatsApp campaigns, an inbox and automation on your own server. The code is free, and your data stays with you.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 text-[12px] font-semibold">
-            <span className="rounded-full bg-[var(--op-card)] px-3 py-1.5 shadow-[0_0_0_1px_var(--op-line)]">WhatsApp Business Account</span>
-            <span className="rounded-full bg-[var(--op-card)] px-3 py-1.5 shadow-[0_0_0_1px_var(--op-line)]">Meta Cloud API</span>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className={sitePrimary}>View on GitHub</a>
+            <a href="#run-locally" className={siteOutline}>Run it locally</a>
           </div>
         </div>
-        <ConnectionChecklist />
+        <figure className="m-0 flex min-w-0 flex-col justify-center gap-3 rounded-[24px] border border-[var(--op-line)] bg-[var(--op-card)] p-4 sm:p-5 lg:col-span-5">
+          <img src="/docs/campaigns-list.webp" alt="The OpenPing Campaigns page with totals, statuses and delivery results" width={1600} height={1000} className="h-auto w-full rounded-2xl border border-[var(--op-line)]" />
+          <figcaption className="text-[13px] text-[var(--op-muted)]">WhatsApp campaigns in OpenPing. Every person has a delivery result.</figcaption>
+        </figure>
       </section>
 
-      <section aria-label="Setup steps" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {STEPS.map((s, i) => (
-          <div key={s.title} className={`${card} flex min-w-0 flex-col gap-3`}>
-            <span className="flex items-center justify-between">
-              <Glyph d={ICON[s.icon]} size={38} />
-              <span className={`op-display flex size-9 items-center justify-center rounded-full text-[15px] font-semibold text-white ${i === 3 ? "bg-[#C2410C]" : "bg-[var(--op-solid)]"}`}>{i + 1}</span>
-            </span>
-            <h2 className="m-0 text-[17px] font-semibold">{s.title}</h2>
-            <p className="m-0 text-[14px] leading-relaxed text-[var(--op-muted)]">{s.note}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="grid gap-3 lg:grid-cols-12">
-        <div className={`${card} flex flex-col gap-5 lg:col-span-7`}>
-          <div>
-            <h2 className={h2}>From Meta to OpenPing</h2>
-            <p className="m-0 mt-1.5 text-[14px] text-[var(--op-muted)]">Your connected number brings these tools into your workspace.</p>
-          </div>
-          <div className="grid gap-2">
-            <div className="grid gap-2 sm:grid-cols-2">
-              <Box icon="globe" name="Meta Cloud API" sub="Sends messages, posts webhooks" tone="dark" />
-              <Box icon="phone" name="WhatsApp Business number" sub="The number your customers see" />
-            </div>
-            <Down />
-            <Box icon="code" name="OpenPing workspace" sub="Switch between numbers you can access" tone="flame" />
-            <Down />
-            <div className="grid gap-2 sm:grid-cols-2">
-              {TOOLS.map((s) => <Box key={s.name} icon={s.icon} name={s.name} sub={s.job} />)}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-3 lg:col-span-5">
-          <div className={`${card} flex flex-col gap-3`}>
-            <h2 className={h2}>Access token permissions</h2>
-            <ul className="m-0 flex list-none flex-col p-0">
-              {PERMISSIONS.map(([k, v]) => (
-                <li key={k} className="flex items-center justify-between gap-3 border-b border-[var(--op-chip)] py-2.5 text-[14px] last:border-b-0">
-                  <span className="font-semibold">{k}</span>
-                  <code className="rounded-lg bg-[var(--op-peach-2)] px-2 py-1 font-mono text-[12px] text-[var(--op-rust)]">{v}</code>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className={`${card} flex flex-1 flex-col gap-3`}>
-            <span className="flex items-center gap-3">
-              <Glyph d={ICON.shield} size={38} />
-              <h2 className={h2}>Receiving messages</h2>
-            </span>
-            <p className="m-0 text-[14px] leading-relaxed text-[var(--op-muted)]">
-              In your Meta app’s WhatsApp configuration, use the callback URL and verify token shown in OpenPing.
-              Subscribe to these webhook fields for incoming messages, delivery updates, opt-outs and template changes.
-            </p>
-            <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-              {WEBHOOK_FIELDS.map((f) => (
-                <li key={f} className="rounded-lg bg-[var(--op-peach-2)] px-2 py-1 font-mono text-[11px] text-[var(--op-rust)]">{f}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="grid gap-3 lg:grid-cols-12">
-        <div className={`${card} flex flex-col gap-4 lg:col-span-7`}>
-          <span className="flex items-center gap-3">
-            <Glyph d={ICON.settings} size={38} />
-            <h2 className={h2}>Check your connection</h2>
-          </span>
-          <dl className="m-0 grid gap-2 sm:grid-cols-2">
-            {[
-              ["WhatsApp accounts", "Check that the number you want to use is connected."],
-              ["Number picker", "Select the number you want to work with."],
-              ["Templates", "Sync and check the review status of your templates."],
-              ["Inbox", "Check that an incoming test message appears."],
-            ].map(([k, v]) => (
-              <div key={k} className="rounded-2xl bg-[var(--op-panel)] p-3.5">
-                <dt className="text-[12px] font-semibold text-[var(--op-ink)]">{k}</dt>
-                <dd className="m-0 mt-1 text-[13px] text-[var(--op-muted)]">{v}</dd>
+      <section id="run-locally" className="scroll-mt-24 rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10">
+        <h2 className={h2}>Run OpenPing locally with Docker</h2>
+        <p className={lead}>Six short steps, from nothing to a working app. On Windows, use a WSL 2 terminal.</p>
+        <ol className="m-0 mt-6 grid list-none gap-3 p-0 lg:grid-cols-2">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className={`${card} flex min-w-0 flex-col gap-3`}>
+              <div className="flex items-center gap-3">
+                <span className="op-display flex size-8 flex-none items-center justify-center rounded-full bg-[#C2410C] text-[14px] font-semibold text-white">{i + 1}</span>
+                <h3 className="m-0 text-[17px] font-semibold">{s.title}</h3>
               </div>
-            ))}
-          </dl>
+              <p className="m-0 text-[14px] leading-relaxed text-[var(--op-muted)]">{s.text}</p>
+              <Code>{s.code}</Code>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-3 grid gap-3 lg:grid-cols-3">
+          <div className={`${card} min-w-0`}>
+            <h3 className="m-0 text-[17px] font-semibold">What to do next</h3>
+            <p className="m-0 mt-2 text-[14px] leading-relaxed text-[var(--op-ink-3)]">
+              <Link to={docPath("connect-whatsapp")} className={textLink}>Connect your WhatsApp number</Link>. Meta can send replies and delivery updates only to a public https address, so use a tunnel or a server for that part.
+            </p>
+            <p className="m-0 mt-3 text-[14px] leading-relaxed text-[var(--op-ink-3)]">
+              To answer chats from the Inbox, set <code className="font-mono text-[13px]">INBOX_REPLIES_ENABLED=true</code> in <code className="font-mono text-[13px]">api/.env</code> and run <code className="font-mono text-[13px]">docker compose up -d</code>.
+            </p>
+          </div>
+          <div className={`${card} min-w-0`}>
+            <h3 className="m-0 text-[17px] font-semibold">Addresses on your computer</h3>
+            <Rows rows={ADDRESSES} />
+          </div>
+          <div className={`${card} min-w-0`}>
+            <h3 className="m-0 text-[17px] font-semibold">Useful commands</h3>
+            <Rows rows={COMMANDS} />
+          </div>
         </div>
+        <p className="m-0 mt-4 text-[14px] leading-relaxed text-[var(--op-muted)]">
+          This setup is for trying and developing. Before you put it on the internet, change the example passwords and add https. More in the <Link to={docPath("self-host")} className={textLink}>install guide</Link>.
+        </p>
+      </section>
 
-        <div className="grid gap-3 lg:col-span-5">
-          {[
-            { icon: "users" as IconName, title: "Team permissions", text: "Workspace admins can use custom roles to control tool access and limit which WhatsApp numbers team members can use." },
-            { icon: "globe" as IconName, title: "Provider-managed numbers", text: "For provider-managed workspaces, your reseller connects the number. You can view the connection in your workspace." },
-          ].map((x) => (
-            <div key={x.title} className="op-ember flex flex-col gap-3 rounded-[24px] p-5 sm:p-6">
-              <span className="flex items-center justify-between">
-                <Glyph d={ICON[x.icon]} tone="dark" size={38} />
-              </span>
-              <h2 className="op-display m-0 text-[22px] font-semibold tracking-[-0.02em]">{x.title}</h2>
-              <p className="m-0 text-[14px] leading-relaxed text-[#D6CCC6]">{x.text}</p>
-            </div>
+      <section id="compare" className="scroll-mt-24 rounded-[24px] border border-[var(--op-line)] bg-[var(--op-card)] p-6 sm:p-10">
+        <h2 className={h2}>OpenPing compared with hosted WhatsApp platforms</h2>
+        <p className={lead}>AiSensy, Wati, Interakt, Gallabox and DoubleTick are services you rent. OpenPing is software you can own.</p>
+        <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Comparison table">
+          <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
+            <thead>
+              <tr className="text-[13px] text-[var(--op-muted)]">
+                <th scope="col" className="py-3 pr-4 font-semibold"><span className="sr-only">What</span></th>
+                <th scope="col" className="rounded-t-2xl bg-[var(--op-peach-2)] px-4 py-3 font-semibold text-[var(--op-rust)]">OpenPing open source</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Hosted platforms</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE.map(([what, us, them]) => (
+                <tr key={what} className="border-t border-[var(--op-line)]">
+                  <th scope="row" className="py-3 pr-4 font-semibold">{what}</th>
+                  <td className="bg-[var(--op-peach-2)] px-4 py-3">{us}</td>
+                  <td className="px-4 py-3 text-[var(--op-muted)]">{them}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="m-0 mt-4 max-w-3xl text-[14px] leading-relaxed text-[var(--op-muted)]">
+          A hosted service is the better choice if you do not want to run a server. Plans differ, so check each vendor’s site. The product names belong to their owners, and OpenPing is not connected with them.
+        </p>
+      </section>
+
+      <section className="rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10">
+        <h2 className={h2}>What you get for free</h2>
+        <p className={lead}>All of this is in the open-source repository. See <Link to={docPath("editions")} className={textLink}>what the Enterprise Edition adds</Link>.</p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((f) => (
+            <Link key={f.title} to={docPath(f.doc)} className={`${card} flex flex-col gap-3 text-[var(--op-ink)] no-underline hover:border-[var(--op-line-3)]`}>
+              <Glyph d={ICON[f.icon]} size={38} />
+              <h3 className="m-0 text-[17px] font-semibold">{f.title}</h3>
+              <p className="m-0 text-[14px] leading-relaxed text-[var(--op-muted)]">{f.text}</p>
+            </Link>
           ))}
         </div>
+        <h3 className="m-0 mt-8 text-[15px] font-semibold">Built with</h3>
+        <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0 text-[13px] font-semibold text-[var(--op-ink-3)]">
+          {STACK.map((s) => <li key={s} className={chip}>{s}</li>)}
+        </ul>
       </section>
 
-      <section className="flex flex-col items-stretch gap-5 rounded-[24px] bg-[var(--op-panel)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <section className="rounded-[24px] border border-[var(--op-line)] bg-[var(--op-card)] p-6 sm:p-10">
+        <h2 className={h2}>Common questions</h2>
+        <dl className="m-0 mt-6 grid gap-x-10 gap-y-7 md:grid-cols-2">
+          {FAQ.map(([q, a]) => (
+            <div key={q}>
+              <dt className="text-[16px] font-semibold">{q}</dt>
+              <dd className="m-0 mt-1.5 text-[15px] leading-relaxed text-[var(--op-muted)]">{a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="op-ember flex flex-col items-stretch gap-6 rounded-[24px] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div>
-          <h2 className="op-display m-0 text-[26px] leading-tight font-bold tracking-[-0.02em]">Ready to open your workspace?</h2>
-          <p className="m-0 mt-1.5 text-[14px] text-[var(--op-muted)]">Sign in to see your WhatsApp connection and workspace tools.</p>
+          <h2 className={h2}>Help build it</h2>
+          <p className="m-0 mt-2 max-w-xl text-[15px] leading-relaxed text-[#D6CCC6]">Star the repository, report a bug, or send a pull request. Small fixes are welcome too.</p>
         </div>
-        <a href={LOGIN_URL} className={`${sitePrimary} flex-none`}>Sign in</a>
+        <div className="flex flex-none flex-col gap-3 sm:flex-row">
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--op-card)] px-6 text-[15px] font-semibold text-[var(--op-ink)] no-underline">Open GitHub</a>
+          <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-6 text-[15px] font-semibold text-white no-underline">How to contribute</a>
+        </div>
       </section>
     </SiteLayout>
   )
