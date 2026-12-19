@@ -11,25 +11,32 @@ function Page() {
       <p>The open-source edition is free. If someone else runs OpenPing for you, skip this page.</p>
 
       <H>What you need</H>
-      <ul>
-        <li><a href="https://docs.docker.com/get-docker/" target="_blank" rel="noreferrer">Docker</a> with Compose</li>
-        <li>Node.js 22 and pnpm</li>
-      </ul>
+      <p>Git, and <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noreferrer">Docker</a> with Compose. On Windows, use a WSL 2 terminal.</p>
 
       <H>Start it on your computer</H>
       <ol>
-        <li>Download the code and prepare it:
+        <li>Get the code:
           <pre><code>{`git clone https://github.com/openping-in/OpenPing.git
-cd OpenPing
-cp api/.env.example api/.env
-pnpm --dir frontend install --frozen-lockfile`}</code></pre>
+cd OpenPing`}</code></pre>
         </li>
-        <li>Make a random secret with <code>openssl rand -hex 32</code>. Open <code>api/.env</code> and put it in <code>JWT_SECRET_KEY</code>.</li>
-        <li>Start everything:
+        <li>Make the settings file, with a random secret in it:
+          <pre><code>{`cp api/.env.example api/.env
+SECRET=$(openssl rand -hex 32)
+sed -i.bak "s/change-me.*/$SECRET/" api/.env`}</code></pre>
+        </li>
+        <li>Install the web app’s packages:
+          <pre><code>{`docker compose run --rm --no-deps -e CI=true \\
+  frontend pnpm install --frozen-lockfile`}</code></pre>
+        </li>
+        <li>Start everything. The first time takes a few minutes:
           <pre><code>docker compose up -d --build</code></pre>
         </li>
         <li>Open <code>http://localhost:3000</code> and create the first account. After that, sign-up closes.</li>
+        <li>After the first start, run this once more. The worker that sends campaigns can stop if it starts before the database is ready:
+          <pre><code>docker compose up -d</code></pre>
+        </li>
       </ol>
+      <p>If campaigns stay on Queued, run <code>docker compose ps</code>. The list must show <code>flow-worker</code>.</p>
       <p>Now <D to="connect-whatsapp">connect WhatsApp</D>. To get replies from WhatsApp, your install needs a public <code>https://</code> address.</p>
 
       <H>Useful settings</H>
