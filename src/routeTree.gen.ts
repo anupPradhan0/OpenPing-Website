@@ -20,6 +20,7 @@ import { Route as DocsAutomationRouteImport } from './routes/docs/automation'
 import { Route as DocsAutomationRepliesRouteImport } from './routes/docs/automation-replies'
 import { Route as DocsAutomationStepsRouteImport } from './routes/docs/automation-steps'
 import { Route as DocsAutomationTriggersRouteImport } from './routes/docs/automation-triggers'
+import { Route as DocsBillingRouteImport } from './routes/docs/billing'
 import { Route as DocsCampaignRepliesRouteImport } from './routes/docs/campaign-replies'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
 import { Route as DocsConnectWhatsappRouteImport } from './routes/docs/connect-whatsapp'
@@ -94,6 +95,11 @@ const DocsAutomationStepsRoute = DocsAutomationStepsRouteImport.update({
 const DocsAutomationTriggersRoute = DocsAutomationTriggersRouteImport.update({
   id: '/automation-triggers',
   path: '/automation-triggers',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsBillingRoute = DocsBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsCampaignRepliesRoute = DocsCampaignRepliesRouteImport.update({
@@ -208,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/billing': typeof DocsBillingRoute
   '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
@@ -240,6 +247,7 @@ export interface FileRoutesByTo {
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/billing': typeof DocsBillingRoute
   '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
@@ -274,6 +282,7 @@ export interface FileRoutesById {
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/billing': typeof DocsBillingRoute
   '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
@@ -309,6 +318,7 @@ export interface FileRouteTypes {
     | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
+    | '/docs/billing'
     | '/docs/campaign-replies'
     | '/docs/campaign-report'
     | '/docs/connect-whatsapp'
@@ -341,6 +351,7 @@ export interface FileRouteTypes {
     | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
+    | '/docs/billing'
     | '/docs/campaign-replies'
     | '/docs/campaign-report'
     | '/docs/connect-whatsapp'
@@ -374,6 +385,7 @@ export interface FileRouteTypes {
     | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
+    | '/docs/billing'
     | '/docs/campaign-replies'
     | '/docs/campaign-report'
     | '/docs/connect-whatsapp'
@@ -482,6 +494,13 @@ declare module '@tanstack/react-router' {
       path: '/automation-triggers'
       fullPath: '/docs/automation-triggers'
       preLoaderRoute: typeof DocsAutomationTriggersRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/billing': {
+      id: '/docs/billing'
+      path: '/billing'
+      fullPath: '/docs/billing'
+      preLoaderRoute: typeof DocsBillingRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/campaign-replies': {
@@ -633,6 +652,7 @@ interface DocsRouteChildren {
   DocsAutomationRepliesRoute: typeof DocsAutomationRepliesRoute
   DocsAutomationStepsRoute: typeof DocsAutomationStepsRoute
   DocsAutomationTriggersRoute: typeof DocsAutomationTriggersRoute
+  DocsBillingRoute: typeof DocsBillingRoute
   DocsCampaignRepliesRoute: typeof DocsCampaignRepliesRoute
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
   DocsConnectWhatsappRoute: typeof DocsConnectWhatsappRoute
@@ -662,6 +682,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsAutomationRepliesRoute: DocsAutomationRepliesRoute,
   DocsAutomationStepsRoute: DocsAutomationStepsRoute,
   DocsAutomationTriggersRoute: DocsAutomationTriggersRoute,
+  DocsBillingRoute: DocsBillingRoute,
   DocsCampaignRepliesRoute: DocsCampaignRepliesRoute,
   DocsCampaignReportRoute: DocsCampaignReportRoute,
   DocsConnectWhatsappRoute: DocsConnectWhatsappRoute,
