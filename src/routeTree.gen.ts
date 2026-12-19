@@ -15,6 +15,7 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsWhatIsACampaignRouteImport } from './routes/docs/what-is-a-campaign'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsWhatIsACampaignRoute = DocsWhatIsACampaignRouteImport.update({
+  id: '/what-is-a-campaign',
+  path: '/what-is-a-campaign',
+  getParentRoute: () => DocsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/docs': typeof DocsRouteWithChildren
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/': typeof DocsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/developers': typeof DevelopersRoute
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs': typeof DocsIndexRoute
 }
 export interface FileRoutesById {
@@ -69,13 +77,27 @@ export interface FileRoutesById {
   '/docs': typeof DocsRouteWithChildren
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/': typeof DocsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/developers' | '/docs' | '/features' | '/roadmap' | '/docs/'
+  fullPaths:
+    | '/'
+    | '/developers'
+    | '/docs'
+    | '/features'
+    | '/roadmap'
+    | '/docs/what-is-a-campaign'
+    | '/docs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/developers' | '/features' | '/roadmap' | '/docs'
+  to:
+    | '/'
+    | '/developers'
+    | '/features'
+    | '/roadmap'
+    | '/docs/what-is-a-campaign'
+    | '/docs'
   id:
     | '__root__'
     | '/'
@@ -83,6 +105,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/features'
     | '/roadmap'
+    | '/docs/what-is-a-campaign'
     | '/docs/'
   fileRoutesById: FileRoutesById
 }
@@ -138,14 +161,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/what-is-a-campaign': {
+      id: '/docs/what-is-a-campaign'
+      path: '/what-is-a-campaign'
+      fullPath: '/docs/what-is-a-campaign'
+      preLoaderRoute: typeof DocsWhatIsACampaignRouteImport
+      parentRoute: typeof DocsRoute
+    }
   }
 }
 
 interface DocsRouteChildren {
+  DocsWhatIsACampaignRoute: typeof DocsWhatIsACampaignRoute
   DocsIndexRoute: typeof DocsIndexRoute
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
+  DocsWhatIsACampaignRoute: DocsWhatIsACampaignRoute,
   DocsIndexRoute: DocsIndexRoute,
 }
 

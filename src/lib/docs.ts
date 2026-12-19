@@ -5,6 +5,12 @@ import { seo } from "./seo"
 export type DocPage = { slug: string; nav: string; title: string; text: string; ee?: boolean }
 
 export const DOCS: { group: string; pages: DocPage[] }[] = [
+  {
+    group: "Campaigns",
+    pages: [
+      { slug: "what-is-a-campaign", nav: "What is a campaign", title: "What is a WhatsApp campaign?", text: "One message, sent to many people on WhatsApp, with a report of who got it and who read it." },
+    ],
+  },
 ]
 
 export const docPages = () => DOCS.flatMap((g) => g.pages)
