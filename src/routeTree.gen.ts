@@ -16,6 +16,7 @@ import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
+import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
 import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
 import { Route as DocsWhatIsACampaignRouteImport } from './routes/docs/what-is-a-campaign'
@@ -55,6 +56,11 @@ const DocsCampaignReportRoute = DocsCampaignReportRouteImport.update({
   path: '/campaign-report',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsRetargetRoute = DocsRetargetRouteImport.update({
+  id: '/retarget',
+  path: '/retarget',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsSendACampaignRoute = DocsSendACampaignRouteImport.update({
   id: '/send-a-campaign',
   path: '/send-a-campaign',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/what-is-a-campaign'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/what-is-a-campaign'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/what-is-a-campaign'
@@ -204,6 +216,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCampaignReportRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/retarget': {
+      id: '/docs/retarget'
+      path: '/retarget'
+      fullPath: '/docs/retarget'
+      preLoaderRoute: typeof DocsRetargetRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/send-a-campaign': {
       id: '/docs/send-a-campaign'
       path: '/send-a-campaign'
@@ -230,6 +249,7 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteChildren {
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
+  DocsRetargetRoute: typeof DocsRetargetRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
   DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
   DocsWhatIsACampaignRoute: typeof DocsWhatIsACampaignRoute
@@ -238,6 +258,7 @@ interface DocsRouteChildren {
 
 const DocsRouteChildren: DocsRouteChildren = {
   DocsCampaignReportRoute: DocsCampaignReportRoute,
+  DocsRetargetRoute: DocsRetargetRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,
   DocsSendingLimitsRoute: DocsSendingLimitsRoute,
   DocsWhatIsACampaignRoute: DocsWhatIsACampaignRoute,
