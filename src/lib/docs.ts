@@ -21,6 +21,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
       { slug: "contacts", nav: "Contacts", title: "Contacts", text: "Everyone you can message, in one list." },
       { slug: "import-contacts", nav: "Import contacts", title: "Import contacts from Excel or CSV", text: "Bring a whole list into OpenPing in one go." },
       { slug: "opt-outs", nav: "Opt-outs", title: "Opt-outs and consent", text: "How people stop your campaigns, and how OpenPing respects it." },
+      { slug: "contact-fields", nav: "Contact fields", title: "Contact fields", text: "Keep your own details on every contact, such as plan, city or birthday.", ee: true },
     ],
   },
 ]

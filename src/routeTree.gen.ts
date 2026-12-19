@@ -16,6 +16,7 @@ import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
+import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fields'
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
 import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
@@ -57,6 +58,11 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
 const DocsCampaignReportRoute = DocsCampaignReportRouteImport.update({
   id: '/campaign-report',
   path: '/campaign-report',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsContactFieldsRoute = DocsContactFieldsRouteImport.update({
+  id: '/contact-fields',
+  path: '/contact-fields',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsContactsRoute = DocsContactsRouteImport.update({
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -152,6 +161,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/import-contacts'
     | '/docs/opt-outs'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/import-contacts'
     | '/docs/opt-outs'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/import-contacts'
     | '/docs/opt-outs'
@@ -252,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCampaignReportRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/contact-fields': {
+      id: '/docs/contact-fields'
+      path: '/contact-fields'
+      fullPath: '/docs/contact-fields'
+      preLoaderRoute: typeof DocsContactFieldsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/contacts': {
       id: '/docs/contacts'
       path: '/contacts'
@@ -306,6 +325,7 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteChildren {
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
+  DocsContactFieldsRoute: typeof DocsContactFieldsRoute
   DocsContactsRoute: typeof DocsContactsRoute
   DocsImportContactsRoute: typeof DocsImportContactsRoute
   DocsOptOutsRoute: typeof DocsOptOutsRoute
@@ -318,6 +338,7 @@ interface DocsRouteChildren {
 
 const DocsRouteChildren: DocsRouteChildren = {
   DocsCampaignReportRoute: DocsCampaignReportRoute,
+  DocsContactFieldsRoute: DocsContactFieldsRoute,
   DocsContactsRoute: DocsContactsRoute,
   DocsImportContactsRoute: DocsImportContactsRoute,
   DocsOptOutsRoute: DocsOptOutsRoute,
