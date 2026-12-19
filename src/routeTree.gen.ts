@@ -16,6 +16,7 @@ import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsAutomationRouteImport } from './routes/docs/automation'
+import { Route as DocsAutomationRepliesRouteImport } from './routes/docs/automation-replies'
 import { Route as DocsAutomationStepsRouteImport } from './routes/docs/automation-steps'
 import { Route as DocsAutomationTriggersRouteImport } from './routes/docs/automation-triggers'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
@@ -65,6 +66,11 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
 const DocsAutomationRoute = DocsAutomationRouteImport.update({
   id: '/automation',
   path: '/automation',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAutomationRepliesRoute = DocsAutomationRepliesRouteImport.update({
+  id: '/automation-replies',
+  path: '/automation-replies',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsAutomationStepsRoute = DocsAutomationStepsRouteImport.update({
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/automation': typeof DocsAutomationRoute
+  '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/automation': typeof DocsAutomationRoute
+  '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/automation': typeof DocsAutomationRoute
+  '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/automation'
+    | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
     | '/docs/campaign-report'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/automation'
+    | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
     | '/docs/campaign-report'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/automation'
+    | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
     | '/docs/campaign-report'
@@ -346,6 +358,13 @@ declare module '@tanstack/react-router' {
       path: '/automation'
       fullPath: '/docs/automation'
       preLoaderRoute: typeof DocsAutomationRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/automation-replies': {
+      id: '/docs/automation-replies'
+      path: '/automation-replies'
+      fullPath: '/docs/automation-replies'
+      preLoaderRoute: typeof DocsAutomationRepliesRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/automation-steps': {
@@ -458,6 +477,7 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteChildren {
   DocsAutomationRoute: typeof DocsAutomationRoute
+  DocsAutomationRepliesRoute: typeof DocsAutomationRepliesRoute
   DocsAutomationStepsRoute: typeof DocsAutomationStepsRoute
   DocsAutomationTriggersRoute: typeof DocsAutomationTriggersRoute
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
@@ -478,6 +498,7 @@ interface DocsRouteChildren {
 
 const DocsRouteChildren: DocsRouteChildren = {
   DocsAutomationRoute: DocsAutomationRoute,
+  DocsAutomationRepliesRoute: DocsAutomationRepliesRoute,
   DocsAutomationStepsRoute: DocsAutomationStepsRoute,
   DocsAutomationTriggersRoute: DocsAutomationTriggersRoute,
   DocsCampaignReportRoute: DocsCampaignReportRoute,
