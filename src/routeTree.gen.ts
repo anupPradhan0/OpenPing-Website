@@ -11,8 +11,39 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DevelopersRouteImport } from './routes/developers'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsApiRouteImport } from './routes/docs/api'
+import { Route as DocsAutomationRouteImport } from './routes/docs/automation'
+import { Route as DocsAutomationRepliesRouteImport } from './routes/docs/automation-replies'
+import { Route as DocsAutomationStepsRouteImport } from './routes/docs/automation-steps'
+import { Route as DocsAutomationTriggersRouteImport } from './routes/docs/automation-triggers'
+import { Route as DocsBillingRouteImport } from './routes/docs/billing'
+import { Route as DocsCampaignRepliesRouteImport } from './routes/docs/campaign-replies'
+import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
+import { Route as DocsConnectWhatsappRouteImport } from './routes/docs/connect-whatsapp'
+import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fields'
+import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
+import { Route as DocsCreateATemplateRouteImport } from './routes/docs/create-a-template'
+import { Route as DocsEditionsRouteImport } from './routes/docs/editions'
+import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
+import { Route as DocsInboxRouteImport } from './routes/docs/inbox'
+import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
+import { Route as DocsOverviewRouteImport } from './routes/docs/overview'
+import { Route as DocsPipelinesRouteImport } from './routes/docs/pipelines'
+import { Route as DocsResellersRouteImport } from './routes/docs/resellers'
+import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
+import { Route as DocsSelfHostRouteImport } from './routes/docs/self-host'
+import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
+import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
+import { Route as DocsSettingsRouteImport } from './routes/docs/settings'
+import { Route as DocsTeamRouteImport } from './routes/docs/team'
+import { Route as DocsTemplatesRouteImport } from './routes/docs/templates'
+import { Route as DocsWhatIsACampaignRouteImport } from './routes/docs/what-is-a-campaign'
+import { Route as DocsWhatsappAccountsRouteImport } from './routes/docs/whatsapp-accounts'
+import { Route as DocsWhiteLabelRouteImport } from './routes/docs/white-label'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,6 +53,11 @@ const IndexRoute = IndexRouteImport.update({
 const DevelopersRoute = DevelopersRouteImport.update({
   id: '/developers',
   path: '/developers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeaturesRoute = FeaturesRouteImport.update({
@@ -34,37 +70,385 @@ const RoadmapRoute = RoadmapRouteImport.update({
   path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiRoute = DocsApiRouteImport.update({
+  id: '/api',
+  path: '/api',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAutomationRoute = DocsAutomationRouteImport.update({
+  id: '/automation',
+  path: '/automation',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAutomationRepliesRoute = DocsAutomationRepliesRouteImport.update({
+  id: '/automation-replies',
+  path: '/automation-replies',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAutomationStepsRoute = DocsAutomationStepsRouteImport.update({
+  id: '/automation-steps',
+  path: '/automation-steps',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAutomationTriggersRoute = DocsAutomationTriggersRouteImport.update({
+  id: '/automation-triggers',
+  path: '/automation-triggers',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsBillingRoute = DocsBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsCampaignRepliesRoute = DocsCampaignRepliesRouteImport.update({
+  id: '/campaign-replies',
+  path: '/campaign-replies',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsCampaignReportRoute = DocsCampaignReportRouteImport.update({
+  id: '/campaign-report',
+  path: '/campaign-report',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsConnectWhatsappRoute = DocsConnectWhatsappRouteImport.update({
+  id: '/connect-whatsapp',
+  path: '/connect-whatsapp',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsContactFieldsRoute = DocsContactFieldsRouteImport.update({
+  id: '/contact-fields',
+  path: '/contact-fields',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsContactsRoute = DocsContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsCreateATemplateRoute = DocsCreateATemplateRouteImport.update({
+  id: '/create-a-template',
+  path: '/create-a-template',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsEditionsRoute = DocsEditionsRouteImport.update({
+  id: '/editions',
+  path: '/editions',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsImportContactsRoute = DocsImportContactsRouteImport.update({
+  id: '/import-contacts',
+  path: '/import-contacts',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsInboxRoute = DocsInboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsOptOutsRoute = DocsOptOutsRouteImport.update({
+  id: '/opt-outs',
+  path: '/opt-outs',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsOverviewRoute = DocsOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsPipelinesRoute = DocsPipelinesRouteImport.update({
+  id: '/pipelines',
+  path: '/pipelines',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsResellersRoute = DocsResellersRouteImport.update({
+  id: '/resellers',
+  path: '/resellers',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsRetargetRoute = DocsRetargetRouteImport.update({
+  id: '/retarget',
+  path: '/retarget',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSelfHostRoute = DocsSelfHostRouteImport.update({
+  id: '/self-host',
+  path: '/self-host',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSendACampaignRoute = DocsSendACampaignRouteImport.update({
+  id: '/send-a-campaign',
+  path: '/send-a-campaign',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSendingLimitsRoute = DocsSendingLimitsRouteImport.update({
+  id: '/sending-limits',
+  path: '/sending-limits',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSettingsRoute = DocsSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsTeamRoute = DocsTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsTemplatesRoute = DocsTemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsWhatIsACampaignRoute = DocsWhatIsACampaignRouteImport.update({
+  id: '/what-is-a-campaign',
+  path: '/what-is-a-campaign',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsWhatsappAccountsRoute = DocsWhatsappAccountsRouteImport.update({
+  id: '/whatsapp-accounts',
+  path: '/whatsapp-accounts',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsWhiteLabelRoute = DocsWhiteLabelRouteImport.update({
+  id: '/white-label',
+  path: '/white-label',
+  getParentRoute: () => DocsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/developers': typeof DevelopersRoute
+  '/docs': typeof DocsRouteWithChildren
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/api': typeof DocsApiRoute
+  '/docs/automation': typeof DocsAutomationRoute
+  '/docs/automation-replies': typeof DocsAutomationRepliesRoute
+  '/docs/automation-steps': typeof DocsAutomationStepsRoute
+  '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/billing': typeof DocsBillingRoute
+  '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
+  '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
+  '/docs/contact-fields': typeof DocsContactFieldsRoute
+  '/docs/contacts': typeof DocsContactsRoute
+  '/docs/create-a-template': typeof DocsCreateATemplateRoute
+  '/docs/editions': typeof DocsEditionsRoute
+  '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/inbox': typeof DocsInboxRoute
+  '/docs/opt-outs': typeof DocsOptOutsRoute
+  '/docs/overview': typeof DocsOverviewRoute
+  '/docs/pipelines': typeof DocsPipelinesRoute
+  '/docs/resellers': typeof DocsResellersRoute
+  '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/self-host': typeof DocsSelfHostRoute
+  '/docs/send-a-campaign': typeof DocsSendACampaignRoute
+  '/docs/sending-limits': typeof DocsSendingLimitsRoute
+  '/docs/settings': typeof DocsSettingsRoute
+  '/docs/team': typeof DocsTeamRoute
+  '/docs/templates': typeof DocsTemplatesRoute
+  '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
+  '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
+  '/docs/white-label': typeof DocsWhiteLabelRoute
+  '/docs/': typeof DocsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/developers': typeof DevelopersRoute
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/api': typeof DocsApiRoute
+  '/docs/automation': typeof DocsAutomationRoute
+  '/docs/automation-replies': typeof DocsAutomationRepliesRoute
+  '/docs/automation-steps': typeof DocsAutomationStepsRoute
+  '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/billing': typeof DocsBillingRoute
+  '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
+  '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
+  '/docs/contact-fields': typeof DocsContactFieldsRoute
+  '/docs/contacts': typeof DocsContactsRoute
+  '/docs/create-a-template': typeof DocsCreateATemplateRoute
+  '/docs/editions': typeof DocsEditionsRoute
+  '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/inbox': typeof DocsInboxRoute
+  '/docs/opt-outs': typeof DocsOptOutsRoute
+  '/docs/overview': typeof DocsOverviewRoute
+  '/docs/pipelines': typeof DocsPipelinesRoute
+  '/docs/resellers': typeof DocsResellersRoute
+  '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/self-host': typeof DocsSelfHostRoute
+  '/docs/send-a-campaign': typeof DocsSendACampaignRoute
+  '/docs/sending-limits': typeof DocsSendingLimitsRoute
+  '/docs/settings': typeof DocsSettingsRoute
+  '/docs/team': typeof DocsTeamRoute
+  '/docs/templates': typeof DocsTemplatesRoute
+  '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
+  '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
+  '/docs/white-label': typeof DocsWhiteLabelRoute
+  '/docs': typeof DocsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/developers': typeof DevelopersRoute
+  '/docs': typeof DocsRouteWithChildren
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/api': typeof DocsApiRoute
+  '/docs/automation': typeof DocsAutomationRoute
+  '/docs/automation-replies': typeof DocsAutomationRepliesRoute
+  '/docs/automation-steps': typeof DocsAutomationStepsRoute
+  '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/billing': typeof DocsBillingRoute
+  '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
+  '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
+  '/docs/contact-fields': typeof DocsContactFieldsRoute
+  '/docs/contacts': typeof DocsContactsRoute
+  '/docs/create-a-template': typeof DocsCreateATemplateRoute
+  '/docs/editions': typeof DocsEditionsRoute
+  '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/inbox': typeof DocsInboxRoute
+  '/docs/opt-outs': typeof DocsOptOutsRoute
+  '/docs/overview': typeof DocsOverviewRoute
+  '/docs/pipelines': typeof DocsPipelinesRoute
+  '/docs/resellers': typeof DocsResellersRoute
+  '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/self-host': typeof DocsSelfHostRoute
+  '/docs/send-a-campaign': typeof DocsSendACampaignRoute
+  '/docs/sending-limits': typeof DocsSendingLimitsRoute
+  '/docs/settings': typeof DocsSettingsRoute
+  '/docs/team': typeof DocsTeamRoute
+  '/docs/templates': typeof DocsTemplatesRoute
+  '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
+  '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
+  '/docs/white-label': typeof DocsWhiteLabelRoute
+  '/docs/': typeof DocsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/developers' | '/features' | '/roadmap'
+  fullPaths:
+    | '/'
+    | '/developers'
+    | '/docs'
+    | '/features'
+    | '/roadmap'
+    | '/docs/api'
+    | '/docs/automation'
+    | '/docs/automation-replies'
+    | '/docs/automation-steps'
+    | '/docs/automation-triggers'
+    | '/docs/billing'
+    | '/docs/campaign-replies'
+    | '/docs/campaign-report'
+    | '/docs/connect-whatsapp'
+    | '/docs/contact-fields'
+    | '/docs/contacts'
+    | '/docs/create-a-template'
+    | '/docs/editions'
+    | '/docs/import-contacts'
+    | '/docs/inbox'
+    | '/docs/opt-outs'
+    | '/docs/overview'
+    | '/docs/pipelines'
+    | '/docs/resellers'
+    | '/docs/retarget'
+    | '/docs/self-host'
+    | '/docs/send-a-campaign'
+    | '/docs/sending-limits'
+    | '/docs/settings'
+    | '/docs/team'
+    | '/docs/templates'
+    | '/docs/what-is-a-campaign'
+    | '/docs/whatsapp-accounts'
+    | '/docs/white-label'
+    | '/docs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/developers' | '/features' | '/roadmap'
-  id: '__root__' | '/' | '/developers' | '/features' | '/roadmap'
+  to:
+    | '/'
+    | '/developers'
+    | '/features'
+    | '/roadmap'
+    | '/docs/api'
+    | '/docs/automation'
+    | '/docs/automation-replies'
+    | '/docs/automation-steps'
+    | '/docs/automation-triggers'
+    | '/docs/billing'
+    | '/docs/campaign-replies'
+    | '/docs/campaign-report'
+    | '/docs/connect-whatsapp'
+    | '/docs/contact-fields'
+    | '/docs/contacts'
+    | '/docs/create-a-template'
+    | '/docs/editions'
+    | '/docs/import-contacts'
+    | '/docs/inbox'
+    | '/docs/opt-outs'
+    | '/docs/overview'
+    | '/docs/pipelines'
+    | '/docs/resellers'
+    | '/docs/retarget'
+    | '/docs/self-host'
+    | '/docs/send-a-campaign'
+    | '/docs/sending-limits'
+    | '/docs/settings'
+    | '/docs/team'
+    | '/docs/templates'
+    | '/docs/what-is-a-campaign'
+    | '/docs/whatsapp-accounts'
+    | '/docs/white-label'
+    | '/docs'
+  id:
+    | '__root__'
+    | '/'
+    | '/developers'
+    | '/docs'
+    | '/features'
+    | '/roadmap'
+    | '/docs/api'
+    | '/docs/automation'
+    | '/docs/automation-replies'
+    | '/docs/automation-steps'
+    | '/docs/automation-triggers'
+    | '/docs/billing'
+    | '/docs/campaign-replies'
+    | '/docs/campaign-report'
+    | '/docs/connect-whatsapp'
+    | '/docs/contact-fields'
+    | '/docs/contacts'
+    | '/docs/create-a-template'
+    | '/docs/editions'
+    | '/docs/import-contacts'
+    | '/docs/inbox'
+    | '/docs/opt-outs'
+    | '/docs/overview'
+    | '/docs/pipelines'
+    | '/docs/resellers'
+    | '/docs/retarget'
+    | '/docs/self-host'
+    | '/docs/send-a-campaign'
+    | '/docs/sending-limits'
+    | '/docs/settings'
+    | '/docs/team'
+    | '/docs/templates'
+    | '/docs/what-is-a-campaign'
+    | '/docs/whatsapp-accounts'
+    | '/docs/white-label'
+    | '/docs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DevelopersRoute: typeof DevelopersRoute
+  DocsRoute: typeof DocsRouteWithChildren
   FeaturesRoute: typeof FeaturesRoute
   RoadmapRoute: typeof RoadmapRoute
 }
@@ -85,6 +469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevelopersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/features': {
       id: '/features'
       path: '/features'
@@ -99,12 +490,291 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/': {
+      id: '/docs/'
+      path: '/'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api': {
+      id: '/docs/api'
+      path: '/api'
+      fullPath: '/docs/api'
+      preLoaderRoute: typeof DocsApiRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/automation': {
+      id: '/docs/automation'
+      path: '/automation'
+      fullPath: '/docs/automation'
+      preLoaderRoute: typeof DocsAutomationRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/automation-replies': {
+      id: '/docs/automation-replies'
+      path: '/automation-replies'
+      fullPath: '/docs/automation-replies'
+      preLoaderRoute: typeof DocsAutomationRepliesRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/automation-steps': {
+      id: '/docs/automation-steps'
+      path: '/automation-steps'
+      fullPath: '/docs/automation-steps'
+      preLoaderRoute: typeof DocsAutomationStepsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/automation-triggers': {
+      id: '/docs/automation-triggers'
+      path: '/automation-triggers'
+      fullPath: '/docs/automation-triggers'
+      preLoaderRoute: typeof DocsAutomationTriggersRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/billing': {
+      id: '/docs/billing'
+      path: '/billing'
+      fullPath: '/docs/billing'
+      preLoaderRoute: typeof DocsBillingRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/campaign-replies': {
+      id: '/docs/campaign-replies'
+      path: '/campaign-replies'
+      fullPath: '/docs/campaign-replies'
+      preLoaderRoute: typeof DocsCampaignRepliesRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/campaign-report': {
+      id: '/docs/campaign-report'
+      path: '/campaign-report'
+      fullPath: '/docs/campaign-report'
+      preLoaderRoute: typeof DocsCampaignReportRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/connect-whatsapp': {
+      id: '/docs/connect-whatsapp'
+      path: '/connect-whatsapp'
+      fullPath: '/docs/connect-whatsapp'
+      preLoaderRoute: typeof DocsConnectWhatsappRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/contact-fields': {
+      id: '/docs/contact-fields'
+      path: '/contact-fields'
+      fullPath: '/docs/contact-fields'
+      preLoaderRoute: typeof DocsContactFieldsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/contacts': {
+      id: '/docs/contacts'
+      path: '/contacts'
+      fullPath: '/docs/contacts'
+      preLoaderRoute: typeof DocsContactsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/create-a-template': {
+      id: '/docs/create-a-template'
+      path: '/create-a-template'
+      fullPath: '/docs/create-a-template'
+      preLoaderRoute: typeof DocsCreateATemplateRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/editions': {
+      id: '/docs/editions'
+      path: '/editions'
+      fullPath: '/docs/editions'
+      preLoaderRoute: typeof DocsEditionsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/import-contacts': {
+      id: '/docs/import-contacts'
+      path: '/import-contacts'
+      fullPath: '/docs/import-contacts'
+      preLoaderRoute: typeof DocsImportContactsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/inbox': {
+      id: '/docs/inbox'
+      path: '/inbox'
+      fullPath: '/docs/inbox'
+      preLoaderRoute: typeof DocsInboxRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/opt-outs': {
+      id: '/docs/opt-outs'
+      path: '/opt-outs'
+      fullPath: '/docs/opt-outs'
+      preLoaderRoute: typeof DocsOptOutsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/overview': {
+      id: '/docs/overview'
+      path: '/overview'
+      fullPath: '/docs/overview'
+      preLoaderRoute: typeof DocsOverviewRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/pipelines': {
+      id: '/docs/pipelines'
+      path: '/pipelines'
+      fullPath: '/docs/pipelines'
+      preLoaderRoute: typeof DocsPipelinesRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/resellers': {
+      id: '/docs/resellers'
+      path: '/resellers'
+      fullPath: '/docs/resellers'
+      preLoaderRoute: typeof DocsResellersRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/retarget': {
+      id: '/docs/retarget'
+      path: '/retarget'
+      fullPath: '/docs/retarget'
+      preLoaderRoute: typeof DocsRetargetRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/self-host': {
+      id: '/docs/self-host'
+      path: '/self-host'
+      fullPath: '/docs/self-host'
+      preLoaderRoute: typeof DocsSelfHostRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/send-a-campaign': {
+      id: '/docs/send-a-campaign'
+      path: '/send-a-campaign'
+      fullPath: '/docs/send-a-campaign'
+      preLoaderRoute: typeof DocsSendACampaignRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/sending-limits': {
+      id: '/docs/sending-limits'
+      path: '/sending-limits'
+      fullPath: '/docs/sending-limits'
+      preLoaderRoute: typeof DocsSendingLimitsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/settings': {
+      id: '/docs/settings'
+      path: '/settings'
+      fullPath: '/docs/settings'
+      preLoaderRoute: typeof DocsSettingsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/team': {
+      id: '/docs/team'
+      path: '/team'
+      fullPath: '/docs/team'
+      preLoaderRoute: typeof DocsTeamRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/templates': {
+      id: '/docs/templates'
+      path: '/templates'
+      fullPath: '/docs/templates'
+      preLoaderRoute: typeof DocsTemplatesRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/what-is-a-campaign': {
+      id: '/docs/what-is-a-campaign'
+      path: '/what-is-a-campaign'
+      fullPath: '/docs/what-is-a-campaign'
+      preLoaderRoute: typeof DocsWhatIsACampaignRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/whatsapp-accounts': {
+      id: '/docs/whatsapp-accounts'
+      path: '/whatsapp-accounts'
+      fullPath: '/docs/whatsapp-accounts'
+      preLoaderRoute: typeof DocsWhatsappAccountsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/white-label': {
+      id: '/docs/white-label'
+      path: '/white-label'
+      fullPath: '/docs/white-label'
+      preLoaderRoute: typeof DocsWhiteLabelRouteImport
+      parentRoute: typeof DocsRoute
+    }
   }
 }
+
+interface DocsRouteChildren {
+  DocsApiRoute: typeof DocsApiRoute
+  DocsAutomationRoute: typeof DocsAutomationRoute
+  DocsAutomationRepliesRoute: typeof DocsAutomationRepliesRoute
+  DocsAutomationStepsRoute: typeof DocsAutomationStepsRoute
+  DocsAutomationTriggersRoute: typeof DocsAutomationTriggersRoute
+  DocsBillingRoute: typeof DocsBillingRoute
+  DocsCampaignRepliesRoute: typeof DocsCampaignRepliesRoute
+  DocsCampaignReportRoute: typeof DocsCampaignReportRoute
+  DocsConnectWhatsappRoute: typeof DocsConnectWhatsappRoute
+  DocsContactFieldsRoute: typeof DocsContactFieldsRoute
+  DocsContactsRoute: typeof DocsContactsRoute
+  DocsCreateATemplateRoute: typeof DocsCreateATemplateRoute
+  DocsEditionsRoute: typeof DocsEditionsRoute
+  DocsImportContactsRoute: typeof DocsImportContactsRoute
+  DocsInboxRoute: typeof DocsInboxRoute
+  DocsOptOutsRoute: typeof DocsOptOutsRoute
+  DocsOverviewRoute: typeof DocsOverviewRoute
+  DocsPipelinesRoute: typeof DocsPipelinesRoute
+  DocsResellersRoute: typeof DocsResellersRoute
+  DocsRetargetRoute: typeof DocsRetargetRoute
+  DocsSelfHostRoute: typeof DocsSelfHostRoute
+  DocsSendACampaignRoute: typeof DocsSendACampaignRoute
+  DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
+  DocsSettingsRoute: typeof DocsSettingsRoute
+  DocsTeamRoute: typeof DocsTeamRoute
+  DocsTemplatesRoute: typeof DocsTemplatesRoute
+  DocsWhatIsACampaignRoute: typeof DocsWhatIsACampaignRoute
+  DocsWhatsappAccountsRoute: typeof DocsWhatsappAccountsRoute
+  DocsWhiteLabelRoute: typeof DocsWhiteLabelRoute
+  DocsIndexRoute: typeof DocsIndexRoute
+}
+
+const DocsRouteChildren: DocsRouteChildren = {
+  DocsApiRoute: DocsApiRoute,
+  DocsAutomationRoute: DocsAutomationRoute,
+  DocsAutomationRepliesRoute: DocsAutomationRepliesRoute,
+  DocsAutomationStepsRoute: DocsAutomationStepsRoute,
+  DocsAutomationTriggersRoute: DocsAutomationTriggersRoute,
+  DocsBillingRoute: DocsBillingRoute,
+  DocsCampaignRepliesRoute: DocsCampaignRepliesRoute,
+  DocsCampaignReportRoute: DocsCampaignReportRoute,
+  DocsConnectWhatsappRoute: DocsConnectWhatsappRoute,
+  DocsContactFieldsRoute: DocsContactFieldsRoute,
+  DocsContactsRoute: DocsContactsRoute,
+  DocsCreateATemplateRoute: DocsCreateATemplateRoute,
+  DocsEditionsRoute: DocsEditionsRoute,
+  DocsImportContactsRoute: DocsImportContactsRoute,
+  DocsInboxRoute: DocsInboxRoute,
+  DocsOptOutsRoute: DocsOptOutsRoute,
+  DocsOverviewRoute: DocsOverviewRoute,
+  DocsPipelinesRoute: DocsPipelinesRoute,
+  DocsResellersRoute: DocsResellersRoute,
+  DocsRetargetRoute: DocsRetargetRoute,
+  DocsSelfHostRoute: DocsSelfHostRoute,
+  DocsSendACampaignRoute: DocsSendACampaignRoute,
+  DocsSendingLimitsRoute: DocsSendingLimitsRoute,
+  DocsSettingsRoute: DocsSettingsRoute,
+  DocsTeamRoute: DocsTeamRoute,
+  DocsTemplatesRoute: DocsTemplatesRoute,
+  DocsWhatIsACampaignRoute: DocsWhatIsACampaignRoute,
+  DocsWhatsappAccountsRoute: DocsWhatsappAccountsRoute,
+  DocsWhiteLabelRoute: DocsWhiteLabelRoute,
+  DocsIndexRoute: DocsIndexRoute,
+}
+
+const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DevelopersRoute: DevelopersRoute,
+  DocsRoute: DocsRouteWithChildren,
   FeaturesRoute: FeaturesRoute,
   RoadmapRoute: RoadmapRoute,
 }

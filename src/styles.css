@@ -551,3 +551,32 @@ body:has(.op-app) {
   background: var(--wa-out);
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
+
+/* Documentation text (/docs). */
+.op-docs { font-size: 16px; line-height: 1.7; color: var(--op-ink-2); }
+.op-docs > * { margin: 18px 0 0; }
+.op-docs h2 { margin-top: 44px; font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; color: var(--op-ink); scroll-margin-top: 88px; }
+.op-docs h3 { margin-top: 28px; font-size: 18px; font-weight: 650; color: var(--op-ink); }
+.op-docs :is(strong, dt) { font-weight: 600; color: var(--op-ink); }
+.op-docs a { color: var(--op-rust); text-decoration: underline; text-underline-offset: 3px; }
+.op-docs ul { padding-left: 22px; list-style: disc; }
+.op-docs ol { padding-left: 0; list-style: none; counter-reset: step; }
+.op-docs li { margin-top: 8px; }
+.op-docs ol > li { position: relative; margin-top: 14px; padding-left: 42px; counter-increment: step; }
+.op-docs ol > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 28px; height: 28px; border-radius: 999px;
+  background: var(--op-peach-2); color: var(--op-rust);
+  font-size: 14px; font-weight: 650; line-height: 28px; text-align: center;
+}
+.op-docs figure { margin-top: 24px; }
+.op-docs img { width: 100%; height: auto; border: 1px solid var(--op-line); border-radius: 16px; }
+.op-docs figcaption { margin-top: 8px; font-size: 13px; color: var(--op-muted); }
+.op-docs-note { padding: 14px 18px; border-radius: 16px; background: var(--op-peach-2); font-size: 15px; }
+.op-docs :not(pre) > code { padding: 2px 6px; border-radius: 6px; background: var(--op-chip); font-family: var(--font-geist-mono); font-size: 0.88em; overflow-wrap: anywhere; }
+.op-docs pre { padding: 16px 18px; overflow-x: auto; border-radius: 16px; background: var(--op-panel); border: 1px solid var(--op-line); font-family: var(--font-geist-mono); font-size: 13px; line-height: 1.6; }
+/* Wide tables scroll on their own, not the page. */
+.op-docs table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
+.op-docs :is(th, td) { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--op-line); text-align: left; vertical-align: top; min-width: 110px; }
+.op-docs th { font-size: 13px; font-weight: 600; color: var(--op-muted); }
