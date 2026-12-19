@@ -37,7 +37,7 @@ function SiteHeader() {
         <a href={LOGIN_URL} className="hidden rounded-full px-4 py-2 text-[15px] font-semibold text-[var(--op-ink)] no-underline hover:bg-[var(--op-card)] sm:block">
           Sign in
         </a>
-        <Link to="/developers" className="inline-flex min-h-10 items-center rounded-full bg-[#C2410C] px-3 text-[13px] font-semibold whitespace-nowrap text-white no-underline min-[360px]:px-4 min-[360px]:text-sm">
+        <Link to="/developers" className="hidden min-h-10 items-center rounded-full bg-[#C2410C] px-4 text-sm font-semibold whitespace-nowrap text-white no-underline min-[440px]:inline-flex">
           Connect WhatsApp
         </Link>
         {/* Native disclosure for the phone menu; no JS state needed. */}
