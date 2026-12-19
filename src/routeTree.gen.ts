@@ -15,6 +15,7 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsAutomationRouteImport } from './routes/docs/automation'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
 import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fields'
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
@@ -57,6 +58,11 @@ const RoadmapRoute = RoadmapRouteImport.update({
 const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAutomationRoute = DocsAutomationRouteImport.update({
+  id: '/automation',
+  path: '/automation',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsCampaignReportRoute = DocsCampaignReportRouteImport.update({
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/docs': typeof DocsRouteWithChildren
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/automation': typeof DocsAutomationRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/developers': typeof DevelopersRoute
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/automation': typeof DocsAutomationRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/docs': typeof DocsRouteWithChildren
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/automation': typeof DocsAutomationRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
@@ -196,6 +205,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/features'
     | '/roadmap'
+    | '/docs/automation'
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
     | '/developers'
     | '/features'
     | '/roadmap'
+    | '/docs/automation'
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/features'
     | '/roadmap'
+    | '/docs/automation'
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
@@ -303,6 +315,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/docs/'
       preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/automation': {
+      id: '/docs/automation'
+      path: '/automation'
+      fullPath: '/docs/automation'
+      preLoaderRoute: typeof DocsAutomationRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/campaign-report': {
@@ -400,6 +419,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface DocsRouteChildren {
+  DocsAutomationRoute: typeof DocsAutomationRoute
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
   DocsContactFieldsRoute: typeof DocsContactFieldsRoute
   DocsContactsRoute: typeof DocsContactsRoute
@@ -417,6 +437,7 @@ interface DocsRouteChildren {
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
+  DocsAutomationRoute: DocsAutomationRoute,
   DocsCampaignReportRoute: DocsCampaignReportRoute,
   DocsContactFieldsRoute: DocsContactFieldsRoute,
   DocsContactsRoute: DocsContactsRoute,
