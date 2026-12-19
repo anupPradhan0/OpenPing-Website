@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { Doc, H, Note } from "@/components/docs"
+import { Callout, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/opt-outs")({ ssr: true, head: () => docHead("opt-outs"), component: Page })
@@ -8,29 +8,42 @@ export const Route = createFileRoute("/docs/opt-outs")({ ssr: true, head: () => 
 function Page() {
   return (
     <Doc slug="opt-outs">
-      <H>How a person stops your campaigns</H>
-      <p>The person sends one of these words, and nothing else, to your number: <strong>STOP</strong>, <strong>STOP PROMOTIONS</strong>, <strong>UNSUBSCRIBE</strong> or <strong>OPT OUT</strong>. OpenPing marks them as opted out, and later campaigns skip them.</p>
-      <p>They can come back by sending <strong>START</strong> or <strong>SUBSCRIBE</strong>.</p>
-      <p>You do not have to set this up. It is always on.</p>
-
-      <H>Opt someone out yourself</H>
-      <ol>
-        <li>Open your contacts and find the person.</li>
-        <li>Click <strong>Opt out</strong>. The label changes to <strong>Opted out</strong>.</li>
-        <li>To undo it, click <strong>Opt back in</strong>. Do this only if the person asked for it.</li>
-      </ol>
-      <p>If you opted someone out by hand, they cannot undo it by sending START. Only your team can.</p>
-
-      <H>What the labels mean</H>
-      <table>
-        <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Subscribed</strong></td><td>Gets your campaigns.</td></tr>
-          <tr><td><strong>No marketing</strong></td><td>Stopped marketing messages inside WhatsApp. Marketing campaigns skip them. Other messages, such as order updates, still go.</td></tr>
-          <tr><td><strong>Opted out</strong></td><td>Gets no campaigns at all.</td></tr>
-        </tbody>
-      </table>
-      <Note>Add a footer such as “Reply STOP to opt out” to your marketing templates. It is better to lose one contact than to be blocked or reported.</Note>
+      <InShort>
+        <ul>
+          <li>A person replies <strong>STOP</strong> and your campaigns skip them. You do nothing.</li>
+          <li>You can also opt someone out yourself with one click.</li>
+          <li>Only opt a person back in if they asked for it.</li>
+        </ul>
+      </InShort>
+      <Section title="How people stop your messages">
+        <p>They send one of these, and nothing else: <strong>STOP</strong>, <strong>STOP PROMOTIONS</strong>, <strong>UNSUBSCRIBE</strong> or <strong>OPT OUT</strong>.</p>
+        <p>To come back, they send <strong>START</strong> or <strong>SUBSCRIBE</strong>.</p>
+      </Section>
+      <Section title="Opt someone out yourself">
+        <Steps>
+          <Step title="Find the person">
+            <p>Open your contacts and search for the name or number.</p>
+          </Step>
+          <Step title="Click Opt out">
+            <Shot name="optout-click" />
+          </Step>
+          <Step title="Check the label">
+            <p>It now says <strong>Opted out</strong>. To undo it, click <strong>Opt back in</strong>.</p>
+          </Step>
+        </Steps>
+        <Callout kind="warn">If you opt someone out by hand, they cannot come back by sending START. Only your team can opt them back in.</Callout>
+      </Section>
+      <Section title="What the labels mean">
+        <table>
+          <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Subscribed</strong></td><td>Gets your campaigns</td></tr>
+            <tr><td><strong>No marketing</strong></td><td>Turned off offers inside WhatsApp. Still gets updates, such as orders</td></tr>
+            <tr><td><strong>Opted out</strong></td><td>Gets no campaigns</td></tr>
+          </tbody>
+        </table>
+        <Callout kind="tip">End your offers with “Reply STOP to opt out”. Losing one contact is better than being blocked.</Callout>
+      </Section>
     </Doc>
   )
 }
