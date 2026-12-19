@@ -60,6 +60,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
     group: "Account",
     pages: [
       { slug: "settings", nav: "Settings", title: "Settings", text: "Your profile, your password, your business details and your connection." },
+      { slug: "api", nav: "API", title: "Use OpenPing from your own code", text: "Make a token and call the OpenPing API." },
     ],
   },
 ]

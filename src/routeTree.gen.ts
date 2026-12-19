@@ -15,6 +15,7 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsApiRouteImport } from './routes/docs/api'
 import { Route as DocsAutomationRouteImport } from './routes/docs/automation'
 import { Route as DocsAutomationRepliesRouteImport } from './routes/docs/automation-replies'
 import { Route as DocsAutomationStepsRouteImport } from './routes/docs/automation-steps'
@@ -66,6 +67,11 @@ const RoadmapRoute = RoadmapRouteImport.update({
 const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiRoute = DocsApiRouteImport.update({
+  id: '/api',
+  path: '/api',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsAutomationRoute = DocsAutomationRouteImport.update({
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/docs': typeof DocsRouteWithChildren
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/api': typeof DocsApiRoute
   '/docs/automation': typeof DocsAutomationRoute
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/developers': typeof DevelopersRoute
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/api': typeof DocsApiRoute
   '/docs/automation': typeof DocsAutomationRoute
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
@@ -245,6 +253,7 @@ export interface FileRoutesById {
   '/docs': typeof DocsRouteWithChildren
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
+  '/docs/api': typeof DocsApiRoute
   '/docs/automation': typeof DocsAutomationRoute
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/features'
     | '/roadmap'
+    | '/docs/api'
     | '/docs/automation'
     | '/docs/automation-replies'
     | '/docs/automation-steps'
@@ -306,6 +316,7 @@ export interface FileRouteTypes {
     | '/developers'
     | '/features'
     | '/roadmap'
+    | '/docs/api'
     | '/docs/automation'
     | '/docs/automation-replies'
     | '/docs/automation-steps'
@@ -336,6 +347,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/features'
     | '/roadmap'
+    | '/docs/api'
     | '/docs/automation'
     | '/docs/automation-replies'
     | '/docs/automation-steps'
@@ -411,6 +423,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/docs/'
       preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api': {
+      id: '/docs/api'
+      path: '/api'
+      fullPath: '/docs/api'
+      preLoaderRoute: typeof DocsApiRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/automation': {
@@ -571,6 +590,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface DocsRouteChildren {
+  DocsApiRoute: typeof DocsApiRoute
   DocsAutomationRoute: typeof DocsAutomationRoute
   DocsAutomationRepliesRoute: typeof DocsAutomationRepliesRoute
   DocsAutomationStepsRoute: typeof DocsAutomationStepsRoute
@@ -597,6 +617,7 @@ interface DocsRouteChildren {
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
+  DocsApiRoute: DocsApiRoute,
   DocsAutomationRoute: DocsAutomationRoute,
   DocsAutomationRepliesRoute: DocsAutomationRepliesRoute,
   DocsAutomationStepsRoute: DocsAutomationStepsRoute,
