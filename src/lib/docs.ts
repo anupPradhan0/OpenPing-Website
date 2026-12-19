@@ -75,6 +75,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
     group: "Resellers",
     pages: [
       { slug: "resellers", nav: "Manage clients", title: "Resellers: manage your clients", text: "Give each client their own workspace, and follow how they are doing.", ee: true },
+      { slug: "white-label", nav: "Your own brand", title: "Your own brand and domain", text: "Your clients see your name and logo, on your web address.", ee: true },
     ],
   },
 ]
