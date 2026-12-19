@@ -11,6 +11,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
       { slug: "what-is-a-campaign", nav: "What is a campaign", title: "What is a WhatsApp campaign?", text: "One message, sent to many people on WhatsApp, with a report of who got it and who read it." },
       { slug: "send-a-campaign", nav: "Send a campaign", title: "Send a campaign", text: "Choose the people, pick a template, test it, and send now or later." },
       { slug: "campaign-report", nav: "Read the report", title: "Read the campaign report", text: "See who got the message, who read it, who did not, and why." },
+      { slug: "sending-limits", nav: "Sending limits", title: "Sending limits and failed messages", text: "How many people you can message in a day, and why some messages do not arrive." },
     ],
   },
 ]

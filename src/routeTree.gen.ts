@@ -17,6 +17,7 @@ import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
+import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
 import { Route as DocsWhatIsACampaignRouteImport } from './routes/docs/what-is-a-campaign'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const DocsSendACampaignRoute = DocsSendACampaignRouteImport.update({
   path: '/send-a-campaign',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsSendingLimitsRoute = DocsSendingLimitsRouteImport.update({
+  id: '/sending-limits',
+  path: '/sending-limits',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsWhatIsACampaignRoute = DocsWhatIsACampaignRouteImport.update({
   id: '/what-is-a-campaign',
   path: '/what-is-a-campaign',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
+  '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/': typeof DocsIndexRoute
 }
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
+  '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs': typeof DocsIndexRoute
 }
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
+  '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/': typeof DocsIndexRoute
 }
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/docs/campaign-report'
     | '/docs/send-a-campaign'
+    | '/docs/sending-limits'
     | '/docs/what-is-a-campaign'
     | '/docs/'
   fileRoutesByTo: FileRoutesByTo
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/docs/campaign-report'
     | '/docs/send-a-campaign'
+    | '/docs/sending-limits'
     | '/docs/what-is-a-campaign'
     | '/docs'
   id:
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/docs/campaign-report'
     | '/docs/send-a-campaign'
+    | '/docs/sending-limits'
     | '/docs/what-is-a-campaign'
     | '/docs/'
   fileRoutesById: FileRoutesById
@@ -199,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsSendACampaignRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/sending-limits': {
+      id: '/docs/sending-limits'
+      path: '/sending-limits'
+      fullPath: '/docs/sending-limits'
+      preLoaderRoute: typeof DocsSendingLimitsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/what-is-a-campaign': {
       id: '/docs/what-is-a-campaign'
       path: '/what-is-a-campaign'
@@ -212,6 +231,7 @@ declare module '@tanstack/react-router' {
 interface DocsRouteChildren {
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
+  DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
   DocsWhatIsACampaignRoute: typeof DocsWhatIsACampaignRoute
   DocsIndexRoute: typeof DocsIndexRoute
 }
@@ -219,6 +239,7 @@ interface DocsRouteChildren {
 const DocsRouteChildren: DocsRouteChildren = {
   DocsCampaignReportRoute: DocsCampaignReportRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,
+  DocsSendingLimitsRoute: DocsSendingLimitsRoute,
   DocsWhatIsACampaignRoute: DocsWhatIsACampaignRoute,
   DocsIndexRoute: DocsIndexRoute,
 }
