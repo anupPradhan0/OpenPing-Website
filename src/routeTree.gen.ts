@@ -17,6 +17,7 @@ import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
+import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
 import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
 import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
@@ -62,6 +63,11 @@ const DocsContactsRoute = DocsContactsRouteImport.update({
   path: '/contacts',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsImportContactsRoute = DocsImportContactsRouteImport.update({
+  id: '/import-contacts',
+  path: '/import-contacts',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsRetargetRoute = DocsRetargetRouteImport.update({
   id: '/retarget',
   path: '/retarget',
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contacts': typeof DocsContactsRoute
+  '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contacts': typeof DocsContactsRoute
+  '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contacts': typeof DocsContactsRoute
+  '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/docs/campaign-report'
     | '/docs/contacts'
+    | '/docs/import-contacts'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/docs/campaign-report'
     | '/docs/contacts'
+    | '/docs/import-contacts'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/docs/campaign-report'
     | '/docs/contacts'
+    | '/docs/import-contacts'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -235,6 +247,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsContactsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/import-contacts': {
+      id: '/docs/import-contacts'
+      path: '/import-contacts'
+      fullPath: '/docs/import-contacts'
+      preLoaderRoute: typeof DocsImportContactsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/retarget': {
       id: '/docs/retarget'
       path: '/retarget'
@@ -269,6 +288,7 @@ declare module '@tanstack/react-router' {
 interface DocsRouteChildren {
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
   DocsContactsRoute: typeof DocsContactsRoute
+  DocsImportContactsRoute: typeof DocsImportContactsRoute
   DocsRetargetRoute: typeof DocsRetargetRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
   DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
@@ -279,6 +299,7 @@ interface DocsRouteChildren {
 const DocsRouteChildren: DocsRouteChildren = {
   DocsCampaignReportRoute: DocsCampaignReportRoute,
   DocsContactsRoute: DocsContactsRoute,
+  DocsImportContactsRoute: DocsImportContactsRoute,
   DocsRetargetRoute: DocsRetargetRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,
   DocsSendingLimitsRoute: DocsSendingLimitsRoute,
