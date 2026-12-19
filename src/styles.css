@@ -552,31 +552,89 @@ body:has(.op-app) {
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
-/* Documentation text (/docs). */
+/* Documentation (/docs). */
 .op-docs { font-size: 16px; line-height: 1.7; color: var(--op-ink-2); }
-.op-docs > * { margin: 18px 0 0; }
-.op-docs h2 { margin-top: 44px; font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; color: var(--op-ink); scroll-margin-top: 88px; }
-.op-docs h3 { margin-top: 28px; font-size: 18px; font-weight: 650; color: var(--op-ink); }
-.op-docs :is(strong, dt) { font-weight: 600; color: var(--op-ink); }
-.op-docs a { color: var(--op-rust); text-decoration: underline; text-underline-offset: 3px; }
-.op-docs ul { padding-left: 22px; list-style: disc; }
-.op-docs ol { padding-left: 0; list-style: none; counter-reset: step; }
-.op-docs li { margin-top: 8px; }
-.op-docs ol > li { position: relative; margin-top: 14px; padding-left: 42px; counter-increment: step; }
-.op-docs ol > li::before {
-  content: counter(step);
-  position: absolute; left: 0; top: 0;
-  width: 28px; height: 28px; border-radius: 999px;
-  background: var(--op-peach-2); color: var(--op-rust);
-  font-size: 14px; font-weight: 650; line-height: 28px; text-align: center;
-}
-.op-docs figure { margin-top: 24px; }
-.op-docs img { width: 100%; height: auto; border: 1px solid var(--op-line); border-radius: 16px; }
-.op-docs figcaption { margin-top: 8px; font-size: 13px; color: var(--op-muted); }
-.op-docs-note { padding: 14px 18px; border-radius: 16px; background: var(--op-peach-2); font-size: 15px; }
+.op-docs > * { margin: 16px 0 0; }
+.op-docs h3 { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 650; letter-spacing: -0.01em; color: var(--op-ink); }
+.op-docs > h3 { margin-top: 28px; }
+.op-docs p { margin-bottom: 0; }
+.op-docs strong { font-weight: 650; color: var(--op-ink); }
+.op-docs a { color: var(--op-rust); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.op-docs ul { padding-left: 0; list-style: none; }
+.op-docs ul > li { position: relative; margin-top: 8px; padding-left: 24px; }
+.op-docs ul > li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 8px; height: 8px; border-radius: 999px; background: #E2560F; }
 .op-docs :not(pre) > code { padding: 2px 6px; border-radius: 6px; background: var(--op-chip); font-family: var(--font-geist-mono); font-size: 0.88em; overflow-wrap: anywhere; }
-.op-docs pre { padding: 16px 18px; overflow-x: auto; border-radius: 16px; background: var(--op-panel); border: 1px solid var(--op-line); font-family: var(--font-geist-mono); font-size: 13px; line-height: 1.6; }
+.op-docs pre { margin: 12px 0 0; padding: 16px 18px; overflow-x: auto; border-radius: 16px; background: #1C1714; color: #F5F0EC; font-family: var(--font-geist-mono); font-size: 13px; line-height: 1.7; }
 /* Wide tables scroll on their own, not the page. */
 .op-docs table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
-.op-docs :is(th, td) { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--op-line); text-align: left; vertical-align: top; min-width: 110px; }
+.op-docs :is(th, td) { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--op-line); text-align: left; vertical-align: top; min-width: 120px; }
 .op-docs th { font-size: 13px; font-weight: 600; color: var(--op-muted); }
+.op-docs-dark { color: #EDE4DE; }
+.op-docs-dark :is(strong, a) { color: #FFFFFF; }
+
+/* Steps: a number, a line down to the next one, and the names of buttons drawn like buttons. */
+.op-docs .op-steps { margin-top: 24px; padding: 0; list-style: none; counter-reset: step; }
+.op-steps > li { position: relative; padding: 4px 0 32px 56px; counter-increment: step; }
+.op-steps > li:last-child { padding-bottom: 0; }
+.op-steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0; z-index: 1;
+  width: 36px; height: 36px; border-radius: 999px;
+  background: #C2410C; color: #FFFFFF;
+  font-size: 16px; font-weight: 650; line-height: 36px; text-align: center;
+}
+.op-steps > li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 42px; bottom: 6px; width: 2px; background: var(--op-line); }
+.op-steps > li > :not(h3) { margin-top: 10px; }
+.op-steps > li > :is(p, ul) strong { padding: 2px 8px; border-radius: 8px; background: var(--op-peach-2); color: var(--op-rust); font-size: 0.94em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+@media (max-width: 640px) {
+  .op-steps > li { padding-left: 0; }
+  .op-steps > li > h3 { min-height: 36px; padding: 5px 0 0 48px; }
+  .op-steps > li:not(:last-child)::after { display: none; }
+}
+
+.op-callout { display: flex; gap: 12px; padding: 16px 18px; border-radius: 18px; font-size: 15px; line-height: 1.6; }
+.op-callout svg { flex: none; margin-top: 2px; }
+.op-callout strong:first-child { display: block; }
+.op-callout-tip { background: var(--op-peach-2); }
+.op-callout-tip svg { color: #E2560F; }
+.op-callout-warn { background: var(--op-warn-bg); box-shadow: inset 0 0 0 1px var(--op-warn-line); }
+.op-callout-warn svg { color: var(--op-warn); }
+.op-callout-done { background: var(--op-ok-bg); box-shadow: inset 0 0 0 1px var(--op-ok-line); }
+.op-callout-done svg { color: var(--op-ok); }
+
+/* Screenshots with the parts to click ringed. Positions are percentages, so rings follow the picture at any size. */
+.op-docs figure { margin-top: 20px; }
+.op-docs figcaption { margin-top: 10px; font-size: 13px; color: var(--op-muted); }
+.op-shot { position: relative; display: block; overflow: hidden; border: 1px solid var(--op-line-3); border-radius: 18px; isolation: isolate; }
+.op-shot img { display: block; width: 100%; height: auto; }
+.op-shot-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; background: none; cursor: zoom-in; text-align: left; }
+.op-mark { position: absolute; border: 3px solid #E2560F; border-radius: 12px; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85); }
+.op-mark-only { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 0 0 3000px rgba(28, 20, 15, 0.38); }
+.op-num { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 14px; font-weight: 700; line-height: 1; }
+.op-mark .op-num { position: absolute; left: -18px; top: -18px; box-shadow: 0 0 0 2px #FFFFFF, 0 2px 8px rgba(0, 0, 0, 0.3); }
+.op-hint { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 4px; width: max-content; color: #FFFFFF; font-size: 14px; font-weight: 700; line-height: 1.2; animation: op-nudge 1.4s ease-in-out infinite; }
+.op-hint > span { padding: 6px 12px; border-radius: 999px; background: #C2410C; box-shadow: 0 0 0 2px #FFFFFF; }
+.op-hint svg { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6)); }
+.op-hint-below { top: calc(100% + 10px); }
+.op-hint-above { bottom: calc(100% + 10px); flex-direction: column-reverse; }
+.op-hint-above svg { transform: rotate(180deg); }
+.op-hint-mid { left: 50%; translate: -50%; }
+.op-hint-left { left: 0; align-items: flex-start; }
+.op-hint-right { right: 0; align-items: flex-end; }
+.op-hint-left svg { margin-left: 10px; }
+.op-hint-right svg { margin-right: 10px; }
+@media (max-width: 640px) {
+  .op-mark { border-width: 2px; }
+  .op-mark .op-num { left: -13px; top: -13px; width: 18px; height: 18px; font-size: 11px; }
+  .op-shot:not(.op-shot-big *) .op-hint { font-size: 12px; }
+}
+@keyframes op-nudge { 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .op-hint { animation: none; } }
+.op-docs .op-legend { display: grid; gap: 12px 24px; margin-top: 16px; padding: 0; list-style: none; }
+@media (min-width: 720px) { .op-docs > figure > .op-legend { grid-template-columns: 1fr 1fr; } }
+.op-legend li { display: flex; gap: 12px; font-size: 15px; line-height: 1.55; }
+.op-legend strong { display: block; }
+.op-shot-big { width: min(1500px, 96vw); max-width: none; max-height: 96dvh; margin: auto; padding: 0; overflow: auto; border: 0; background: none; cursor: zoom-out; }
+.op-shot-big::backdrop, .op-search::backdrop { background: rgba(15, 10, 7, 0.72); }
+.op-shot-big > button { position: sticky; top: 8px; z-index: 2; display: block; margin: 0 8px 8px auto; padding: 8px 16px; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1714; font-size: 14px; font-weight: 650; cursor: pointer; }
+.op-search { width: min(680px, 94vw); margin: 10dvh auto auto; padding: 0; overflow: hidden; border: 0; border-radius: 24px; background: var(--op-card); color: var(--op-ink); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
