@@ -16,4 +16,6 @@ PostHog analytics are off by default. To turn them on, set `VITE_POSTHOG_PROJECT
 
 ## Documentation pages
 
-Each page is one file in `src/routes/docs/`. To add one, create the file and add its line to `src/lib/docs.ts`; the sidebar, the sitemap and the prerender list all read from there. Screenshots are 1600 × 1000 WebP files in `public/docs/`. Use made-up people and numbers in them.
+Each page is one file in `src/routes/docs/`. To add one, create the file and add its line to `src/lib/docs.ts`; the sidebar, the sitemap and the prerender list all read from there. Search reads the same page files, so it needs no update.
+
+Pages are built from the parts in `src/components/docs.tsx`: `Section`, `InShort`, `Steps`, `Step`, `Callout` and `Shot`. Screenshots are WebP files in `public/docs/`, cut close to the part that matters. `src/lib/shots.ts` lists each one with the parts to ring, in percent of the picture: one mark gets an arrow, more marks get numbers and a list. Use made-up people and numbers in them.
