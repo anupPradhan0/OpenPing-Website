@@ -67,6 +67,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
     group: "Teams and billing",
     pages: [
       { slug: "team", nav: "Team and roles", title: "Team and roles", text: "Add people, and choose what each of them can see and do.", ee: true },
+      { slug: "whatsapp-accounts", nav: "WhatsApp accounts", title: "Use more than one WhatsApp number", text: "Connect all your numbers, and see if each one works.", ee: true },
     ],
   },
 ]

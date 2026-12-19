@@ -39,6 +39,7 @@ import { Route as DocsSettingsRouteImport } from './routes/docs/settings'
 import { Route as DocsTeamRouteImport } from './routes/docs/team'
 import { Route as DocsTemplatesRouteImport } from './routes/docs/templates'
 import { Route as DocsWhatIsACampaignRouteImport } from './routes/docs/what-is-a-campaign'
+import { Route as DocsWhatsappAccountsRouteImport } from './routes/docs/whatsapp-accounts'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -190,6 +191,11 @@ const DocsWhatIsACampaignRoute = DocsWhatIsACampaignRouteImport.update({
   path: '/what-is-a-campaign',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsWhatsappAccountsRoute = DocsWhatsappAccountsRouteImport.update({
+  id: '/whatsapp-accounts',
+  path: '/whatsapp-accounts',
+  getParentRoute: () => DocsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -221,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/docs/team': typeof DocsTeamRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
+  '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
   '/docs/': typeof DocsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -252,6 +259,7 @@ export interface FileRoutesByTo {
   '/docs/team': typeof DocsTeamRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
+  '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
   '/docs': typeof DocsIndexRoute
 }
 export interface FileRoutesById {
@@ -285,6 +293,7 @@ export interface FileRoutesById {
   '/docs/team': typeof DocsTeamRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
+  '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
   '/docs/': typeof DocsIndexRoute
 }
 export interface FileRouteTypes {
@@ -319,6 +328,7 @@ export interface FileRouteTypes {
     | '/docs/team'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
+    | '/docs/whatsapp-accounts'
     | '/docs/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -350,6 +360,7 @@ export interface FileRouteTypes {
     | '/docs/team'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
+    | '/docs/whatsapp-accounts'
     | '/docs'
   id:
     | '__root__'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/docs/team'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
+    | '/docs/whatsapp-accounts'
     | '/docs/'
   fileRoutesById: FileRoutesById
 }
@@ -605,6 +617,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsWhatIsACampaignRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/whatsapp-accounts': {
+      id: '/docs/whatsapp-accounts'
+      path: '/whatsapp-accounts'
+      fullPath: '/docs/whatsapp-accounts'
+      preLoaderRoute: typeof DocsWhatsappAccountsRouteImport
+      parentRoute: typeof DocsRoute
+    }
   }
 }
 
@@ -633,6 +652,7 @@ interface DocsRouteChildren {
   DocsTeamRoute: typeof DocsTeamRoute
   DocsTemplatesRoute: typeof DocsTemplatesRoute
   DocsWhatIsACampaignRoute: typeof DocsWhatIsACampaignRoute
+  DocsWhatsappAccountsRoute: typeof DocsWhatsappAccountsRoute
   DocsIndexRoute: typeof DocsIndexRoute
 }
 
@@ -661,6 +681,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsTeamRoute: DocsTeamRoute,
   DocsTemplatesRoute: DocsTemplatesRoute,
   DocsWhatIsACampaignRoute: DocsWhatIsACampaignRoute,
+  DocsWhatsappAccountsRoute: DocsWhatsappAccountsRoute,
   DocsIndexRoute: DocsIndexRoute,
 }
 
