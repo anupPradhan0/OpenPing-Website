@@ -34,6 +34,7 @@ import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
 import { Route as DocsSelfHostRouteImport } from './routes/docs/self-host'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
 import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
+import { Route as DocsSettingsRouteImport } from './routes/docs/settings'
 import { Route as DocsTemplatesRouteImport } from './routes/docs/templates'
 import { Route as DocsWhatIsACampaignRouteImport } from './routes/docs/what-is-a-campaign'
 
@@ -162,6 +163,11 @@ const DocsSendingLimitsRoute = DocsSendingLimitsRouteImport.update({
   path: '/sending-limits',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsSettingsRoute = DocsSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsTemplatesRoute = DocsTemplatesRouteImport.update({
   id: '/templates',
   path: '/templates',
@@ -198,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
+  '/docs/settings': typeof DocsSettingsRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/': typeof DocsIndexRoute
@@ -226,6 +233,7 @@ export interface FileRoutesByTo {
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
+  '/docs/settings': typeof DocsSettingsRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs': typeof DocsIndexRoute
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
+  '/docs/settings': typeof DocsSettingsRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/': typeof DocsIndexRoute
@@ -287,6 +296,7 @@ export interface FileRouteTypes {
     | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
+    | '/docs/settings'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
     | '/docs/'
@@ -315,6 +325,7 @@ export interface FileRouteTypes {
     | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
+    | '/docs/settings'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
     | '/docs'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
+    | '/docs/settings'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
     | '/docs/'
@@ -534,6 +546,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsSendingLimitsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/settings': {
+      id: '/docs/settings'
+      path: '/settings'
+      fullPath: '/docs/settings'
+      preLoaderRoute: typeof DocsSettingsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/templates': {
       id: '/docs/templates'
       path: '/templates'
@@ -571,6 +590,7 @@ interface DocsRouteChildren {
   DocsSelfHostRoute: typeof DocsSelfHostRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
   DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
+  DocsSettingsRoute: typeof DocsSettingsRoute
   DocsTemplatesRoute: typeof DocsTemplatesRoute
   DocsWhatIsACampaignRoute: typeof DocsWhatIsACampaignRoute
   DocsIndexRoute: typeof DocsIndexRoute
@@ -596,6 +616,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsSelfHostRoute: DocsSelfHostRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,
   DocsSendingLimitsRoute: DocsSendingLimitsRoute,
+  DocsSettingsRoute: DocsSettingsRoute,
   DocsTemplatesRoute: DocsTemplatesRoute,
   DocsWhatIsACampaignRoute: DocsWhatIsACampaignRoute,
   DocsIndexRoute: DocsIndexRoute,

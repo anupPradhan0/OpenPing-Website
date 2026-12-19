@@ -56,6 +56,12 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
       { slug: "campaign-replies", nav: "Campaign replies to leads", title: "Turn campaign replies into leads", text: "Answer everyone who replies to a campaign, and put them on your sales board.", ee: true },
     ],
   },
+  {
+    group: "Account",
+    pages: [
+      { slug: "settings", nav: "Settings", title: "Settings", text: "Your profile, your password, your business details and your connection." },
+    ],
+  },
 ]
 
 export const docPages = () => DOCS.flatMap((g) => g.pages)
