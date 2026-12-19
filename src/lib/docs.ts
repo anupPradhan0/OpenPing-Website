@@ -9,6 +9,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
     group: "Campaigns",
     pages: [
       { slug: "what-is-a-campaign", nav: "What is a campaign", title: "What is a WhatsApp campaign?", text: "One message, sent to many people on WhatsApp, with a report of who got it and who read it." },
+      { slug: "send-a-campaign", nav: "Send a campaign", title: "Send a campaign", text: "Choose the people, pick a template, test it, and send now or later." },
     ],
   },
 ]
