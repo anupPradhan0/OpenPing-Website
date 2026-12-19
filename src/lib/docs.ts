@@ -1,21 +1,26 @@
+import type { IconName } from "@/components/site-cards"
+
 import { seo } from "./seo"
 
 // Every page under /docs, in reading order. The sidebar, the sitemap and the prerender list read this.
 // `ee` marks a page about something only the Enterprise Edition has.
 export type DocPage = { slug: string; nav: string; title: string; text: string; ee?: boolean }
 
-export const DOCS: { group: string; pages: DocPage[] }[] = [
+export const DOCS: { group: string; icon: IconName; pages: DocPage[] }[] = [
   {
     group: "Start here",
+    icon: "bolt",
     pages: [
-      { slug: "self-host", nav: "Install it yourself", title: "Install the open-source edition", text: "Run OpenPing on your own computer or server." },
+      { slug: "first-campaign", nav: "Your first campaign", title: "Your first campaign, from zero", text: "The whole way in seven steps. Start here if you are new." },
       { slug: "connect-whatsapp", nav: "Connect WhatsApp", title: "Connect your WhatsApp number", text: "Link your own WhatsApp Business number, so messages go out from your business." },
       { slug: "overview", nav: "Overview page", title: "The Overview page", text: "Your first page after sign-in: what was sent, what is next, and who waits for an answer." },
       { slug: "editions", nav: "Compare editions", title: "Open source or Enterprise Edition?", text: "What both editions have, and what only the Enterprise Edition has." },
+      { slug: "self-host", nav: "Install it yourself", title: "Install the open-source edition", text: "Run OpenPing on your own computer or server." },
     ],
   },
   {
     group: "Campaigns",
+    icon: "campaigns",
     pages: [
       { slug: "what-is-a-campaign", nav: "What is a campaign", title: "What is a WhatsApp campaign?", text: "One message, sent to many people on WhatsApp, with a report of who got it and who read it." },
       { slug: "send-a-campaign", nav: "Send a campaign", title: "Send a campaign", text: "Choose the people, pick a template, test it, and send now or later." },
@@ -26,6 +31,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
   },
   {
     group: "Contacts and CRM",
+    icon: "contacts",
     pages: [
       { slug: "contacts", nav: "Contacts", title: "Contacts", text: "Everyone you can message, in one list." },
       { slug: "import-contacts", nav: "Import contacts", title: "Import contacts from Excel or CSV", text: "Bring a whole list into OpenPing in one go." },
@@ -36,6 +42,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
   },
   {
     group: "Templates",
+    icon: "templates",
     pages: [
       { slug: "templates", nav: "Templates", title: "Message templates", text: "Messages that Meta has approved, so you can send them at any time." },
       { slug: "create-a-template", nav: "Create a template", title: "Create a template", text: "Write a message and send it to Meta for approval." },
@@ -43,12 +50,14 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
   },
   {
     group: "Inbox",
+    icon: "inbox",
     pages: [
       { slug: "inbox", nav: "Inbox", title: "The shared inbox", text: "Read and answer every WhatsApp chat in one place." },
     ],
   },
   {
     group: "Automation",
+    icon: "flow",
     pages: [
       { slug: "automation", nav: "Build a flow", title: "Build your first automation", text: "A flow answers people for you when they write a certain word." },
       { slug: "automation-triggers", nav: "What starts a flow", title: "What starts a flow", text: "Choose the words or the event that make a flow run." },
@@ -59,6 +68,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
   },
   {
     group: "Account",
+    icon: "settings",
     pages: [
       { slug: "settings", nav: "Settings", title: "Settings", text: "Your profile, your password, your business details and your connection." },
       { slug: "api", nav: "API", title: "Use OpenPing from your own code", text: "Make a token and call the OpenPing API." },
@@ -66,6 +76,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
   },
   {
     group: "Teams and billing",
+    icon: "users",
     pages: [
       { slug: "team", nav: "Team and roles", title: "Team and roles", text: "Add people, and choose what each of them can see and do.", ee: true },
       { slug: "whatsapp-accounts", nav: "WhatsApp accounts", title: "Use more than one WhatsApp number", text: "Connect all your numbers, and see if each one works.", ee: true },
@@ -74,9 +85,18 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
   },
   {
     group: "Resellers",
+    icon: "layers",
     pages: [
       { slug: "resellers", nav: "Manage clients", title: "Resellers: manage your clients", text: "Give each client their own workspace, and follow how they are doing.", ee: true },
       { slug: "white-label", nav: "Your own brand", title: "Your own brand and domain", text: "Your clients see your name and logo, on your web address.", ee: true },
+    ],
+  },
+  {
+    group: "Help",
+    icon: "search",
+    pages: [
+      { slug: "fix-a-problem", nav: "Fix a problem", title: "Fix a problem", text: "Something does not work? Find it here, and see what to do." },
+      { slug: "words", nav: "What words mean", title: "What the words mean", text: "Template, webhook, token and other words, in plain English." },
     ],
   },
 ]
