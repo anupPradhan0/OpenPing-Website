@@ -253,7 +253,7 @@ function Features() {
               Send campaigns, follow conversations, manage contacts and submit message templates for Meta approval.
             </p>
           </div>
-          <Link to="/developers" className={`${sitePrimary} w-full sm:w-fit`}>Connect WhatsApp</Link>
+          <Link to="/docs/connect-whatsapp" className={`${sitePrimary} w-full sm:w-fit`}>Connect WhatsApp</Link>
         </div>
         <nav aria-label="Jump to a feature" className="grid grid-cols-2 gap-3 lg:col-span-6">
           {AREAS.map((a, i) => <JumpTile key={a.id} area={a} i={i} />)}
