@@ -28,6 +28,7 @@ import { Route as DocsCreateATemplateRouteImport } from './routes/docs/create-a-
 import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
 import { Route as DocsInboxRouteImport } from './routes/docs/inbox'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
+import { Route as DocsOverviewRouteImport } from './routes/docs/overview'
 import { Route as DocsPipelinesRouteImport } from './routes/docs/pipelines'
 import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
 import { Route as DocsSelfHostRouteImport } from './routes/docs/self-host'
@@ -131,6 +132,11 @@ const DocsOptOutsRoute = DocsOptOutsRouteImport.update({
   path: '/opt-outs',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsOverviewRoute = DocsOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsPipelinesRoute = DocsPipelinesRouteImport.update({
   id: '/pipelines',
   path: '/pipelines',
@@ -186,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
+  '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/self-host': typeof DocsSelfHostRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
+  '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/self-host': typeof DocsSelfHostRoute
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
+  '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/self-host': typeof DocsSelfHostRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
+    | '/docs/overview'
     | '/docs/pipelines'
     | '/docs/retarget'
     | '/docs/self-host'
@@ -299,6 +309,7 @@ export interface FileRouteTypes {
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
+    | '/docs/overview'
     | '/docs/pipelines'
     | '/docs/retarget'
     | '/docs/self-host'
@@ -327,6 +338,7 @@ export interface FileRouteTypes {
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
+    | '/docs/overview'
     | '/docs/pipelines'
     | '/docs/retarget'
     | '/docs/self-host'
@@ -480,6 +492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsOptOutsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/overview': {
+      id: '/docs/overview'
+      path: '/overview'
+      fullPath: '/docs/overview'
+      preLoaderRoute: typeof DocsOverviewRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/pipelines': {
       id: '/docs/pipelines'
       path: '/pipelines'
@@ -546,6 +565,7 @@ interface DocsRouteChildren {
   DocsImportContactsRoute: typeof DocsImportContactsRoute
   DocsInboxRoute: typeof DocsInboxRoute
   DocsOptOutsRoute: typeof DocsOptOutsRoute
+  DocsOverviewRoute: typeof DocsOverviewRoute
   DocsPipelinesRoute: typeof DocsPipelinesRoute
   DocsRetargetRoute: typeof DocsRetargetRoute
   DocsSelfHostRoute: typeof DocsSelfHostRoute
@@ -570,6 +590,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsImportContactsRoute: DocsImportContactsRoute,
   DocsInboxRoute: DocsInboxRoute,
   DocsOptOutsRoute: DocsOptOutsRoute,
+  DocsOverviewRoute: DocsOverviewRoute,
   DocsPipelinesRoute: DocsPipelinesRoute,
   DocsRetargetRoute: DocsRetargetRoute,
   DocsSelfHostRoute: DocsSelfHostRoute,

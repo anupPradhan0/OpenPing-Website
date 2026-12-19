@@ -10,6 +10,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
     pages: [
       { slug: "self-host", nav: "Install it yourself", title: "Install the open-source edition", text: "Run OpenPing on your own computer or server." },
       { slug: "connect-whatsapp", nav: "Connect WhatsApp", title: "Connect your WhatsApp number", text: "Link your own WhatsApp Business number, so messages go out from your business." },
+      { slug: "overview", nav: "Overview page", title: "The Overview page", text: "Your first page after sign-in: what was sent, what is next, and who waits for an answer." },
     ],
   },
   {
