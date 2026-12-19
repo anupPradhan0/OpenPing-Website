@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { Doc, H, Shot } from "@/components/docs"
+import { Callout, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/automation-replies")({ ssr: true, head: () => docHead("automation-replies"), component: Page })
@@ -8,45 +8,58 @@ export const Route = createFileRoute("/docs/automation-replies")({ ssr: true, he
 function Page() {
   return (
     <Doc slug="automation-replies">
-      <H>What happens after a step</H>
-      <p>Click a step and scroll to <strong>Next step</strong> on the right.</p>
-      <table>
-        <thead><tr><th>Choice</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Right away</strong></td><td>Goes on as soon as the message is sent.</td></tr>
-          <tr><td><strong>After a pause</strong></td><td>Waits from 1 minute to 30 days, then goes on.</td></tr>
-          <tr><td><strong>When they reply</strong></td><td>Waits for an answer. Only for steps that ask something.</td></tr>
-        </tbody>
-      </table>
-
-      <H>A path for each answer</H>
-      <p>With <strong>When they reply</strong>, the step has a dot for each path. Click a dot to add what comes next, or drag it to another step.</p>
-      <Shot name="automation-buttons" alt="Reply buttons: Home and Office each have their own path." />
-      <ul>
-        <li><strong>Each button or choice:</strong> the person tapped it.</li>
-        <li><strong>Something else:</strong> the person typed something different.</li>
-        <li><strong>No answer:</strong> they did not reply in time. Choose 30 minutes, 1, 4 or 23 hours.</li>
-        <li><strong>Couldn’t send:</strong> the message did not go out.</li>
-      </ul>
-      <p>A path with nothing on it just ends there.</p>
-
-      <H>Use a person’s name</H>
-      <ol>
-        <li>Click a step with a message.</li>
-        <li>Click <strong>Insert variable</strong> and choose, for example, <strong>First name</strong>.</li>
-        <li>Choose a word to use when the name is missing, such as “there”.</li>
-      </ol>
-      <p>It appears as <code>{"{{contact.first_name|there}}"}</code>. Priya gets “Hi Priya”. Someone without a name gets “Hi there”.</p>
-
-      <H>Use their answer later</H>
-      <ol>
-        <li>In a step that asks something, find <strong>Save the answer</strong> and type a name, such as <code>team_size</code>.</li>
-        <li>In a later step, click <strong>Insert variable</strong> and choose it.</li>
-      </ol>
-      <p>The answer is kept only while this flow runs for this person.</p>
-
-      <H>If the 24 hours are over</H>
-      <p>After a long pause, WhatsApp may not allow a normal message. Open <strong>More settings</strong> in the step and choose: send a template, skip the step, or take the Couldn’t send path.</p>
+      <InShort>
+        <ul>
+          <li>Give each button its own path, so people get the right answer.</li>
+          <li>Use <strong>No answer</strong> to write to people who go quiet.</li>
+          <li>Put the person’s name in the message. It feels more friendly.</li>
+        </ul>
+      </InShort>
+      <Section title="Give each answer its own path">
+        <Steps>
+          <Step title="Add Reply buttons">
+            <p>Choose it in the list on the left, under <strong>Ask a question</strong>. Write your question and the names of the buttons.</p>
+            <Shot name="paths-buttons" />
+          </Step>
+          <Step title="Look at the dots under the block">
+            <p>Each dot is one path. Click a dot to add what comes next, or drag it to another block.</p>
+            <Shot name="paths-dots" />
+          </Step>
+          <Step title="Choose how long to wait">
+            <p>Click the block, scroll to <strong>When they reply</strong>, and choose 30 minutes, 1, 4 or 23 hours.</p>
+          </Step>
+        </Steps>
+        <Callout kind="tip">You can leave a path empty. The flow just ends there.</Callout>
+      </Section>
+      <Section title="Wait before the next message">
+        <Steps>
+          <Step title="Click a block" />
+          <Step title="Find Next step on the right">
+            <Shot name="wait-next" />
+          </Step>
+        </Steps>
+        <Callout kind="warn">After a long pause, the 24 hours may be over. Open <strong>More settings</strong> and choose a template to send instead.</Callout>
+      </Section>
+      <Section title="Use the person’s name">
+        <Steps>
+          <Step title="Click Insert variable">
+            <Shot name="name-click" />
+          </Step>
+          <Step title="Choose First name">
+            <p>Also type a word for people without a name, such as “there”. Priya gets “Hi Priya”. The others get “Hi there”.</p>
+          </Step>
+        </Steps>
+      </Section>
+      <Section title="Use an answer later">
+        <Steps>
+          <Step title="Find Save the answer">
+            <p>It is in the settings of every block that asks something. Type a short name, such as <code>team_size</code>.</p>
+          </Step>
+          <Step title="Use it in a later message">
+            <p>Click <strong>Insert variable</strong> and choose that name.</p>
+          </Step>
+        </Steps>
+      </Section>
     </Doc>
   )
 }

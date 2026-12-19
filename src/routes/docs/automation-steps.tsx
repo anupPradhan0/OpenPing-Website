@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { D, Doc, H, Note } from "@/components/docs"
+import { D, Doc, InShort, Section, Shot } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/automation-steps")({ ssr: true, head: () => docHead("automation-steps"), component: Page })
@@ -8,57 +8,65 @@ export const Route = createFileRoute("/docs/automation-steps")({ ssr: true, head
 function Page() {
   return (
     <Doc slug="automation-steps">
-      <p>Find these in the <strong>Steps</strong> list on the left of the editor. The search box finds a step by name.</p>
-      <Note>Steps that send a message or ask a question work only within 24 hours of the person’s last message. Template steps work at any time. A flow that starts with a person’s message is always inside the 24 hours at first.</Note>
-
-      <H>Send a message</H>
-      <table>
-        <thead><tr><th>Step</th><th>What it sends</th></tr></thead>
-        <tbody>
-          <tr><td>Text</td><td>Up to 4,096 characters, with bold, lists and links.</td></tr>
-          <tr><td>Image</td><td>JPEG or PNG, up to 5 MB.</td></tr>
-          <tr><td>Video</td><td>MP4 or 3GP, up to 16 MB.</td></tr>
-          <tr><td>Audio</td><td>An audio file or voice message, up to 16 MB.</td></tr>
-          <tr><td>Document</td><td>PDF, Office or text file, up to 100 MB.</td></tr>
-          <tr><td>Sticker</td><td>A WhatsApp sticker.</td></tr>
-          <tr><td>Location</td><td>A map pin with a name and address.</td></tr>
-          <tr><td>Contact card</td><td>One or more people to save in the phone.</td></tr>
-        </tbody>
-      </table>
-
-      <H>Ask a question</H>
-      <table>
-        <thead><tr><th>Step</th><th>What the person sees</th></tr></thead>
-        <tbody>
-          <tr><td>Ask a question</td><td>Your question. They type the answer.</td></tr>
-          <tr><td>Reply buttons</td><td>Up to 3 buttons to tap.</td></tr>
-          <tr><td>Menu list</td><td>A menu with up to 10 choices.</td></tr>
-          <tr><td>Link button</td><td>One button that opens a web page.</td></tr>
-          <tr><td>Ask for location</td><td>A button to share where they are.</td></tr>
-          <tr><td>WhatsApp Flow</td><td>A form inside WhatsApp, made in your Meta account.</td></tr>
-          <tr><td>Media carousel</td><td>2 to 10 cards with an image or video.</td></tr>
-          <tr><td>Single product, Product list, Catalog, Product carousel</td><td>Products from your WhatsApp catalog.</td></tr>
-          <tr><td>Ask for address</td><td>A delivery address form. Only for India.</td></tr>
-        </tbody>
-      </table>
-
-      <H>Approved templates</H>
-      <table>
-        <thead><tr><th>Step</th><th>What it sends</th></tr></thead>
-        <tbody>
-          <tr><td>Standard template</td><td>A normal template, with its image and buttons.</td></tr>
-          <tr><td>Media card carousel</td><td>A template with 2 to 10 cards.</td></tr>
-          <tr><td>Limited-time offer</td><td>An offer with a countdown.</td></tr>
-          <tr><td>Coupon code</td><td>A code the person copies with one tap.</td></tr>
-          <tr><td>Catalog &amp; products</td><td>Your catalog or some products.</td></tr>
-          <tr><td>Call permission request</td><td>Asks if your team may call.</td></tr>
-          <tr><td>One-time password</td><td>A login or verification code.</td></tr>
-        </tbody>
-      </table>
-      <p>Each one needs an approved <D to="create-a-template">template</D> of that kind.</p>
-
-      <H ee>Add to CRM</H>
-      <p>Puts the person on a <D to="pipelines">pipeline</D>, in the stage you choose. Someone who is already there stays in their stage.</p>
+      <InShort>
+        <ul>
+          <li>Blocks that <strong>send</strong> or <strong>ask</strong> work only within 24 hours of the person’s last message.</li>
+          <li><strong>Template</strong> blocks work at any time.</li>
+          <li>Not sure which one? Start with <strong>Text</strong> and <strong>Reply buttons</strong>.</li>
+        </ul>
+      </InShort>
+      <Section title="Where to find them">
+        <Shot name="steps-panel" />
+      </Section>
+      <Section title="Send something">
+        <table>
+          <thead><tr><th>Block</th><th>What it sends</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Text</strong></td><td>A message, with bold text and links</td></tr>
+            <tr><td><strong>Image</strong></td><td>A JPEG or PNG, up to 5 MB</td></tr>
+            <tr><td><strong>Video</strong></td><td>An MP4 or 3GP, up to 16 MB</td></tr>
+            <tr><td><strong>Audio</strong></td><td>A sound or voice message, up to 16 MB</td></tr>
+            <tr><td><strong>Document</strong></td><td>A PDF, Office or text file, up to 100 MB</td></tr>
+            <tr><td><strong>Sticker</strong></td><td>A WhatsApp sticker</td></tr>
+            <tr><td><strong>Location</strong></td><td>A pin on the map</td></tr>
+            <tr><td><strong>Contact card</strong></td><td>A person to save in the phone</td></tr>
+          </tbody>
+        </table>
+      </Section>
+      <Section title="Ask something">
+        <table>
+          <thead><tr><th>Block</th><th>What the person sees</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ask a question</strong></td><td>Your question. They type the answer</td></tr>
+            <tr><td><strong>Reply buttons</strong></td><td>Up to 3 buttons</td></tr>
+            <tr><td><strong>Menu list</strong></td><td>A menu with up to 10 choices</td></tr>
+            <tr><td><strong>Link button</strong></td><td>A button that opens a web page</td></tr>
+            <tr><td><strong>Ask for location</strong></td><td>A button to share where they are</td></tr>
+            <tr><td><strong>WhatsApp Flow</strong></td><td>A form that you made in your Meta account</td></tr>
+            <tr><td><strong>Media carousel</strong></td><td>2 to 10 cards with pictures or videos</td></tr>
+            <tr><td><strong>Single product, Product list, Catalog, Product carousel</strong></td><td>Products from your WhatsApp catalog</td></tr>
+            <tr><td><strong>Ask for address</strong></td><td>A form for a delivery address. Only in India</td></tr>
+          </tbody>
+        </table>
+      </Section>
+      <Section title="Send a template">
+        <p>Each of these needs an <D to="create-a-template">approved template</D> of the same kind.</p>
+        <table>
+          <thead><tr><th>Block</th><th>What it sends</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Standard template</strong></td><td>A normal template</td></tr>
+            <tr><td><strong>Media card carousel</strong></td><td>A template with 2 to 10 cards</td></tr>
+            <tr><td><strong>Limited-time offer</strong></td><td>An offer with a countdown</td></tr>
+            <tr><td><strong>Coupon code</strong></td><td>A code to copy with one tap</td></tr>
+            <tr><td><strong>Catalog &amp; products</strong></td><td>Your catalog or some products</td></tr>
+            <tr><td><strong>Call permission request</strong></td><td>Asks if you may call</td></tr>
+            <tr><td><strong>One-time password</strong></td><td>A login code</td></tr>
+          </tbody>
+        </table>
+      </Section>
+      <Section title="Add to CRM" ee>
+        <p>Puts the person on a <D to="pipelines">pipeline</D>. Someone who is already there stays where they are.</p>
+      </Section>
     </Doc>
   )
 }

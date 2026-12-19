@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { D, Doc, EnterpriseBadge, H, Note, Shot } from "@/components/docs"
+import { Callout, D, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/automation")({ ssr: true, head: () => docHead("automation"), component: Page })
@@ -8,39 +8,63 @@ export const Route = createFileRoute("/docs/automation")({ ssr: true, head: () =
 function Page() {
   return (
     <Doc slug="automation">
-      <p>A <strong>flow</strong> is a small plan: when this happens, send that. For example, when someone writes “price”, ask if it is for home or office, then send the right plan.</p>
-      <Shot name="automation-list" alt="All your flows. Live flows answer people now." />
-
-      <H>The editor</H>
-      <Shot name="automation-editor" alt="Steps on the left, your flow in the middle. Click a step to change it on the right." />
-      <ul>
-        <li><strong>Steps:</strong> everything you can add. See <D to="automation-steps">All the steps</D>.</li>
-        <li><strong>Canvas:</strong> your flow. Drag to move around, scroll to zoom, click <strong>Fit</strong> to see all of it.</li>
-        <li><strong>Settings of a step:</strong> open on the right when you click the step.</li>
-        <li><strong>Save</strong> keeps your changes. <strong>Live</strong> turns the flow on or off.</li>
-      </ul>
-
-      <H>Make a flow that answers a word</H>
-      <ol>
-        <li>Open <strong>Automation</strong> and click <strong>New flow</strong>. Give it a name at the top.</li>
-        <li>Under <strong>Starts when</strong>, choose <strong>Keyword message</strong>.</li>
-        <li>On the right, type a keyword, such as <code>hours</code>, and press Enter. Add more words if you want.</li>
-        <li>Click the dot under the first step and choose <strong>Text</strong>.</li>
-        <li>Type your answer on the right.</li>
-        <li>Click <strong>Save</strong>, then turn on <strong>Live</strong>.</li>
-        <li>From another phone, send the word to your WhatsApp number and check the answer.</li>
-      </ol>
-
-      <H>If it says “to fix”</H>
-      <p>A flow with a missing part cannot go live. The list shows, for example, <strong>Off · 1 to fix</strong>. Open the flow and look for the marked step. Usually a message is empty or a step is not connected.</p>
-
-      <H>Change, copy or delete a flow</H>
-      <ul>
-        <li>To change a flow, open it, edit it and click <strong>Save</strong>.</li>
-        <li><strong>Delete</strong> removes it for good.</li>
-        <li><strong>Duplicate</strong> makes a copy to change. <EnterpriseBadge /></li>
-      </ul>
-      <Note>Conditions and handing a chat over to a person are not in the editor yet. Your team can still see and answer every chat in the <D to="inbox">Inbox</D>.</Note>
+      <InShort>
+        <ul>
+          <li>A <strong>flow</strong> answers people for you, day and night.</li>
+          <li>Example: someone writes “price”, and they get your prices at once.</li>
+          <li>You build it with blocks, like a drawing. You do not need to know how to code.</li>
+        </ul>
+      </InShort>
+      <Section title="The flow we will build">
+        <p>A customer writes <strong>hours</strong>. OpenPing answers: “We are open from 8 to 6, every day.”</p>
+      </Section>
+      <Section title="Make the flow">
+        <Steps>
+          <Step title="Open Automation">
+            <Shot name="open-automation" />
+          </Step>
+          <Step title="Click New flow">
+            <Shot name="flow-new" />
+          </Step>
+          <Step title="Choose Keyword message">
+            <p>It is in the list on the left, under <strong>Starts when</strong>.</p>
+            <Shot name="flow-keyword" />
+          </Step>
+          <Step title="Type your word">
+            <p>On the right, type <code>hours</code> and press Enter. You can add more words, such as <code>open</code>.</p>
+            <Shot name="flow-word" />
+          </Step>
+          <Step title="Add the answer">
+            <p>Click the dot under the first block, then choose <strong>Text</strong>.</p>
+            <Shot name="flow-dot" />
+          </Step>
+          <Step title="Write your answer">
+            <Shot name="flow-text" />
+          </Step>
+          <Step title="Save it and turn it on">
+            <Shot name="flow-live" />
+          </Step>
+          <Step title="Try it">
+            <p>Take another phone and send <code>hours</code> to your WhatsApp number.</p>
+          </Step>
+        </Steps>
+        <Callout kind="done">you get the answer within some seconds. If not, see below.</Callout>
+      </Section>
+      <Section title="If it does not answer">
+        <table>
+          <thead><tr><th>Check this</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Is the flow on?</strong></td><td>The list must say <strong>Live</strong>, not Off</td></tr>
+            <tr><td><strong>Does the list say “to fix”?</strong></td><td>Open the flow. A message is empty or a block is not connected</td></tr>
+            <tr><td><strong>Did you send the right word?</strong></td><td>Try only the word, with nothing else</td></tr>
+            <tr><td><strong>Do messages arrive at all?</strong></td><td>Open the <D to="inbox">Inbox</D>. If your message is not there, check <D to="connect-whatsapp">the connection</D></td></tr>
+          </tbody>
+        </table>
+      </Section>
+      <Section title="Look after your flows">
+        <Shot name="flow-list" />
+        <p><strong>Duplicate</strong> makes a copy. It is only in the Enterprise Edition.</p>
+      </Section>
     </Doc>
   )
 }
