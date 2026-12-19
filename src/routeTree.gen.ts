@@ -32,6 +32,7 @@ import { Route as DocsInboxRouteImport } from './routes/docs/inbox'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
 import { Route as DocsOverviewRouteImport } from './routes/docs/overview'
 import { Route as DocsPipelinesRouteImport } from './routes/docs/pipelines'
+import { Route as DocsResellersRouteImport } from './routes/docs/resellers'
 import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
 import { Route as DocsSelfHostRouteImport } from './routes/docs/self-host'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
@@ -157,6 +158,11 @@ const DocsPipelinesRoute = DocsPipelinesRouteImport.update({
   path: '/pipelines',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsResellersRoute = DocsResellersRouteImport.update({
+  id: '/resellers',
+  path: '/resellers',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsRetargetRoute = DocsRetargetRouteImport.update({
   id: '/retarget',
   path: '/retarget',
@@ -226,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
+  '/docs/resellers': typeof DocsResellersRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
@@ -259,6 +266,7 @@ export interface FileRoutesByTo {
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
+  '/docs/resellers': typeof DocsResellersRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
@@ -294,6 +302,7 @@ export interface FileRoutesById {
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
+  '/docs/resellers': typeof DocsResellersRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
@@ -330,6 +339,7 @@ export interface FileRouteTypes {
     | '/docs/opt-outs'
     | '/docs/overview'
     | '/docs/pipelines'
+    | '/docs/resellers'
     | '/docs/retarget'
     | '/docs/self-host'
     | '/docs/send-a-campaign'
@@ -363,6 +373,7 @@ export interface FileRouteTypes {
     | '/docs/opt-outs'
     | '/docs/overview'
     | '/docs/pipelines'
+    | '/docs/resellers'
     | '/docs/retarget'
     | '/docs/self-host'
     | '/docs/send-a-campaign'
@@ -397,6 +408,7 @@ export interface FileRouteTypes {
     | '/docs/opt-outs'
     | '/docs/overview'
     | '/docs/pipelines'
+    | '/docs/resellers'
     | '/docs/retarget'
     | '/docs/self-host'
     | '/docs/send-a-campaign'
@@ -580,6 +592,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsPipelinesRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/resellers': {
+      id: '/docs/resellers'
+      path: '/resellers'
+      fullPath: '/docs/resellers'
+      preLoaderRoute: typeof DocsResellersRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/retarget': {
       id: '/docs/retarget'
       path: '/retarget'
@@ -664,6 +683,7 @@ interface DocsRouteChildren {
   DocsOptOutsRoute: typeof DocsOptOutsRoute
   DocsOverviewRoute: typeof DocsOverviewRoute
   DocsPipelinesRoute: typeof DocsPipelinesRoute
+  DocsResellersRoute: typeof DocsResellersRoute
   DocsRetargetRoute: typeof DocsRetargetRoute
   DocsSelfHostRoute: typeof DocsSelfHostRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
@@ -694,6 +714,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsOptOutsRoute: DocsOptOutsRoute,
   DocsOverviewRoute: DocsOverviewRoute,
   DocsPipelinesRoute: DocsPipelinesRoute,
+  DocsResellersRoute: DocsResellersRoute,
   DocsRetargetRoute: DocsRetargetRoute,
   DocsSelfHostRoute: DocsSelfHostRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,

@@ -71,6 +71,12 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
       { slug: "billing", nav: "Billing", title: "Billing", text: "See what your WhatsApp messages cost, by type.", ee: true },
     ],
   },
+  {
+    group: "Resellers",
+    pages: [
+      { slug: "resellers", nav: "Manage clients", title: "Resellers: manage your clients", text: "Give each client their own workspace, and follow how they are doing.", ee: true },
+    ],
+  },
 ]
 
 export const docPages = () => DOCS.flatMap((g) => g.pages)
