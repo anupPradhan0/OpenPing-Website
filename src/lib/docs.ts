@@ -45,6 +45,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
       { slug: "automation-triggers", nav: "What starts a flow", title: "What starts a flow", text: "Choose the words or the event that make a flow run." },
       { slug: "automation-steps", nav: "All the steps", title: "All the automation steps", text: "What each step sends, and when you can use it." },
       { slug: "automation-replies", nav: "Answers, pauses, names", title: "Wait for answers and use them", text: "Send people down different paths, wait, and use their name or answer." },
+      { slug: "campaign-replies", nav: "Campaign replies to leads", title: "Turn campaign replies into leads", text: "Answer everyone who replies to a campaign, and put them on your sales board.", ee: true },
     ],
   },
 ]

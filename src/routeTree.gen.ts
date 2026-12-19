@@ -19,6 +19,7 @@ import { Route as DocsAutomationRouteImport } from './routes/docs/automation'
 import { Route as DocsAutomationRepliesRouteImport } from './routes/docs/automation-replies'
 import { Route as DocsAutomationStepsRouteImport } from './routes/docs/automation-steps'
 import { Route as DocsAutomationTriggersRouteImport } from './routes/docs/automation-triggers'
+import { Route as DocsCampaignRepliesRouteImport } from './routes/docs/campaign-replies'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
 import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fields'
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
@@ -81,6 +82,11 @@ const DocsAutomationStepsRoute = DocsAutomationStepsRouteImport.update({
 const DocsAutomationTriggersRoute = DocsAutomationTriggersRouteImport.update({
   id: '/automation-triggers',
   path: '/automation-triggers',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsCampaignRepliesRoute = DocsCampaignRepliesRouteImport.update({
+  id: '/campaign-replies',
+  path: '/campaign-replies',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsCampaignReportRoute = DocsCampaignReportRouteImport.update({
@@ -159,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
@@ -183,6 +190,7 @@ export interface FileRoutesByTo {
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
@@ -209,6 +217,7 @@ export interface FileRoutesById {
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
+  '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
@@ -236,6 +245,7 @@ export interface FileRouteTypes {
     | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
+    | '/docs/campaign-replies'
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
@@ -260,6 +270,7 @@ export interface FileRouteTypes {
     | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
+    | '/docs/campaign-replies'
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
@@ -285,6 +296,7 @@ export interface FileRouteTypes {
     | '/docs/automation-replies'
     | '/docs/automation-steps'
     | '/docs/automation-triggers'
+    | '/docs/campaign-replies'
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
@@ -379,6 +391,13 @@ declare module '@tanstack/react-router' {
       path: '/automation-triggers'
       fullPath: '/docs/automation-triggers'
       preLoaderRoute: typeof DocsAutomationTriggersRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/campaign-replies': {
+      id: '/docs/campaign-replies'
+      path: '/campaign-replies'
+      fullPath: '/docs/campaign-replies'
+      preLoaderRoute: typeof DocsCampaignRepliesRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/campaign-report': {
@@ -480,6 +499,7 @@ interface DocsRouteChildren {
   DocsAutomationRepliesRoute: typeof DocsAutomationRepliesRoute
   DocsAutomationStepsRoute: typeof DocsAutomationStepsRoute
   DocsAutomationTriggersRoute: typeof DocsAutomationTriggersRoute
+  DocsCampaignRepliesRoute: typeof DocsCampaignRepliesRoute
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
   DocsContactFieldsRoute: typeof DocsContactFieldsRoute
   DocsContactsRoute: typeof DocsContactsRoute
@@ -501,6 +521,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsAutomationRepliesRoute: DocsAutomationRepliesRoute,
   DocsAutomationStepsRoute: DocsAutomationStepsRoute,
   DocsAutomationTriggersRoute: DocsAutomationTriggersRoute,
+  DocsCampaignRepliesRoute: DocsCampaignRepliesRoute,
   DocsCampaignReportRoute: DocsCampaignReportRoute,
   DocsContactFieldsRoute: DocsContactFieldsRoute,
   DocsContactsRoute: DocsContactsRoute,
