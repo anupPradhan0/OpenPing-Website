@@ -20,6 +20,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
     pages: [
       { slug: "contacts", nav: "Contacts", title: "Contacts", text: "Everyone you can message, in one list." },
       { slug: "import-contacts", nav: "Import contacts", title: "Import contacts from Excel or CSV", text: "Bring a whole list into OpenPing in one go." },
+      { slug: "opt-outs", nav: "Opt-outs", title: "Opt-outs and consent", text: "How people stop your campaigns, and how OpenPing respects it." },
     ],
   },
 ]

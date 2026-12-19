@@ -18,6 +18,7 @@ import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
 import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
+import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
 import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
 import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
@@ -68,6 +69,11 @@ const DocsImportContactsRoute = DocsImportContactsRouteImport.update({
   path: '/import-contacts',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsOptOutsRoute = DocsOptOutsRouteImport.update({
+  id: '/opt-outs',
+  path: '/opt-outs',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsRetargetRoute = DocsRetargetRouteImport.update({
   id: '/retarget',
   path: '/retarget',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/docs/campaign-report'
     | '/docs/contacts'
     | '/docs/import-contacts'
+    | '/docs/opt-outs'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/docs/campaign-report'
     | '/docs/contacts'
     | '/docs/import-contacts'
+    | '/docs/opt-outs'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/docs/campaign-report'
     | '/docs/contacts'
     | '/docs/import-contacts'
+    | '/docs/opt-outs'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -254,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsImportContactsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/opt-outs': {
+      id: '/docs/opt-outs'
+      path: '/opt-outs'
+      fullPath: '/docs/opt-outs'
+      preLoaderRoute: typeof DocsOptOutsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/retarget': {
       id: '/docs/retarget'
       path: '/retarget'
@@ -289,6 +308,7 @@ interface DocsRouteChildren {
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
   DocsContactsRoute: typeof DocsContactsRoute
   DocsImportContactsRoute: typeof DocsImportContactsRoute
+  DocsOptOutsRoute: typeof DocsOptOutsRoute
   DocsRetargetRoute: typeof DocsRetargetRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
   DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
@@ -300,6 +320,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsCampaignReportRoute: DocsCampaignReportRoute,
   DocsContactsRoute: DocsContactsRoute,
   DocsImportContactsRoute: DocsImportContactsRoute,
+  DocsOptOutsRoute: DocsOptOutsRoute,
   DocsRetargetRoute: DocsRetargetRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,
   DocsSendingLimitsRoute: DocsSendingLimitsRoute,
