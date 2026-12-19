@@ -20,6 +20,7 @@ import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fie
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
 import { Route as DocsCreateATemplateRouteImport } from './routes/docs/create-a-template'
 import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
+import { Route as DocsInboxRouteImport } from './routes/docs/inbox'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
 import { Route as DocsPipelinesRouteImport } from './routes/docs/pipelines'
 import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
@@ -83,6 +84,11 @@ const DocsImportContactsRoute = DocsImportContactsRouteImport.update({
   path: '/import-contacts',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsInboxRoute = DocsInboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsOptOutsRoute = DocsOptOutsRouteImport.update({
   id: '/opt-outs',
   path: '/opt-outs',
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
@@ -149,6 +156,7 @@ export interface FileRoutesByTo {
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
@@ -170,6 +178,7 @@ export interface FileRoutesById {
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
+  '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
@@ -192,6 +201,7 @@ export interface FileRouteTypes {
     | '/docs/contacts'
     | '/docs/create-a-template'
     | '/docs/import-contacts'
+    | '/docs/inbox'
     | '/docs/opt-outs'
     | '/docs/pipelines'
     | '/docs/retarget'
@@ -211,6 +221,7 @@ export interface FileRouteTypes {
     | '/docs/contacts'
     | '/docs/create-a-template'
     | '/docs/import-contacts'
+    | '/docs/inbox'
     | '/docs/opt-outs'
     | '/docs/pipelines'
     | '/docs/retarget'
@@ -231,6 +242,7 @@ export interface FileRouteTypes {
     | '/docs/contacts'
     | '/docs/create-a-template'
     | '/docs/import-contacts'
+    | '/docs/inbox'
     | '/docs/opt-outs'
     | '/docs/pipelines'
     | '/docs/retarget'
@@ -328,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsImportContactsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/inbox': {
+      id: '/docs/inbox'
+      path: '/inbox'
+      fullPath: '/docs/inbox'
+      preLoaderRoute: typeof DocsInboxRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/opt-outs': {
       id: '/docs/opt-outs'
       path: '/opt-outs'
@@ -386,6 +405,7 @@ interface DocsRouteChildren {
   DocsContactsRoute: typeof DocsContactsRoute
   DocsCreateATemplateRoute: typeof DocsCreateATemplateRoute
   DocsImportContactsRoute: typeof DocsImportContactsRoute
+  DocsInboxRoute: typeof DocsInboxRoute
   DocsOptOutsRoute: typeof DocsOptOutsRoute
   DocsPipelinesRoute: typeof DocsPipelinesRoute
   DocsRetargetRoute: typeof DocsRetargetRoute
@@ -402,6 +422,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsContactsRoute: DocsContactsRoute,
   DocsCreateATemplateRoute: DocsCreateATemplateRoute,
   DocsImportContactsRoute: DocsImportContactsRoute,
+  DocsInboxRoute: DocsInboxRoute,
   DocsOptOutsRoute: DocsOptOutsRoute,
   DocsPipelinesRoute: DocsPipelinesRoute,
   DocsRetargetRoute: DocsRetargetRoute,
