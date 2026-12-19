@@ -21,6 +21,7 @@ import { Route as DocsAutomationStepsRouteImport } from './routes/docs/automatio
 import { Route as DocsAutomationTriggersRouteImport } from './routes/docs/automation-triggers'
 import { Route as DocsCampaignRepliesRouteImport } from './routes/docs/campaign-replies'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
+import { Route as DocsConnectWhatsappRouteImport } from './routes/docs/connect-whatsapp'
 import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fields'
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
 import { Route as DocsCreateATemplateRouteImport } from './routes/docs/create-a-template'
@@ -93,6 +94,11 @@ const DocsCampaignRepliesRoute = DocsCampaignRepliesRouteImport.update({
 const DocsCampaignReportRoute = DocsCampaignReportRouteImport.update({
   id: '/campaign-report',
   path: '/campaign-report',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsConnectWhatsappRoute = DocsConnectWhatsappRouteImport.update({
+  id: '/connect-whatsapp',
+  path: '/connect-whatsapp',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsContactFieldsRoute = DocsContactFieldsRouteImport.update({
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
   '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
@@ -199,6 +206,7 @@ export interface FileRoutesByTo {
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
   '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
@@ -227,6 +235,7 @@ export interface FileRoutesById {
   '/docs/automation-triggers': typeof DocsAutomationTriggersRoute
   '/docs/campaign-replies': typeof DocsCampaignRepliesRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/connect-whatsapp': typeof DocsConnectWhatsappRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
     | '/docs/automation-triggers'
     | '/docs/campaign-replies'
     | '/docs/campaign-report'
+    | '/docs/connect-whatsapp'
     | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/create-a-template'
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/docs/automation-triggers'
     | '/docs/campaign-replies'
     | '/docs/campaign-report'
+    | '/docs/connect-whatsapp'
     | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/create-a-template'
@@ -309,6 +320,7 @@ export interface FileRouteTypes {
     | '/docs/automation-triggers'
     | '/docs/campaign-replies'
     | '/docs/campaign-report'
+    | '/docs/connect-whatsapp'
     | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/create-a-template'
@@ -419,6 +431,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCampaignReportRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/connect-whatsapp': {
+      id: '/docs/connect-whatsapp'
+      path: '/connect-whatsapp'
+      fullPath: '/docs/connect-whatsapp'
+      preLoaderRoute: typeof DocsConnectWhatsappRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/contact-fields': {
       id: '/docs/contact-fields'
       path: '/contact-fields'
@@ -520,6 +539,7 @@ interface DocsRouteChildren {
   DocsAutomationTriggersRoute: typeof DocsAutomationTriggersRoute
   DocsCampaignRepliesRoute: typeof DocsCampaignRepliesRoute
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
+  DocsConnectWhatsappRoute: typeof DocsConnectWhatsappRoute
   DocsContactFieldsRoute: typeof DocsContactFieldsRoute
   DocsContactsRoute: typeof DocsContactsRoute
   DocsCreateATemplateRoute: typeof DocsCreateATemplateRoute
@@ -543,6 +563,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsAutomationTriggersRoute: DocsAutomationTriggersRoute,
   DocsCampaignRepliesRoute: DocsCampaignRepliesRoute,
   DocsCampaignReportRoute: DocsCampaignReportRoute,
+  DocsConnectWhatsappRoute: DocsConnectWhatsappRoute,
   DocsContactFieldsRoute: DocsContactFieldsRoute,
   DocsContactsRoute: DocsContactsRoute,
   DocsCreateATemplateRoute: DocsCreateATemplateRoute,
