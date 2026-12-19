@@ -1,0 +1,50 @@
+import { createFileRoute } from "@tanstack/react-router"
+
+import { D, Doc, H, Note } from "@/components/docs"
+import { docHead } from "@/lib/docs"
+
+export const Route = createFileRoute("/docs/self-host")({ ssr: true, head: () => docHead("self-host"), component: Page })
+
+function Page() {
+  return (
+    <Doc slug="self-host">
+      <p>The open-source edition is free. If someone else runs OpenPing for you, skip this page.</p>
+
+      <H>What you need</H>
+      <ul>
+        <li><a href="https://docs.docker.com/get-docker/" target="_blank" rel="noreferrer">Docker</a> with Compose</li>
+        <li>Node.js 22 and pnpm</li>
+      </ul>
+
+      <H>Start it on your computer</H>
+      <ol>
+        <li>Download the code and prepare it:
+          <pre><code>{`git clone https://github.com/openping-in/OpenPing.git
+cd OpenPing
+cp api/.env.example api/.env
+pnpm --dir frontend install --frozen-lockfile`}</code></pre>
+        </li>
+        <li>Make a random secret with <code>openssl rand -hex 32</code>. Open <code>api/.env</code> and put it in <code>JWT_SECRET_KEY</code>.</li>
+        <li>Start everything:
+          <pre><code>docker compose up -d --build</code></pre>
+        </li>
+        <li>Open <code>http://localhost:3000</code> and create the first account. After that, sign-up closes.</li>
+      </ol>
+      <p>Now <D to="connect-whatsapp">connect WhatsApp</D>. To get replies from WhatsApp, your install needs a public <code>https://</code> address.</p>
+
+      <H>Useful settings</H>
+      <p>Change these in <code>api/.env</code>, then run <code>docker compose up -d</code> again.</p>
+      <table>
+        <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>DEFAULT_COUNTRY_CODE</code></td><td>The code for imported numbers without one. It is 91 (India) unless you change it.</td></tr>
+          <tr><td><code>INBOX_REPLIES_ENABLED</code></td><td>Lets your team reply from the Inbox.</td></tr>
+          <tr><td><code>INBOX_MEDIA_ENABLED</code></td><td>Lets your team send files from the Inbox.</td></tr>
+          <tr><td><code>PUBLIC_API_URL</code></td><td>The public address shown in the webhook step.</td></tr>
+        </tbody>
+      </table>
+      <Note>Never run <code>docker compose down -v</code> on an install you use. It deletes all your data.</Note>
+      <p>More for developers is in the <a href="https://github.com/openping-in/OpenPing#readme" target="_blank" rel="noreferrer">README on GitHub</a>.</p>
+    </Doc>
+  )
+}

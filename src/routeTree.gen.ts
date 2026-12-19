@@ -29,6 +29,7 @@ import { Route as DocsInboxRouteImport } from './routes/docs/inbox'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
 import { Route as DocsPipelinesRouteImport } from './routes/docs/pipelines'
 import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
+import { Route as DocsSelfHostRouteImport } from './routes/docs/self-host'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
 import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
 import { Route as DocsTemplatesRouteImport } from './routes/docs/templates'
@@ -134,6 +135,11 @@ const DocsRetargetRoute = DocsRetargetRouteImport.update({
   path: '/retarget',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsSelfHostRoute = DocsSelfHostRouteImport.update({
+  id: '/self-host',
+  path: '/self-host',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsSendACampaignRoute = DocsSendACampaignRouteImport.update({
   id: '/send-a-campaign',
   path: '/send-a-campaign',
@@ -175,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/templates': typeof DocsTemplatesRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByTo {
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/templates': typeof DocsTemplatesRoute
@@ -227,6 +235,7 @@ export interface FileRoutesById {
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/templates': typeof DocsTemplatesRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/docs/opt-outs'
     | '/docs/pipelines'
     | '/docs/retarget'
+    | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/templates'
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/docs/opt-outs'
     | '/docs/pipelines'
     | '/docs/retarget'
+    | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/templates'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/docs/opt-outs'
     | '/docs/pipelines'
     | '/docs/retarget'
+    | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/templates'
@@ -463,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsRetargetRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/self-host': {
+      id: '/docs/self-host'
+      path: '/self-host'
+      fullPath: '/docs/self-host'
+      preLoaderRoute: typeof DocsSelfHostRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/send-a-campaign': {
       id: '/docs/send-a-campaign'
       path: '/send-a-campaign'
@@ -509,6 +528,7 @@ interface DocsRouteChildren {
   DocsOptOutsRoute: typeof DocsOptOutsRoute
   DocsPipelinesRoute: typeof DocsPipelinesRoute
   DocsRetargetRoute: typeof DocsRetargetRoute
+  DocsSelfHostRoute: typeof DocsSelfHostRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
   DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
   DocsTemplatesRoute: typeof DocsTemplatesRoute
@@ -531,6 +551,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsOptOutsRoute: DocsOptOutsRoute,
   DocsPipelinesRoute: DocsPipelinesRoute,
   DocsRetargetRoute: DocsRetargetRoute,
+  DocsSelfHostRoute: DocsSelfHostRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,
   DocsSendingLimitsRoute: DocsSendingLimitsRoute,
   DocsTemplatesRoute: DocsTemplatesRoute,
