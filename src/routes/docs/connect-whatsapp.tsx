@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { D, Doc, H, Note, Shot } from "@/components/docs"
+import { Callout, D, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/connect-whatsapp")({ ssr: true, head: () => docHead("connect-whatsapp"), component: Page })
@@ -8,55 +8,76 @@ export const Route = createFileRoute("/docs/connect-whatsapp")({ ssr: true, head
 function Page() {
   return (
     <Doc slug="connect-whatsapp">
-      <p>OpenPing uses Meta’s official WhatsApp Cloud API with your own Meta account. The first time you sign in, OpenPing opens these three steps.</p>
-
-      <H>1. Get four things from Meta</H>
-      <Shot name="onboarding" alt="Step 1 lists what you need." />
-      <p>Sign in to <a href="https://developers.facebook.com/apps" target="_blank" rel="noreferrer">developers.facebook.com</a> and open your app. If you do not have one, create a Business app and add WhatsApp to it.</p>
-      <table>
-        <thead><tr><th>What</th><th>Where to find it</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Access token</strong></td><td>In Meta Business settings, create a <strong>System User</strong>. Make a token for it that never expires, with the permissions <code>whatsapp_business_management</code> and <code>whatsapp_business_messaging</code>.</td></tr>
-          <tr><td><strong>WhatsApp Business Account ID</strong></td><td>In your app: WhatsApp, then API Setup.</td></tr>
-          <tr><td><strong>Phone number ID</strong></td><td>On the same page. It is an ID, not the phone number itself.</td></tr>
-          <tr><td><strong>App secret</strong></td><td>In your app: App settings, then Basic.</td></tr>
-        </tbody>
-      </table>
-      <Note>Do not use the temporary token from API Setup. It stops working after 24 hours. Keep the token and the app secret private, like passwords.</Note>
-
-      <H>2. Connect</H>
-      <ol>
-        <li>Click <strong>I have them</strong>.</li>
-        <li>Paste the four values.</li>
-        <li>Click <strong>Connect</strong>.</li>
-      </ol>
-      <Shot name="onboarding-connect" alt="Step 2: paste the four values from Meta." />
-      <p>If your install shows <strong>Connect with Facebook</strong>, you can use that instead. Sign in to Facebook and follow the steps there.</p>
-
-      <H>3. Let Meta tell OpenPing about messages</H>
-      <p>This step is called the webhook. Without it, you do not see replies, delivery or read marks.</p>
-      <ol>
-        <li>In your Meta app, open WhatsApp, then Configuration.</li>
-        <li>Copy the <strong>Callback URL</strong> and the <strong>Verify token</strong> from OpenPing and paste them there.</li>
-        <li>Click Verify and save.</li>
-        <li>Turn on these fields: <code>messages</code>, <code>user_preferences</code>, <code>message_template_status_update</code>, <code>message_template_quality_update</code>, <code>message_template_components_update</code> and <code>template_category_update</code>.</li>
-      </ol>
-
-      <H>Check that it works</H>
-      <ol>
-        <li>From another phone, send “hi” to your business number.</li>
-        <li>Open the <D to="inbox">Inbox</D>. The message must appear there.</li>
-      </ol>
-      <table>
-        <thead><tr><th>Problem</th><th>Try this</th></tr></thead>
-        <tbody>
-          <tr><td>Connect shows an error</td><td>Check that the token has both permissions, and that you used the phone number <strong>ID</strong>.</td></tr>
-          <tr><td>Meta cannot verify the Callback URL</td><td>The address must be public and start with <code>https://</code>. An address on your own computer does not work.</td></tr>
-          <tr><td>No messages arrive</td><td>Check that the <code>messages</code> field is on.</td></tr>
-          <tr><td>It worked, then stopped</td><td>You probably used the 24-hour token. Make a permanent one and connect again.</td></tr>
-        </tbody>
-      </table>
-      <p>Next: <D to="create-a-template">create a template</D>, then <D to="send-a-campaign">send a campaign</D>.</p>
+      <InShort>
+        <ul>
+          <li>You connect once. OpenPing opens this by itself the first time you sign in.</li>
+          <li>You copy <strong>four things</strong> from Meta and paste them into OpenPing.</li>
+          <li>You need a Meta Business account, and a phone number for WhatsApp Business.</li>
+        </ul>
+      </InShort>
+      <Section title="Get four things from Meta">
+        <p>Open a text file and paste each thing into it as you find it.</p>
+        <Steps>
+          <Step title="Open your Meta app">
+            <p>Go to <a href="https://developers.facebook.com/apps" target="_blank" rel="noreferrer">developers.facebook.com/apps</a> and sign in. Click your app. No app yet? Create one of the type Business, and add WhatsApp to it.</p>
+          </Step>
+          <Step title="Copy the two IDs">
+            <p>In your app, open <strong>WhatsApp</strong>, then <strong>API Setup</strong>. Copy the <strong>Phone number ID</strong> and the <strong>WhatsApp Business Account ID</strong>.</p>
+          </Step>
+          <Step title="Copy the app secret">
+            <p>Open <strong>App settings</strong>, then <strong>Basic</strong>. Next to App secret, click <strong>Show</strong> and copy it.</p>
+          </Step>
+          <Step title="Make an access token">
+            <p>Open Meta Business settings, then <strong>System users</strong>. Add a system user and give it your app and your WhatsApp account. Click <strong>Generate token</strong> and choose <strong>Never</strong> for when it ends. Tick <code>whatsapp_business_management</code> and <code>whatsapp_business_messaging</code>. Copy the token.</p>
+          </Step>
+        </Steps>
+        <Callout kind="warn">Do not use the token from the API Setup page. It stops after 24 hours. Keep the token and the app secret private, like a password.</Callout>
+      </Section>
+      <Section title="Paste them into OpenPing">
+        <Steps>
+          <Step title="Click I have them">
+            <Shot name="wa-have" />
+          </Step>
+          <Step title="Paste each thing into its box">
+            <Shot name="wa-paste" />
+          </Step>
+        </Steps>
+        <Callout kind="tip">If you see a button <strong>Connect with Facebook</strong>, you can use it instead. Sign in to Facebook and follow the screens.</Callout>
+      </Section>
+      <Section title="Let messages come in">
+        <p>Without this part you can send, but you do not see answers. OpenPing shows you two things to copy: the <strong>Callback URL</strong> and the <strong>Verify token</strong>.</p>
+        <Steps>
+          <Step title="Open your Meta app again">
+            <p>Click <strong>WhatsApp</strong>, then <strong>Configuration</strong>.</p>
+          </Step>
+          <Step title="Paste both and save">
+            <p>Paste the Callback URL and the Verify token, then click <strong>Verify and save</strong>.</p>
+          </Step>
+          <Step title="Turn on the messages">
+            <p>In the list of webhook fields, turn on <code>messages</code>, <code>user_preferences</code>, <code>message_template_status_update</code>, <code>message_template_quality_update</code>, <code>message_template_components_update</code> and <code>template_category_update</code>.</p>
+          </Step>
+        </Steps>
+      </Section>
+      <Section title="Check that it works">
+        <Steps>
+          <Step title="Send “hi” from another phone to your WhatsApp number" />
+          <Step title="Open the Inbox">
+            <Shot name="open-inbox" />
+          </Step>
+        </Steps>
+        <Callout kind="done">your “hi” is in the Inbox. Next, <D to="create-a-template">write your first template</D>.</Callout>
+      </Section>
+      <Section title="If it does not work">
+        <table>
+          <thead><tr><th>What happens</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Connect shows an error</strong></td><td>Check that the token has both permissions. Check that you pasted the phone number ID, not the phone number.</td></tr>
+            <tr><td><strong>Meta cannot verify the Callback URL</strong></td><td>The address must be public and start with https. An address on your own computer does not work.</td></tr>
+            <tr><td><strong>No messages come in</strong></td><td>Check that <code>messages</code> is on in the list of webhook fields.</td></tr>
+            <tr><td><strong>It worked, and then it stopped</strong></td><td>You used the 24-hour token. Make a new one that never ends, and connect again.</td></tr>
+          </tbody>
+        </table>
+      </Section>
     </Doc>
   )
 }

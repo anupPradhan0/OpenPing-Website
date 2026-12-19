@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { D, Doc, H, Shot } from "@/components/docs"
+import { Callout, D, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/campaign-replies")({ ssr: true, head: () => docHead("campaign-replies"), component: Page })
@@ -8,29 +8,42 @@ export const Route = createFileRoute("/docs/campaign-replies")({ ssr: true, head
 function Page() {
   return (
     <Doc slug="campaign-replies">
-      <H>Build it</H>
-      <ol>
-        <li>Open <strong>Automation</strong> and click <strong>New flow</strong>.</li>
-        <li>Under <strong>Starts when</strong>, choose <strong>Reply to a campaign</strong>.</li>
-        <li>Tick the campaigns. Any of them counts.</li>
-        <li>Under <strong>Counts as a reply for</strong>, choose how long after the campaign a message still counts: 1, 3, 7 or 30 days.
-          <Shot name="automation-reply-trigger" alt="Choose the campaigns, and for how long a message counts as a reply." />
-        </li>
-        <li>Click the dot under the first step and choose <strong>Add to CRM</strong>.</li>
-        <li>Choose the <strong>Pipeline</strong> and the <strong>Stage</strong>.
-          <Shot name="automation-crm" alt="The Add to CRM step puts the person in the first stage of Sales." />
-        </li>
-        <li>Click the dot under it, choose <strong>Text</strong>, and write a short thank-you message.</li>
-        <li>Click <strong>Save</strong> and turn on <strong>Live</strong>.</li>
-      </ol>
-
-      <H>Good to know</H>
-      <ul>
-        <li>The flow runs once for each person, on their first message. Later messages go to the <D to="inbox">Inbox</D> as usual.</li>
-        <li>Someone who is already on the pipeline stays in their stage.</li>
-        <li>People who reply STOP are opted out. The flow does not run for them.</li>
-      </ul>
-      <p>New leads now appear on the <D to="pipelines">pipeline board</D> by themselves.</p>
+      <InShort>
+        <ul>
+          <li>People who answer your campaign are your warmest leads.</li>
+          <li>This flow thanks them and puts them on your <D to="pipelines">sales board</D>, by itself.</li>
+          <li>You build it once, with three blocks.</li>
+        </ul>
+      </InShort>
+      <Section title="Build it">
+        <Steps>
+          <Step title="Make a new flow">
+            <p>Open <strong>Automation</strong> and click <strong>New flow</strong>.</p>
+          </Step>
+          <Step title="Choose Reply to a campaign">
+            <Shot name="cr-choose" />
+          </Step>
+          <Step title="Tick your campaigns">
+            <Shot name="cr-campaigns" />
+          </Step>
+          <Step title="Add the person to your board">
+            <p>Click the dot under the first block and choose <strong>Add to CRM</strong>.</p>
+            <Shot name="cr-crm" />
+          </Step>
+          <Step title="Say thank you">
+            <p>Click the dot under that block, choose <strong>Text</strong>, and write a short message.</p>
+          </Step>
+          <Step title="Save it and turn on Live" />
+        </Steps>
+        <Callout kind="done">someone answers your campaign and their card appears on the board.</Callout>
+      </Section>
+      <Section title="Good to know">
+        <ul>
+          <li>It runs once for each person. Later messages go to the <D to="inbox">Inbox</D> as usual.</li>
+          <li>Someone who is already on the board stays in their column.</li>
+          <li>People who answer STOP are opted out. The flow does not run for them.</li>
+        </ul>
+      </Section>
     </Doc>
   )
 }

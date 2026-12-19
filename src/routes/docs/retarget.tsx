@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { D, Doc, H, Shot } from "@/components/docs"
+import { D, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/retarget")({ ssr: true, head: () => docHead("retarget"), component: Page })
@@ -8,28 +8,36 @@ export const Route = createFileRoute("/docs/retarget")({ ssr: true, head: () => 
 function Page() {
   return (
     <Doc slug="retarget">
-      <H>How to do it</H>
-      <ol>
-        <li>Open the report of a finished campaign.</li>
-        <li>Click <strong>Retarget … failed</strong>. A new campaign opens with the people already chosen.</li>
-        <li>Check the groups of people, then click <strong>Continue to message</strong>.</li>
-        <li>Check the message and send it, as in <D to="send-a-campaign">Send a campaign</D>.</li>
-      </ol>
-      <Shot name="campaign-retarget" alt="OpenPing groups the people by reason and ticks the groups worth another try." />
-
-      <H>Which people to pick</H>
-      <ul>
-        <li><strong>Worth another try</strong> is ticked for you. These failures can pass, such as Meta’s cap on marketing messages.</li>
-        <li><strong>Unlikely to work</strong> is not ticked. The number may not be on WhatsApp, or the person stopped marketing messages.</li>
-      </ul>
-      <p>Wait 24 hours before you try people that Meta capped. If you try earlier, it will probably fail again.</p>
-
-      <H>If you do not see the button</H>
-      <ul>
-        <li>The campaign is still sending. Wait until it ends.</li>
-        <li>Nobody failed.</li>
-        <li>Retarget is not turned on for your workspace. Ask the person who runs your OpenPing install.</li>
-      </ul>
+      <InShort>
+        <ul>
+          <li>Retarget sends a campaign again, <strong>only to the people it did not reach</strong>.</li>
+          <li>OpenPing already ticks the people who are worth another try.</li>
+          <li>Wait 24 hours first. Many failures go away in that time.</li>
+        </ul>
+      </InShort>
+      <Section title="Do it">
+        <Steps>
+          <Step title="Open the report of a finished campaign">
+            <p>Click the eye next to it on the Campaigns page.</p>
+          </Step>
+          <Step title="Click Retarget">
+            <Shot name="retarget-button" />
+          </Step>
+          <Step title="Check who gets it">
+            <Shot name="retarget-groups" />
+          </Step>
+          <Step title="Check the message and send">
+            <p>This is the same as <D to="send-a-campaign">sending a campaign</D>.</p>
+          </Step>
+        </Steps>
+      </Section>
+      <Section title="If you do not see the button">
+        <ul>
+          <li>The campaign is still sending. Wait until it ends.</li>
+          <li>Nobody failed, so there is nothing to do.</li>
+          <li>It is not turned on for you. Ask the person who runs your OpenPing.</li>
+        </ul>
+      </Section>
     </Doc>
   )
 }

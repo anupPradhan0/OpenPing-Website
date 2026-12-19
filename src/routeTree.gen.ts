@@ -28,6 +28,8 @@ import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fie
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
 import { Route as DocsCreateATemplateRouteImport } from './routes/docs/create-a-template'
 import { Route as DocsEditionsRouteImport } from './routes/docs/editions'
+import { Route as DocsFirstCampaignRouteImport } from './routes/docs/first-campaign'
+import { Route as DocsFixAProblemRouteImport } from './routes/docs/fix-a-problem'
 import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
 import { Route as DocsInboxRouteImport } from './routes/docs/inbox'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
@@ -44,6 +46,7 @@ import { Route as DocsTemplatesRouteImport } from './routes/docs/templates'
 import { Route as DocsWhatIsACampaignRouteImport } from './routes/docs/what-is-a-campaign'
 import { Route as DocsWhatsappAccountsRouteImport } from './routes/docs/whatsapp-accounts'
 import { Route as DocsWhiteLabelRouteImport } from './routes/docs/white-label'
+import { Route as DocsWordsRouteImport } from './routes/docs/words'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -140,6 +143,16 @@ const DocsEditionsRoute = DocsEditionsRouteImport.update({
   path: '/editions',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsFirstCampaignRoute = DocsFirstCampaignRouteImport.update({
+  id: '/first-campaign',
+  path: '/first-campaign',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsFixAProblemRoute = DocsFixAProblemRouteImport.update({
+  id: '/fix-a-problem',
+  path: '/fix-a-problem',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsImportContactsRoute = DocsImportContactsRouteImport.update({
   id: '/import-contacts',
   path: '/import-contacts',
@@ -220,6 +233,11 @@ const DocsWhiteLabelRoute = DocsWhiteLabelRouteImport.update({
   path: '/white-label',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsWordsRoute = DocsWordsRouteImport.update({
+  id: '/words',
+  path: '/words',
+  getParentRoute: () => DocsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -240,6 +258,8 @@ export interface FileRoutesByFullPath {
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/editions': typeof DocsEditionsRoute
+  '/docs/first-campaign': typeof DocsFirstCampaignRoute
+  '/docs/fix-a-problem': typeof DocsFixAProblemRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -256,6 +276,7 @@ export interface FileRoutesByFullPath {
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
   '/docs/white-label': typeof DocsWhiteLabelRoute
+  '/docs/words': typeof DocsWordsRoute
   '/docs/': typeof DocsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -276,6 +297,8 @@ export interface FileRoutesByTo {
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/editions': typeof DocsEditionsRoute
+  '/docs/first-campaign': typeof DocsFirstCampaignRoute
+  '/docs/fix-a-problem': typeof DocsFixAProblemRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -292,6 +315,7 @@ export interface FileRoutesByTo {
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
   '/docs/white-label': typeof DocsWhiteLabelRoute
+  '/docs/words': typeof DocsWordsRoute
   '/docs': typeof DocsIndexRoute
 }
 export interface FileRoutesById {
@@ -314,6 +338,8 @@ export interface FileRoutesById {
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/editions': typeof DocsEditionsRoute
+  '/docs/first-campaign': typeof DocsFirstCampaignRoute
+  '/docs/fix-a-problem': typeof DocsFixAProblemRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -330,6 +356,7 @@ export interface FileRoutesById {
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/whatsapp-accounts': typeof DocsWhatsappAccountsRoute
   '/docs/white-label': typeof DocsWhiteLabelRoute
+  '/docs/words': typeof DocsWordsRoute
   '/docs/': typeof DocsIndexRoute
 }
 export interface FileRouteTypes {
@@ -353,6 +380,8 @@ export interface FileRouteTypes {
     | '/docs/contacts'
     | '/docs/create-a-template'
     | '/docs/editions'
+    | '/docs/first-campaign'
+    | '/docs/fix-a-problem'
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
@@ -369,6 +398,7 @@ export interface FileRouteTypes {
     | '/docs/what-is-a-campaign'
     | '/docs/whatsapp-accounts'
     | '/docs/white-label'
+    | '/docs/words'
     | '/docs/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -389,6 +419,8 @@ export interface FileRouteTypes {
     | '/docs/contacts'
     | '/docs/create-a-template'
     | '/docs/editions'
+    | '/docs/first-campaign'
+    | '/docs/fix-a-problem'
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
@@ -405,6 +437,7 @@ export interface FileRouteTypes {
     | '/docs/what-is-a-campaign'
     | '/docs/whatsapp-accounts'
     | '/docs/white-label'
+    | '/docs/words'
     | '/docs'
   id:
     | '__root__'
@@ -426,6 +459,8 @@ export interface FileRouteTypes {
     | '/docs/contacts'
     | '/docs/create-a-template'
     | '/docs/editions'
+    | '/docs/first-campaign'
+    | '/docs/fix-a-problem'
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
@@ -442,6 +477,7 @@ export interface FileRouteTypes {
     | '/docs/what-is-a-campaign'
     | '/docs/whatsapp-accounts'
     | '/docs/white-label'
+    | '/docs/words'
     | '/docs/'
   fileRoutesById: FileRoutesById
 }
@@ -588,6 +624,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsEditionsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/first-campaign': {
+      id: '/docs/first-campaign'
+      path: '/first-campaign'
+      fullPath: '/docs/first-campaign'
+      preLoaderRoute: typeof DocsFirstCampaignRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/fix-a-problem': {
+      id: '/docs/fix-a-problem'
+      path: '/fix-a-problem'
+      fullPath: '/docs/fix-a-problem'
+      preLoaderRoute: typeof DocsFixAProblemRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/import-contacts': {
       id: '/docs/import-contacts'
       path: '/import-contacts'
@@ -700,6 +750,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsWhiteLabelRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/words': {
+      id: '/docs/words'
+      path: '/words'
+      fullPath: '/docs/words'
+      preLoaderRoute: typeof DocsWordsRouteImport
+      parentRoute: typeof DocsRoute
+    }
   }
 }
 
@@ -717,6 +774,8 @@ interface DocsRouteChildren {
   DocsContactsRoute: typeof DocsContactsRoute
   DocsCreateATemplateRoute: typeof DocsCreateATemplateRoute
   DocsEditionsRoute: typeof DocsEditionsRoute
+  DocsFirstCampaignRoute: typeof DocsFirstCampaignRoute
+  DocsFixAProblemRoute: typeof DocsFixAProblemRoute
   DocsImportContactsRoute: typeof DocsImportContactsRoute
   DocsInboxRoute: typeof DocsInboxRoute
   DocsOptOutsRoute: typeof DocsOptOutsRoute
@@ -733,6 +792,7 @@ interface DocsRouteChildren {
   DocsWhatIsACampaignRoute: typeof DocsWhatIsACampaignRoute
   DocsWhatsappAccountsRoute: typeof DocsWhatsappAccountsRoute
   DocsWhiteLabelRoute: typeof DocsWhiteLabelRoute
+  DocsWordsRoute: typeof DocsWordsRoute
   DocsIndexRoute: typeof DocsIndexRoute
 }
 
@@ -750,6 +810,8 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsContactsRoute: DocsContactsRoute,
   DocsCreateATemplateRoute: DocsCreateATemplateRoute,
   DocsEditionsRoute: DocsEditionsRoute,
+  DocsFirstCampaignRoute: DocsFirstCampaignRoute,
+  DocsFixAProblemRoute: DocsFixAProblemRoute,
   DocsImportContactsRoute: DocsImportContactsRoute,
   DocsInboxRoute: DocsInboxRoute,
   DocsOptOutsRoute: DocsOptOutsRoute,
@@ -766,6 +828,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsWhatIsACampaignRoute: DocsWhatIsACampaignRoute,
   DocsWhatsappAccountsRoute: DocsWhatsappAccountsRoute,
   DocsWhiteLabelRoute: DocsWhiteLabelRoute,
+  DocsWordsRoute: DocsWordsRoute,
   DocsIndexRoute: DocsIndexRoute,
 }
 

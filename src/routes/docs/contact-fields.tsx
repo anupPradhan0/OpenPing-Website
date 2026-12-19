@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { D, Doc, H, Note, Shot } from "@/components/docs"
+import { Callout, D, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/contact-fields")({ ssr: true, head: () => docHead("contact-fields"), component: Page })
@@ -8,45 +8,63 @@ export const Route = createFileRoute("/docs/contact-fields")({ ssr: true, head: 
 function Page() {
   return (
     <Doc slug="contact-fields">
-      <H>Make a field</H>
-      <ol>
-        <li>Open <strong>CRM</strong> and click <strong>Fields</strong>.</li>
-        <li>Click <strong>Add field</strong>.</li>
-        <li>Type a name and choose a type.</li>
-        <li>Click <strong>Add field</strong> to save.</li>
-      </ol>
-      <Shot name="contacts-field-new" alt="A new field needs a name and a type. Your current fields are below." />
-      <table>
-        <thead><tr><th>Type</th><th>Use it for</th></tr></thead>
-        <tbody>
-          <tr><td>Text</td><td>Any words, such as a city or company name.</td></tr>
-          <tr><td>Number</td><td>Amounts, such as the number of orders.</td></tr>
-          <tr><td>Yes / no</td><td>Something that is true or not, such as VIP.</td></tr>
-          <tr><td>Date</td><td>A day, such as a birthday or renewal.</td></tr>
-          <tr><td>List</td><td>One choice from your own options, such as Monthly or Quarterly.</td></tr>
-        </tbody>
-      </table>
-      <Note>You cannot change the type later, so choose with care.</Note>
-
-      <H>Fill in the details</H>
-      <p>Click a contact’s name, change the fields, then click <strong>Save</strong>. You can also edit them next to a chat in the <D to="inbox">Inbox</D>, or fill them for many people with an <D to="import-contacts">import</D>.</p>
-      <Shot name="contacts-view" alt="One contact, with all the fields you made." />
-
-      <H>Find people by their fields</H>
-      <ol>
-        <li>Click <strong>Filter</strong>.</li>
-        <li>Choose a field, a condition and a value. For example: Plan, is any of, Office.</li>
-        <li>Click <strong>+ Add a filter</strong> for another condition. People must match all of them.</li>
-        <li>Click <strong>Apply</strong>.</li>
-      </ol>
-      <Shot name="contacts-filter" alt="Filter contacts by any field." />
-      <p>Now tick the people and click <strong>Send campaign to …</strong> to message only them.</p>
-
-      <H>Show fields in the list</H>
-      <p>Click <strong>Columns</strong> and tick the fields you want to see. Click a column name to sort by it.</p>
-
-      <H>Delete a field</H>
-      <p>Open <strong>Fields</strong>, click <strong>Edit</strong> next to the field, then delete it. OpenPing first tells you how many contacts use it. The details in that field are lost.</p>
+      <InShort>
+        <ul>
+          <li>A contact field is your own extra detail, such as plan, city or birthday.</li>
+          <li>Use fields to find people, for example everyone in Pune on the Office plan.</li>
+          <li>Then send a campaign only to them.</li>
+        </ul>
+      </InShort>
+      <Section title="Make a field">
+        <Steps>
+          <Step title="Open CRM and click Fields">
+            <Shot name="fields-click" />
+          </Step>
+          <Step title="Click Add field">
+            <Shot name="fields-add" />
+          </Step>
+          <Step title="Give it a name and a type">
+            <Shot name="fields-new" />
+          </Step>
+        </Steps>
+        <table>
+          <thead><tr><th>Type</th><th>Good for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Text</strong></td><td>Words, such as a city</td></tr>
+            <tr><td><strong>Number</strong></td><td>Amounts, such as number of orders</td></tr>
+            <tr><td><strong>Yes / no</strong></td><td>Something that is true or not, such as VIP</td></tr>
+            <tr><td><strong>Date</strong></td><td>A day, such as a birthday</td></tr>
+            <tr><td><strong>List</strong></td><td>One choice from your own list, such as Monthly or Quarterly</td></tr>
+          </tbody>
+        </table>
+      </Section>
+      <Section title="Fill it in">
+        <Steps>
+          <Step title="Click a person’s name">
+            <Shot name="fill-click" />
+          </Step>
+          <Step title="Change the details and save">
+            <Shot name="fill-save" />
+          </Step>
+        </Steps>
+        <Callout kind="tip">To fill in many people at once, <D to="import-contacts">import a file</D>.</Callout>
+      </Section>
+      <Section title="Find people and message them">
+        <Steps>
+          <Step title="Click Filter">
+            <Shot name="filter-click" />
+          </Step>
+          <Step title="Say who you want">
+            <Shot name="filter-set" />
+          </Step>
+          <Step title="Tick the people and click Send campaign">
+            <p>The box at the top of the list ticks everyone on the page.</p>
+          </Step>
+        </Steps>
+      </Section>
+      <Section title="Show a field in the list">
+        <p>Click <strong>Columns</strong> and tick the fields you want to see. Click the name of a column to sort by it.</p>
+      </Section>
     </Doc>
   )
 }
