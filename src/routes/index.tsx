@@ -100,7 +100,7 @@ function Home() {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link to="/developers" className={sitePrimary}>
+            <Link to="/docs/connect-whatsapp" className={sitePrimary}>
               <span className="-ml-3 flex size-8 items-center justify-center rounded-full bg-white/18">
                 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--op-card)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </span>
