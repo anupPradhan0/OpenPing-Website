@@ -27,6 +27,7 @@ import { Route as DocsConnectWhatsappRouteImport } from './routes/docs/connect-w
 import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fields'
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
 import { Route as DocsCreateATemplateRouteImport } from './routes/docs/create-a-template'
+import { Route as DocsEditionsRouteImport } from './routes/docs/editions'
 import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
 import { Route as DocsInboxRouteImport } from './routes/docs/inbox'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
@@ -134,6 +135,11 @@ const DocsCreateATemplateRoute = DocsCreateATemplateRouteImport.update({
   path: '/create-a-template',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsEditionsRoute = DocsEditionsRouteImport.update({
+  id: '/editions',
+  path: '/editions',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsImportContactsRoute = DocsImportContactsRouteImport.update({
   id: '/import-contacts',
   path: '/import-contacts',
@@ -233,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
+  '/docs/editions': typeof DocsEditionsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -268,6 +275,7 @@ export interface FileRoutesByTo {
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
+  '/docs/editions': typeof DocsEditionsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -305,6 +313,7 @@ export interface FileRoutesById {
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
   '/docs/create-a-template': typeof DocsCreateATemplateRoute
+  '/docs/editions': typeof DocsEditionsRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
@@ -343,6 +352,7 @@ export interface FileRouteTypes {
     | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/create-a-template'
+    | '/docs/editions'
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
@@ -378,6 +388,7 @@ export interface FileRouteTypes {
     | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/create-a-template'
+    | '/docs/editions'
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
@@ -414,6 +425,7 @@ export interface FileRouteTypes {
     | '/docs/contact-fields'
     | '/docs/contacts'
     | '/docs/create-a-template'
+    | '/docs/editions'
     | '/docs/import-contacts'
     | '/docs/inbox'
     | '/docs/opt-outs'
@@ -569,6 +581,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCreateATemplateRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/editions': {
+      id: '/docs/editions'
+      path: '/editions'
+      fullPath: '/docs/editions'
+      preLoaderRoute: typeof DocsEditionsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/import-contacts': {
       id: '/docs/import-contacts'
       path: '/import-contacts'
@@ -697,6 +716,7 @@ interface DocsRouteChildren {
   DocsContactFieldsRoute: typeof DocsContactFieldsRoute
   DocsContactsRoute: typeof DocsContactsRoute
   DocsCreateATemplateRoute: typeof DocsCreateATemplateRoute
+  DocsEditionsRoute: typeof DocsEditionsRoute
   DocsImportContactsRoute: typeof DocsImportContactsRoute
   DocsInboxRoute: typeof DocsInboxRoute
   DocsOptOutsRoute: typeof DocsOptOutsRoute
@@ -729,6 +749,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsContactFieldsRoute: DocsContactFieldsRoute,
   DocsContactsRoute: DocsContactsRoute,
   DocsCreateATemplateRoute: DocsCreateATemplateRoute,
+  DocsEditionsRoute: DocsEditionsRoute,
   DocsImportContactsRoute: DocsImportContactsRoute,
   DocsInboxRoute: DocsInboxRoute,
   DocsOptOutsRoute: DocsOptOutsRoute,
@@ -760,3 +781,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
