@@ -15,6 +15,12 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
       { slug: "retarget", nav: "Retarget failed people", title: "Retarget failed people", text: "Send a campaign again, only to the people it did not reach.", ee: true },
     ],
   },
+  {
+    group: "Contacts and CRM",
+    pages: [
+      { slug: "contacts", nav: "Contacts", title: "Contacts", text: "Everyone you can message, in one list." },
+    ],
+  },
 ]
 
 export const docPages = () => DOCS.flatMap((g) => g.pages)

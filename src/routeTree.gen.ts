@@ -16,6 +16,7 @@ import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
+import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
 import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
 import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
@@ -56,6 +57,11 @@ const DocsCampaignReportRoute = DocsCampaignReportRouteImport.update({
   path: '/campaign-report',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsContactsRoute = DocsContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsRetargetRoute = DocsRetargetRouteImport.update({
   id: '/retarget',
   path: '/retarget',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/contacts': typeof DocsContactsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/contacts': typeof DocsContactsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/campaign-report': typeof DocsCampaignReportRoute
+  '/docs/contacts': typeof DocsContactsRoute
   '/docs/retarget': typeof DocsRetargetRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/contacts'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/contacts'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/campaign-report'
+    | '/docs/contacts'
     | '/docs/retarget'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -216,6 +228,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCampaignReportRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/contacts': {
+      id: '/docs/contacts'
+      path: '/contacts'
+      fullPath: '/docs/contacts'
+      preLoaderRoute: typeof DocsContactsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/retarget': {
       id: '/docs/retarget'
       path: '/retarget'
@@ -249,6 +268,7 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteChildren {
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
+  DocsContactsRoute: typeof DocsContactsRoute
   DocsRetargetRoute: typeof DocsRetargetRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
   DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
@@ -258,6 +278,7 @@ interface DocsRouteChildren {
 
 const DocsRouteChildren: DocsRouteChildren = {
   DocsCampaignReportRoute: DocsCampaignReportRoute,
+  DocsContactsRoute: DocsContactsRoute,
   DocsRetargetRoute: DocsRetargetRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,
   DocsSendingLimitsRoute: DocsSendingLimitsRoute,
