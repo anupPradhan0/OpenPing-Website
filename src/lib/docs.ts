@@ -29,6 +29,7 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
     group: "Templates",
     pages: [
       { slug: "templates", nav: "Templates", title: "Message templates", text: "Messages that Meta has approved, so you can send them at any time." },
+      { slug: "create-a-template", nav: "Create a template", title: "Create a template", text: "Write a message and send it to Meta for approval." },
     ],
   },
 ]

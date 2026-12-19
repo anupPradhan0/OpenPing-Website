@@ -18,6 +18,7 @@ import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsCampaignReportRouteImport } from './routes/docs/campaign-report'
 import { Route as DocsContactFieldsRouteImport } from './routes/docs/contact-fields'
 import { Route as DocsContactsRouteImport } from './routes/docs/contacts'
+import { Route as DocsCreateATemplateRouteImport } from './routes/docs/create-a-template'
 import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
 import { Route as DocsPipelinesRouteImport } from './routes/docs/pipelines'
@@ -72,6 +73,11 @@ const DocsContactsRoute = DocsContactsRouteImport.update({
   path: '/contacts',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsCreateATemplateRoute = DocsCreateATemplateRouteImport.update({
+  id: '/create-a-template',
+  path: '/create-a-template',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsImportContactsRoute = DocsImportContactsRouteImport.update({
   id: '/import-contacts',
   path: '/import-contacts',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
+  '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
+  '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/docs/campaign-report': typeof DocsCampaignReportRoute
   '/docs/contact-fields': typeof DocsContactFieldsRoute
   '/docs/contacts': typeof DocsContactsRoute
+  '/docs/create-a-template': typeof DocsCreateATemplateRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
+    | '/docs/create-a-template'
     | '/docs/import-contacts'
     | '/docs/opt-outs'
     | '/docs/pipelines'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
+    | '/docs/create-a-template'
     | '/docs/import-contacts'
     | '/docs/opt-outs'
     | '/docs/pipelines'
@@ -218,6 +229,7 @@ export interface FileRouteTypes {
     | '/docs/campaign-report'
     | '/docs/contact-fields'
     | '/docs/contacts'
+    | '/docs/create-a-template'
     | '/docs/import-contacts'
     | '/docs/opt-outs'
     | '/docs/pipelines'
@@ -302,6 +314,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsContactsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/create-a-template': {
+      id: '/docs/create-a-template'
+      path: '/create-a-template'
+      fullPath: '/docs/create-a-template'
+      preLoaderRoute: typeof DocsCreateATemplateRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/import-contacts': {
       id: '/docs/import-contacts'
       path: '/import-contacts'
@@ -365,6 +384,7 @@ interface DocsRouteChildren {
   DocsCampaignReportRoute: typeof DocsCampaignReportRoute
   DocsContactFieldsRoute: typeof DocsContactFieldsRoute
   DocsContactsRoute: typeof DocsContactsRoute
+  DocsCreateATemplateRoute: typeof DocsCreateATemplateRoute
   DocsImportContactsRoute: typeof DocsImportContactsRoute
   DocsOptOutsRoute: typeof DocsOptOutsRoute
   DocsPipelinesRoute: typeof DocsPipelinesRoute
@@ -380,6 +400,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsCampaignReportRoute: DocsCampaignReportRoute,
   DocsContactFieldsRoute: DocsContactFieldsRoute,
   DocsContactsRoute: DocsContactsRoute,
+  DocsCreateATemplateRoute: DocsCreateATemplateRoute,
   DocsImportContactsRoute: DocsImportContactsRoute,
   DocsOptOutsRoute: DocsOptOutsRoute,
   DocsPipelinesRoute: DocsPipelinesRoute,
