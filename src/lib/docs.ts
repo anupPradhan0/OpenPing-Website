@@ -63,6 +63,12 @@ export const DOCS: { group: string; pages: DocPage[] }[] = [
       { slug: "api", nav: "API", title: "Use OpenPing from your own code", text: "Make a token and call the OpenPing API." },
     ],
   },
+  {
+    group: "Teams and billing",
+    pages: [
+      { slug: "team", nav: "Team and roles", title: "Team and roles", text: "Add people, and choose what each of them can see and do.", ee: true },
+    ],
+  },
 ]
 
 export const docPages = () => DOCS.flatMap((g) => g.pages)

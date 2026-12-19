@@ -36,6 +36,7 @@ import { Route as DocsSelfHostRouteImport } from './routes/docs/self-host'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
 import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
 import { Route as DocsSettingsRouteImport } from './routes/docs/settings'
+import { Route as DocsTeamRouteImport } from './routes/docs/team'
 import { Route as DocsTemplatesRouteImport } from './routes/docs/templates'
 import { Route as DocsWhatIsACampaignRouteImport } from './routes/docs/what-is-a-campaign'
 
@@ -174,6 +175,11 @@ const DocsSettingsRoute = DocsSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsTeamRoute = DocsTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsTemplatesRoute = DocsTemplatesRouteImport.update({
   id: '/templates',
   path: '/templates',
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/settings': typeof DocsSettingsRoute
+  '/docs/team': typeof DocsTeamRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/': typeof DocsIndexRoute
@@ -242,6 +249,7 @@ export interface FileRoutesByTo {
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/settings': typeof DocsSettingsRoute
+  '/docs/team': typeof DocsTeamRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs': typeof DocsIndexRoute
@@ -274,6 +282,7 @@ export interface FileRoutesById {
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
   '/docs/settings': typeof DocsSettingsRoute
+  '/docs/team': typeof DocsTeamRoute
   '/docs/templates': typeof DocsTemplatesRoute
   '/docs/what-is-a-campaign': typeof DocsWhatIsACampaignRoute
   '/docs/': typeof DocsIndexRoute
@@ -307,6 +316,7 @@ export interface FileRouteTypes {
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/settings'
+    | '/docs/team'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
     | '/docs/'
@@ -337,6 +347,7 @@ export interface FileRouteTypes {
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/settings'
+    | '/docs/team'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
     | '/docs'
@@ -368,6 +379,7 @@ export interface FileRouteTypes {
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
     | '/docs/settings'
+    | '/docs/team'
     | '/docs/templates'
     | '/docs/what-is-a-campaign'
     | '/docs/'
@@ -572,6 +584,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsSettingsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/team': {
+      id: '/docs/team'
+      path: '/team'
+      fullPath: '/docs/team'
+      preLoaderRoute: typeof DocsTeamRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/templates': {
       id: '/docs/templates'
       path: '/templates'
@@ -611,6 +630,7 @@ interface DocsRouteChildren {
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
   DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
   DocsSettingsRoute: typeof DocsSettingsRoute
+  DocsTeamRoute: typeof DocsTeamRoute
   DocsTemplatesRoute: typeof DocsTemplatesRoute
   DocsWhatIsACampaignRoute: typeof DocsWhatIsACampaignRoute
   DocsIndexRoute: typeof DocsIndexRoute
@@ -638,6 +658,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsSendACampaignRoute: DocsSendACampaignRoute,
   DocsSendingLimitsRoute: DocsSendingLimitsRoute,
   DocsSettingsRoute: DocsSettingsRoute,
+  DocsTeamRoute: DocsTeamRoute,
   DocsTemplatesRoute: DocsTemplatesRoute,
   DocsWhatIsACampaignRoute: DocsWhatIsACampaignRoute,
   DocsIndexRoute: DocsIndexRoute,
