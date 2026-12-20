@@ -10,14 +10,14 @@ function Page() {
     <Doc slug="sdk-php">
       <InShort>
         <ul>
-          <li>Install the SDK from GitHub. It is not on a package site yet.</li>
+          <li>Install the SDK from GitHub. It is not on Packagist yet.</li>
           <li>Save two values: your OpenPing address and your token.</li>
           <li>The code parts below go in one file, one after the other.</li>
         </ul>
       </InShort>
       <Section title="Install">
         <p>You need: PHP 8.1 or newer, with curl, json and mbstring, and Composer.</p>
-        <pre><code>{`git clone https://github.com/openping-in/OpenPing-SDK.git
+        <pre><code>{`git clone --branch v0.1.1 https://github.com/openping-in/OpenPing-SDK.git
 composer config repositories.openping path ./OpenPing-SDK/php
 composer require openping/openping`}</code></pre>
         <p>Run this in a folder that has a <code>composer.json</code>. Keep the <code>OpenPing-SDK</code> folder, because your project links to it.</p>
@@ -124,6 +124,110 @@ echo "$report->total $report->delivered_total $report->read_total", PHP_EOL;`}</
 }`}</code></pre>
         <p><code>can_reply</code> is true for 24 hours after the person’s last message. After that, send a template.</p>
       </Section>
+      <Section title="Send a picture or file">
+        <p>First upload the file, then send it. This works only while <code>can_reply</code> is true.</p>
+        <pre><code>{`function sendFile(InboxApi $inbox, string $chatId, string $kind, string $path, string $caption = ''): void
+{
+    $asset = $inbox->upload($kind, new SplFileObject($path));
+    $inbox->send($chatId, ['type' => $kind, 'asset_id' => $asset->id, 'text' => $caption]);
+}
+
+sendFile($inbox, $chatId, 'image', 'receipt.png', 'Your receipt');`}</code></pre>
+        <p>The kind is <code>image</code>, <code>video</code>, <code>audio</code>, <code>document</code> or <code>sticker</code>. Audio and stickers have no caption. See <D to="api-fields" hash="files">the types and sizes</D>.</p>
+      </Section>
+      <Section title="Save files people send you">
+        <p>A message with a file has <code>media</code>. When its state is <code>READY</code>, you can get the file. The SDK puts each file in the temp folder first.</p>
+        <pre><code>{`foreach ($inbox->messages($chatId)->messages as $message) {
+    if ($message->media && $message->media->state === 'READY') {
+        $file = $inbox->download($message->media->id);
+        copy($file->getPathname(), $message->media->id);
+    }
+}`}</code></pre>
+        <Callout kind="warn"><code>media</code> also has a <code>filename</code>. The other person chose it, so do not use it as a path on your server. The code here uses the id.</Callout>
+      </Section>
+      <Section title="Import a contact file">
+        <p>Use a <code>.csv</code> or <code>.xlsx</code> file with a <code>name</code> and a <code>phone</code> column. OpenPing reads it in the background, so wait until it is done.</p>
+        <pre><code>{`function importContacts(ContactsApi $contacts, string $path): object
+{
+    $upload = $contacts->createUpload(basename($path), new SplFileObject($path))->upload;
+    while ($upload->status === 'IMPORTING') {
+        sleep(1);
+        $upload = $contacts->getUpload($upload->id)->upload;
+    }
+    if ($upload->status !== 'DONE') {
+        throw new RuntimeException("The import ended as $upload->status");
+    }
+    return $upload;
+}
+
+$peopleFile = importContacts($contacts, 'people.csv');
+echo $peopleFile->contacts, ' contacts', PHP_EOL;`}</code></pre>
+        <p>Other column names? See <D to="integrate" hash="import-a-big-list">Import a big list</D>.</p>
+      </Section>
+      <Section title="Plan, pause or stop a campaign">
+        <p>This one goes to the people from the file, one day from now. A column such as <code>city</code> works in a template too: write <code>contact.city</code>.</p>
+        <pre><code>{`$once = new Client(['headers' => ['Idempotency-Key' => 'new-year-2027']]);
+$planned = (new BroadcastsApi($once, $config))->createBroadcast([
+    'name' => 'New year offer',
+    'template_id' => findTemplate($broadcasts, 'order_shipped'),
+    'upload_id' => $peopleFile->id,
+    'variables' => ['body' => ['1' => 'contact.name', '2' => '1042']],
+    'scheduled_at' => date(DATE_ATOM, strtotime('+1 day')),
+])->broadcast;
+
+$broadcasts->pauseBroadcast($planned->id);
+$broadcasts->cancelBroadcast($planned->id);`}</code></pre>
+        <p><code>pauseBroadcast</code> stops it for now, and <code>retryBroadcast</code> continues it. <code>cancelBroadcast</code> stops it for good.</p>
+        <Callout kind="warn">If you pause a planned campaign and then continue it, it starts right away. It does not wait for its time.</Callout>
+      </Section>
+      <Section title="Save a report as a file">
+        <p>The CSV has one line for each person, with the result and the reason if it failed.</p>
+        <pre><code>{`file_put_contents('report.csv', $broadcasts->exportBroadcast($campaign->id));`}</code></pre>
+      </Section>
+      <Section title="Make a template">
+        <p>Meta must approve it before you can send it. That can take some minutes or a day.</p>
+        <pre><code>{`$templates = new OpenPing\\Api\\TemplatesApi($http, $config);
+$made = $templates->createTemplate([
+    'name' => 'order_ready',
+    'category' => 'UTILITY',
+    'language' => 'en_US',
+    'body' => ['text' => 'Hi {{1}}, your order {{2}} is ready.', 'examples' => ['Priya', '1042']],
+    'buttons' => [[
+        'type' => 'URL',
+        'text' => 'See order',
+        'url' => 'https://example.com/orders/{{1}}',
+        'example' => 'https://example.com/orders/1042',
+    ]],
+])->template;
+echo $made->status, PHP_EOL; // PENDING until Meta decides`}</code></pre>
+        <p>Give one example for each blank. Read the state again later with <code>listTemplates</code>. If Meta says no, the reason is in <code>rejected_reason</code>. See <D to="api-fields" hash="templates">all the fields</D>.</p>
+      </Section>
+      <Section title="Stop messages to a person">
+        <p>Use this when someone turns off messages in your app. Campaigns then skip them, and <code>send</code> gives the error 409.</p>
+        <pre><code>{`$person = $contacts->listContacts(q: '1234000001')->contacts[0];
+$contacts->optOutContact($person->id); // no more messages
+$contacts->optInContact($person->id);  // allowed again`}</code></pre>
+        <p>If they answer STOP in WhatsApp, OpenPing does this by itself. See <D to="opt-outs">Opt-outs</D>.</p>
+      </Section>
+      <Section title="Get all your contacts">
+        <p>A list gives at most 200 rows at a time. Ask again until you have them all.</p>
+        <pre><code>{`function allContacts(ContactsApi $contacts): Generator
+{
+    for ($offset = 0; ; $offset += 200) {
+        $page = $contacts->listContacts(limit: 200, offset: $offset, order: 'asc');
+        yield from $page->contacts;
+        if ($offset + 200 >= $page->total) {
+            return;
+        }
+    }
+}
+
+$count = 0;
+foreach (allContacts($contacts) as $contact) {
+    $count++;
+}
+echo $count, PHP_EOL;`}</code></pre>
+      </Section>
       <Section title="Handle errors">
         <pre><code>{`try {
     $inbox->send($chatId, ['type' => 'text', 'text' => 'Hello']);
@@ -141,7 +245,7 @@ echo "$report->total $report->delivered_total $report->read_total", PHP_EOL;`}</
             <tr><td>Answer</td><td>An object: <code>$answer-&gt;total</code></td></tr>
           </tbody>
         </table>
-        <p>See <D to="api-reference">every method</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/php" target="_blank" rel="noreferrer">PHP source code</a>.</p>
+        <p>See <D to="api-reference">every method</D>, <D to="api-fields">every field</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/php" target="_blank" rel="noreferrer">PHP source code</a>.</p>
       </Section>
     </Doc>
   )
