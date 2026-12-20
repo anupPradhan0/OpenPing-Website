@@ -10,14 +10,17 @@ function Page() {
     <Doc slug="sdk-python">
       <InShort>
         <ul>
-          <li>Install the SDK from GitHub. It is not on a package site yet.</li>
+          <li>Install the SDK with <code>pip install openping</code>.</li>
           <li>Save two values: your OpenPing address and your token.</li>
           <li>The code parts below go in one file, one after the other.</li>
         </ul>
       </InShort>
       <Section title="Install">
         <p>You need: Python 3.11 or newer.</p>
-        <pre><code>{`pip install "git+https://github.com/openping-in/OpenPing-SDK.git#subdirectory=python"`}</code></pre>
+        <pre><code>{`pip install openping`}</code></pre>
+        <p>The package is on <a href="https://pypi.org/project/openping/" target="_blank" rel="noreferrer">PyPI</a>. To get a newer version later:</p>
+        <pre><code>{`pip install --upgrade openping`}</code></pre>
+        <Callout kind="tip">While the version starts with 0, a change in the second number can change how a method works. Read the <a href="https://github.com/openping-in/OpenPing-SDK/releases" target="_blank" rel="noreferrer">list of changes</a> before you update.</Callout>
       </Section>
       <Section title="Save your address and token">
         <p>Put them in a file called <code>.env</code>. <D to="api" hash="make-a-token">Make a token</D> first.</p>
@@ -129,6 +132,119 @@ print(report["total"], report["delivered_total"], report["read_total"])`}</code>
 answer_new_chats()`}</code></pre>
         <p><code>can_reply</code> is true for 24 hours after the person’s last message. After that, send a template.</p>
       </Section>
+      <Section title="Send a picture or file">
+        <p>First upload the file, then send it. This works only while <code>can_reply</code> is true.</p>
+        <pre><code>{`def send_file(chat_id, kind, path, caption=""):
+    asset = inbox.upload(kind, path)
+    inbox.send(chat_id, {"type": kind, "asset_id": asset["id"], "text": caption})
+
+
+send_file(chat_id, "image", "receipt.png", "Your receipt")`}</code></pre>
+        <p>The kind is <code>image</code>, <code>video</code>, <code>audio</code>, <code>document</code> or <code>sticker</code>. Audio and stickers have no caption. See <D to="api-fields" hash="files">the types and sizes</D>.</p>
+      </Section>
+      <Section title="Save files people send you">
+        <p>A message with a file has <code>media</code>. When its state is <code>READY</code>, you can get the file.</p>
+        <pre><code>{`from pathlib import Path
+
+
+def save_files(chat_id, folder="."):
+    for message in inbox.messages(chat_id)["messages"]:
+        media = message["media"]
+        if media and media["state"] == "READY":
+            Path(folder, media["id"]).write_bytes(inbox.download(media["id"]))
+
+
+save_files(chat_id)`}</code></pre>
+        <Callout kind="warn"><code>media</code> also has a <code>filename</code>. The other person chose it, so do not use it as a path on your server. The code here uses the id.</Callout>
+      </Section>
+      <Section title="Import a contact file">
+        <p>Use a <code>.csv</code> or <code>.xlsx</code> file with a <code>name</code> and a <code>phone</code> column. OpenPing reads it in the background, so wait until it is done.</p>
+        <pre><code>{`import time
+
+
+def import_contacts(path):
+    upload = contacts.create_upload(os.path.basename(path), path)["upload"]
+    while upload["status"] == "IMPORTING":
+        time.sleep(1)
+        upload = contacts.get_upload(upload["id"])["upload"]
+    if upload["status"] != "DONE":
+        raise RuntimeError(f"The import ended as {upload['status']}")
+    return upload
+
+
+people_file = import_contacts("people.csv")
+print(people_file["contacts"], "contacts")`}</code></pre>
+        <p>Other column names? See <D to="integrate" hash="import-a-big-list">Import a big list</D>.</p>
+      </Section>
+      <Section title="Plan, pause or stop a campaign">
+        <p>This one goes to the people from the file, one day from now. A column such as <code>city</code> works in a template too: write <code>contact.city</code>.</p>
+        <pre><code>{`from datetime import datetime, timedelta, timezone
+
+planned = broadcasts.create_broadcast(
+    {
+        "name": "New year offer",
+        "template_id": find_template("order_shipped")["id"],
+        "upload_id": people_file["id"],
+        "variables": {"body": {"1": "contact.name", "2": "1042"}},
+        "scheduled_at": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat(),
+    },
+    _headers={"Idempotency-Key": "new-year-2027"},
+)["broadcast"]
+
+broadcasts.pause_broadcast(planned["id"])
+broadcasts.cancel_broadcast(planned["id"])`}</code></pre>
+        <p><code>pause_broadcast</code> stops it for now, and <code>retry_broadcast</code> continues it. <code>cancel_broadcast</code> stops it for good.</p>
+        <Callout kind="warn">If you pause a planned campaign and then continue it, it starts right away. It does not wait for its time.</Callout>
+      </Section>
+      <Section title="Save a report as a file">
+        <p>The CSV has one line for each person, with the result and the reason if it failed.</p>
+        <pre><code>{`Path("report.csv").write_text(broadcasts.export_broadcast(campaign_id))`}</code></pre>
+      </Section>
+      <Section title="Make a template">
+        <p>Meta must approve it before you can send it. That can take some minutes or a day.</p>
+        <pre><code>{`templates = openping.TemplatesApi(client)
+made = templates.create_template(openping.TemplateCreate.from_dict({
+    "name": "order_ready",
+    "category": "UTILITY",
+    "language": "en_US",
+    "body": {"text": "Hi {{1}}, your order {{2}} is ready.", "examples": ["Priya", "1042"]},
+    "buttons": [{
+        "type": "URL",
+        "text": "See order",
+        "url": "https://example.com/orders/{{1}}",
+        "example": "https://example.com/orders/1042",
+    }],
+}))["template"]
+print(made["status"])  # PENDING until Meta decides`}</code></pre>
+        <Callout kind="tip">For a template with buttons, use <code>TemplateCreate.from_dict</code> as here. If you give a plain <code>dict</code>, version 0.1.1 loses the buttons.</Callout>
+        <p>Give one example for each blank. Read the state again later with <code>list_templates</code>. If Meta says no, the reason is in <code>rejected_reason</code>. See <D to="api-fields" hash="templates">all the fields</D>.</p>
+      </Section>
+      <Section title="Stop messages to a person">
+        <p>Use this when someone turns off messages in your app. Campaigns then skip them, and <code>send</code> gives the error 409.</p>
+        <pre><code>{`def find_contact(number):
+    found = contacts.list_contacts(q=number)["contacts"]
+    return found[0] if found else None
+
+
+person = find_contact("1234000001")
+contacts.opt_out_contact(person["id"])  # no more messages
+contacts.opt_in_contact(person["id"])   # allowed again`}</code></pre>
+        <p>If they answer STOP in WhatsApp, OpenPing does this by itself. See <D to="opt-outs">Opt-outs</D>.</p>
+      </Section>
+      <Section title="Get all your contacts">
+        <p>A list gives at most 200 rows at a time. Ask again until you have them all.</p>
+        <pre><code>{`def all_contacts():
+    start = 0
+    while True:
+        page = contacts.list_contacts(limit=200, offset=start, order="asc")
+        yield from page["contacts"]
+        start += 200
+        if start >= page["total"]:
+            return
+
+
+print(sum(1 for _ in all_contacts()))`}</code></pre>
+      </Section>
       <Section title="Handle errors">
         <pre><code>{`try:
     inbox.send(chat_id, {"type": "text", "text": "Hello"})
@@ -145,7 +261,7 @@ except openping.ApiException as error:
             <tr><td>Answer</td><td>A Python <code>dict</code>: <code>answer["total"]</code></td></tr>
           </tbody>
         </table>
-        <p>See <D to="api-reference">every method</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/python" target="_blank" rel="noreferrer">Python source code</a>.</p>
+        <p>See <D to="api-reference">every method</D>, <D to="api-fields">every field</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/python" target="_blank" rel="noreferrer">Python source code</a>.</p>
       </Section>
     </Doc>
   )
