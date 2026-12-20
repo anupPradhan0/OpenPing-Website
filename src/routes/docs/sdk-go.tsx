@@ -10,17 +10,17 @@ function Page() {
     <Doc slug="sdk-go">
       <InShort>
         <ul>
-          <li>Install the SDK from GitHub. It is not on a package site yet.</li>
+          <li>Install the SDK with <code>go get github.com/openping-in/OpenPing-SDK/go</code>.</li>
           <li>Save two values: your OpenPing address and your token.</li>
           <li>The code parts below go in one file, one after the other.</li>
         </ul>
       </InShort>
       <Section title="Install">
-        <p>You need: Go 1.23 or newer.</p>
-        <pre><code>{`git clone https://github.com/openping-in/OpenPing-SDK.git
-go mod edit -replace github.com/openping-in/OpenPing-SDK/go=./OpenPing-SDK/go
-go get github.com/openping-in/OpenPing-SDK/go`}</code></pre>
-        <p>Run this in a folder that has a <code>go.mod</code>. The <code>replace</code> line is needed: without it, Go refuses the package.</p>
+        <p>You need: Go 1.23 or newer, and a folder with a <code>go.mod</code>. To make one, run <code>go mod init my-app</code>.</p>
+        <pre><code>{`go get github.com/openping-in/OpenPing-SDK/go`}</code></pre>
+        <p>The package is on <a href="https://pkg.go.dev/github.com/openping-in/OpenPing-SDK/go" target="_blank" rel="noreferrer">pkg.go.dev</a>. To get a newer version later:</p>
+        <pre><code>{`go get github.com/openping-in/OpenPing-SDK/go@latest`}</code></pre>
+        <Callout kind="tip">While the version starts with 0, a change in the second number can change how a method works. Read the <a href="https://github.com/openping-in/OpenPing-SDK/releases" target="_blank" rel="noreferrer">list of changes</a> before you update.</Callout>
       </Section>
       <Section title="Save your address and token">
         <p>Put them in a file called <code>.env</code>. <D to="api" hash="make-a-token">Make a token</D> first.</p>
@@ -35,7 +35,6 @@ OPENPING_TOKEN=op_pat_your_token`}</code></pre>
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"log"
 	"net/http"
@@ -230,7 +229,194 @@ func report(client *openping.APIClient, campaignID string) (Report, error) {
 }`}</code></pre>
         <p><code>can_reply</code> is true for 24 hours after the person’s last message. After that, send a template.</p>
       </Section>
+      <Section title="Send a picture or file">
+        <p>First upload the file, then send it. This works only while <code>CanReply</code> is true.</p>
+        <pre><code>{`func sendFile(client *openping.APIClient, chatID, kind, path, caption string) error {
+	file, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	asset, err := read[Row](client.InboxAPI.Upload(ctx).Kind(kind).File(file).Execute())
+	if err != nil {
+		return err
+	}
+	body := openping.NewSendBody()
+	body.SetType(kind)
+	body.SetAssetId(asset.ID)
+	body.SetText(caption)
+	_, _, err = client.InboxAPI.Send(ctx, chatID).SendBody(*body).Execute()
+	return err
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`err = sendFile(client, chatID, "image", "receipt.png", "Your receipt")`}</code></pre>
+        <p>The kind is <code>image</code>, <code>video</code>, <code>audio</code>, <code>document</code> or <code>sticker</code>. Audio and stickers have no caption. See <D to="api-fields" hash="files">the types and sizes</D>.</p>
+      </Section>
+      <Section title="Save files people send you">
+        <p>A message with a file has <code>media</code>. When its state is <code>READY</code>, you can get the file.</p>
+        <p>Add <code>"io"</code> to the imports at the top of <code>main.go</code>.</p>
+        <pre><code>{`func saveFiles(client *openping.APIClient, chatID string) error {
+	thread, err := read[struct {
+		Messages []struct {
+			Media *struct{ ID, State string }
+		}
+	}](client.InboxAPI.Messages(ctx, chatID).Execute())
+	if err != nil {
+		return err
+	}
+	for _, m := range thread.Messages {
+		if m.Media == nil || m.Media.State != "READY" {
+			continue
+		}
+		// The SDK saves the file in the temp folder. Copy it, then remove it there.
+		temp, _, err := client.InboxAPI.Download(ctx, m.Media.ID).Execute()
+		if err != nil {
+			return err
+		}
+		data, err := io.ReadAll(temp)
+		temp.Close()
+		os.Remove(temp.Name())
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(m.Media.ID, data, 0o600); err != nil {
+			return err
+		}
+	}
+	return nil
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`err = saveFiles(client, chatID)`}</code></pre>
+        <Callout kind="warn"><code>media</code> also has a <code>filename</code>. The other person chose it, so do not use it as a path on your server. The code here uses the id.</Callout>
+      </Section>
+      <Section title="Import a contact file">
+        <p>Use a <code>.csv</code> or <code>.xlsx</code> file with a <code>name</code> and a <code>phone</code> column. OpenPing reads it in the background, so wait until it is done.</p>
+        <p>Add <code>"path/filepath"</code> and <code>"time"</code> to the imports at the top of <code>main.go</code>.</p>
+        <pre><code>{`type Upload struct {
+	ID       string
+	Status   string
+	Contacts int
+}
+
+func importContacts(client *openping.APIClient, path string) (Upload, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return Upload{}, err
+	}
+	defer file.Close()
+	answer, err := read[struct{ Upload Upload }](client.ContactsAPI.CreateUpload(ctx).FileName(filepath.Base(path)).Body(file).Execute())
+	for err == nil && answer.Upload.Status == "IMPORTING" {
+		time.Sleep(time.Second)
+		answer, err = read[struct{ Upload Upload }](client.ContactsAPI.GetUpload(ctx, answer.Upload.ID).Execute())
+	}
+	if err == nil && answer.Upload.Status != "DONE" {
+		err = fmt.Errorf("the import ended as %s", answer.Upload.Status)
+	}
+	return answer.Upload, err
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`people, err := importContacts(client, "people.csv")`}</code></pre>
+        <p>Other column names? See <D to="integrate" hash="import-a-big-list">Import a big list</D>.</p>
+      </Section>
+      <Section title="Plan, pause or stop a campaign">
+        <p>This one goes to the people from the file, one day from now. A column such as <code>city</code> works in a template too: write <code>contact.city</code>.</p>
+        <pre><code>{`func planCampaign(template, uploadID string, at time.Time, key string) (string, error) {
+	client := connect()
+	client.GetConfig().AddDefaultHeader("Idempotency-Key", key)
+
+	templateID, err := findTemplate(client, template)
+	if err != nil {
+		return "", err
+	}
+	body := openping.NewBroadcastCreate("New year offer", templateID)
+	body.SetUploadId(uploadID)
+	body.SetVariables(map[string]interface{}{"body": map[string]string{"1": "contact.name", "2": "1042"}})
+	body.SetScheduledAt(at)
+	made, err := read[struct{ Broadcast Row }](client.BroadcastsAPI.CreateBroadcast(ctx).BroadcastCreate(*body).Execute())
+	return made.Broadcast.ID, err
+}
+
+func stopCampaign(client *openping.APIClient, campaignID string) error {
+	if _, _, err := client.BroadcastsAPI.PauseBroadcast(ctx, campaignID).Execute(); err != nil {
+		return err
+	}
+	_, _, err := client.BroadcastsAPI.CancelBroadcast(ctx, campaignID).Execute()
+	return err
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`plannedID, err := planCampaign("order_shipped", people.ID, time.Now().Add(24*time.Hour), "new-year-2027")`}</code></pre>
+        <p><code>PauseBroadcast</code> stops it for now, and <code>RetryBroadcast</code> continues it. <code>CancelBroadcast</code> stops it for good.</p>
+        <Callout kind="warn">If you pause a planned campaign and then continue it, it starts right away. It does not wait for its time.</Callout>
+      </Section>
+      <Section title="Save a report as a file">
+        <p>The CSV has one line for each person, with the result and the reason if it failed.</p>
+        <pre><code>{`func saveReport(client *openping.APIClient, campaignID string) error {
+	csv, _, err := client.BroadcastsAPI.ExportBroadcast(ctx, campaignID).Execute()
+	if err != nil {
+		return err
+	}
+	return os.WriteFile("report.csv", []byte(csv), 0o600)
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`err = saveReport(client, id)`}</code></pre>
+      </Section>
+      <Section title="Make a template">
+        <p>Meta must approve it before you can send it. That can take some minutes or a day.</p>
+        <pre><code>{`func makeTemplate(client *openping.APIClient) (string, error) {
+	text := openping.NewBodyComponent("Hi {{1}}, your order {{2}} is ready.")
+	text.SetExamples([]string{"Priya", "1042"})
+	button := openping.NewUrlButton("See order", "https://example.com/orders/{{1}}")
+	button.SetExample("https://example.com/orders/1042")
+
+	body := openping.NewTemplateCreate("order_ready", "UTILITY")
+	body.SetBody(*text)
+	body.SetButtons([]openping.ButtonsInner{openping.UrlButtonAsButtonsInner(button)})
+	made, err := read[struct {
+		Template struct{ Status string }
+	}](client.TemplatesAPI.CreateTemplate(ctx).TemplateCreate(*body).Execute())
+	return made.Template.Status, err // PENDING until Meta decides
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`status, err := makeTemplate(client)`}</code></pre>
+        <p>Give one example for each blank. Read the state again later with <code>ListTemplates</code>. If Meta says no, the reason is in <code>rejected_reason</code>. See <D to="api-fields" hash="templates">all the fields</D>.</p>
+      </Section>
+      <Section title="Stop messages to a person">
+        <p>Use this when someone turns off messages in your app. Campaigns then skip them, and <code>Send</code> gives the error 409.</p>
+        <pre><code>{`func stopMessages(client *openping.APIClient, number string) error {
+	found, err := read[struct{ Contacts []Row }](client.ContactsAPI.ListContacts(ctx).Q(number).Execute())
+	if err != nil || len(found.Contacts) == 0 {
+		return err
+	}
+	_, _, err = client.ContactsAPI.OptOutContact(ctx, found.Contacts[0].ID).Execute()
+	return err // OptInContact allows messages again
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`err = stopMessages(client, "1234000001")`}</code></pre>
+        <p>If they answer STOP in WhatsApp, OpenPing does this by itself. See <D to="opt-outs">Opt-outs</D>.</p>
+      </Section>
+      <Section title="Get all your contacts">
+        <p>A list gives at most 200 rows at a time. Ask again until you have them all.</p>
+        <pre><code>{`func allContacts(client *openping.APIClient) ([]Row, error) {
+	var all []Row
+	for {
+		page, err := read[struct {
+			Contacts []Row
+			Total    int
+		}](client.ContactsAPI.ListContacts(ctx).Limit(200).Offset(int32(len(all))).Order("asc").Execute())
+		if err != nil {
+			return nil, err
+		}
+		all = append(all, page.Contacts...)
+		if len(page.Contacts) == 0 || len(all) >= page.Total {
+			return all, nil
+		}
+	}
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`everyone, err := allContacts(client)`}</code></pre>
+      </Section>
       <Section title="Handle errors">
+        <p>Add <code>"errors"</code> to the imports at the top of <code>main.go</code>.</p>
         <pre><code>{`func explain(err error) {
 	var refused *openping.GenericOpenAPIError
 	if errors.As(err, &refused) {
@@ -247,10 +433,10 @@ func report(client *openping.APIClient, campaignID string) (Report, error) {
           <tbody>
             <tr><td>Method</td><td><code>CreateContact</code></td></tr>
             <tr><td>Field you send</td><td><code>SetTemplateId</code></td></tr>
-            <tr><td>Answer</td><td><code>interface&#123;&#125;</code>. The <code>read</code> helper below turns it into your struct</td></tr>
+            <tr><td>Answer</td><td><code>interface&#123;&#125;</code>. The <code>read</code> helper above turns it into your struct</td></tr>
           </tbody>
         </table>
-        <p>See <D to="api-reference">every method</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/go" target="_blank" rel="noreferrer">Go source code</a>.</p>
+        <p>See <D to="api-reference">every method</D>, <D to="api-fields">every field</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/go" target="_blank" rel="noreferrer">Go source code</a>.</p>
       </Section>
     </Doc>
   )
