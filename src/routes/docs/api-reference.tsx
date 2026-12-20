@@ -12,6 +12,7 @@ function Page() {
         <ul>
           <li>Python, Rust and this page write names like <code>create_contact</code>.</li>
           <li>TypeScript and PHP write <code>createContact</code>. Go writes <code>CreateContact</code>.</li>
+          <li>What to put in each one is in <D to="api-fields">API fields</D>.</li>
           <li>The API calls a campaign a <strong>broadcast</strong>, and an automation a <strong>flow</strong>.</li>
         </ul>
       </InShort>
@@ -33,8 +34,8 @@ function Page() {
             <tr><td><code>create_contact</code></td><td>Add a contact, or get the one with that number</td><td><code>POST /contacts</code></td></tr>
             <tr><td><code>opt_out_contact</code></td><td>Stop all messages to this person</td><td><code>PUT /contacts/&#123;contact_id&#125;/opt-out</code></td></tr>
             <tr><td><code>opt_in_contact</code></td><td>Allow messages again</td><td><code>DELETE /contacts/&#123;contact_id&#125;/opt-out</code></td></tr>
-            <tr><td><code>read_headers</code></td><td>Read the column names of a file. Not usable from the SDKs yet</td><td><code>POST /contacts/uploads/headers</code></td></tr>
-            <tr><td><code>create_upload</code></td><td>Import a file. <D to="integrate" hash="import-a-big-list">Not usable from the SDKs yet</D></td><td><code>POST /contacts/uploads</code></td></tr>
+            <tr><td><code>read_headers</code></td><td>Read the column names of a file. Saves nothing</td><td><code>POST /contacts/uploads/headers</code></td></tr>
+            <tr><td><code>create_upload</code></td><td><D to="integrate" hash="import-a-big-list">Import a file</D></td><td><code>POST /contacts/uploads</code></td></tr>
             <tr><td><code>list_uploads</code></td><td>List your imports</td><td><code>GET /contacts/uploads</code></td></tr>
             <tr><td><code>get_upload</code></td><td>See if an import is done</td><td><code>GET /contacts/uploads/&#123;upload_id&#125;</code></td></tr>
           </tbody>
@@ -69,7 +70,7 @@ function Page() {
             <tr><td><code>preview_broadcast</code></td><td>See what one person would get. Sends nothing</td><td><code>POST /broadcasts/preview</code></td></tr>
             <tr><td><code>get_broadcast</code></td><td>One campaign, with each person’s result</td><td><code>GET /broadcasts/&#123;broadcast_id&#125;</code></td></tr>
             <tr><td><code>broadcast_report</code></td><td>Only the numbers: sent, arrived, read</td><td><code>GET /broadcasts/&#123;broadcast_id&#125;/report</code></td></tr>
-            <tr><td><code>retry_broadcast</code></td><td>Continue a paused or stopped campaign</td><td><code>POST /broadcasts/&#123;broadcast_id&#125;/retry</code></td></tr>
+            <tr><td><code>retry_broadcast</code></td><td>Continue a paused or failed campaign, right away</td><td><code>POST /broadcasts/&#123;broadcast_id&#125;/retry</code></td></tr>
             <tr><td><code>pause_broadcast</code></td><td>Pause a campaign</td><td><code>POST /broadcasts/&#123;broadcast_id&#125;/pause</code></td></tr>
             <tr><td><code>cancel_broadcast</code></td><td>Stop a campaign for good</td><td><code>POST /broadcasts/&#123;broadcast_id&#125;/cancel</code></td></tr>
             <tr><td><code>export_broadcast</code></td><td>The report as a CSV file</td><td><code>GET /broadcasts/&#123;broadcast_id&#125;/export.csv</code></td></tr>

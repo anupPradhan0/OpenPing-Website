@@ -30,7 +30,7 @@ function Page() {
           <li><D to="connect-whatsapp">Connect your WhatsApp number</D>.</li>
           <li><D to="create-a-template">Make a template</D> for each message your app sends first, and wait until Meta approves it.</li>
           <li><D to="api" hash="make-a-token">Make a token</D>.</li>
-          <li>Do you run OpenPing yourself? Set <code>INBOX_REPLIES_ENABLED=true</code> in <code>api/.env</code>. Without it, single messages are refused.</li>
+          <li>Do you run OpenPing yourself? Set <code>INBOX_REPLIES_ENABLED=true</code> in <code>api/.env</code>. Without it, single messages are refused. To send files, also set <code>INBOX_MEDIA_ENABLED=true</code>.</li>
         </ul>
       </Section>
       <Section title="What to build">
@@ -74,11 +74,17 @@ function Page() {
         <p>Leave out the parts your template does not have.</p>
       </Section>
       <Section title="Import a big list">
-        <p>The SDKs cannot send the file yet. Use a normal web request, with the file as the body:</p>
+        <p>Use <code>create_upload</code> with a <code>.csv</code> or <code>.xlsx</code> file. It needs a <code>name</code> and a <code>phone</code> column. The <D to="api" hash="pick-your-language">guide for your language</D> has the code. Without an SDK, the file is the body:</p>
         <pre><code>{`curl -X POST "$OPENPING_URL/contacts/uploads?file_name=people.csv" \\
   -H "Authorization: Bearer $OPENPING_TOKEN" \\
   --data-binary @people.csv`}</code></pre>
-        <p>It can be a <code>.csv</code> or <code>.xlsx</code> file, with a <code>name</code> and a <code>phone</code> column. Ask <code>get_upload</code> until the status is <code>DONE</code>. Then give its id to <code>create_broadcast</code> as <code>upload_id</code>.</p>
+        <p>Ask <code>get_upload</code> until the status is <code>DONE</code>. Then give its id to <code>create_broadcast</code> as <code>upload_id</code>.</p>
+        <ul>
+          <li><strong>Numbers</strong>: write the country code too, such as <code>+91 1234000001</code>. Or put it in its own column, called <code>country_code</code>.</li>
+          <li><strong>Other columns</strong>, such as <code>city</code>, can fill a blank: <code>contact.city</code>.</li>
+          <li><strong>Other names</strong>: if your columns are called “Customer” and “Mobile”, send this text as <code>mapping</code>. <code>read_headers</code> gives you the column names of a file.</li>
+        </ul>
+        <pre><code>{`{"name": "Customer", "phone_number": "Mobile"}`}</code></pre>
       </Section>
       <Section title="What you cannot do yet">
         <table>
@@ -87,11 +93,10 @@ function Page() {
             <tr><td>OpenPing calls your server when a reply or a result comes in (webhooks)</td><td>Ask every minute or so</td></tr>
             <tr><td>Send to a phone number in one call</td><td>Add the contact, start the chat, then send</td></tr>
             <tr><td>A key that stops double sends for single messages</td><td>Save the <code>message_id</code>. After a timeout, look in the chat first</td></tr>
-            <tr><td>Send a file from the Go and Rust SDKs. OpenPing refuses it, because they do not say what type of file it is</td><td>Use a normal web request for <code>/inbox/media</code> and <code>/broadcasts/media</code></td></tr>
             <tr><td>Change, delete or get one contact</td><td>Find it with <code>list_contacts</code> and <code>q</code></td></tr>
             <tr><td>A token with fewer rights</td><td>In the Enterprise Edition, make a <D to="team">person with a small role</D>, and make the token as that person</td></tr>
             <tr><td>Pipelines, contact fields, teams and billing in the SDKs</td><td>Use the app</td></tr>
-            <tr><td>Typed answers</td><td>The SDKs give plain data. The examples show which fields to read</td></tr>
+            <tr><td>Typed answers</td><td>The SDKs give plain data. See <D to="api-fields">every field</D></td></tr>
           </tbody>
         </table>
       </Section>

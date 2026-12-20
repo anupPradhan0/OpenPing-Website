@@ -67,22 +67,23 @@ curl "$OPENPING_URL/auth/me" \\
       </Section>
       <Section title="Pick your language">
         <table>
-          <thead><tr><th>Language</th><th>You need</th><th>Guide</th></tr></thead>
+          <thead><tr><th>Language</th><th>You need</th><th>Install</th><th>Guide</th></tr></thead>
           <tbody>
-            <tr><td><strong>Python</strong></td><td>Python 3.11</td><td><D to="sdk-python">Python SDK</D></td></tr>
-            <tr><td><strong>TypeScript, JavaScript</strong></td><td>Node.js 22.18</td><td><D to="sdk-typescript">TypeScript SDK</D></td></tr>
-            <tr><td><strong>Go</strong></td><td>Go 1.23</td><td><D to="sdk-go">Go SDK</D></td></tr>
-            <tr><td><strong>PHP</strong></td><td>PHP 8.1</td><td><D to="sdk-php">PHP SDK</D></td></tr>
-            <tr><td><strong>Rust</strong></td><td>Current stable</td><td><D to="sdk-rust">Rust SDK</D></td></tr>
+            <tr><td><strong>Python</strong></td><td>Python 3.11</td><td><code>pip install openping</code></td><td><D to="sdk-python">Python SDK</D></td></tr>
+            <tr><td><strong>TypeScript, JavaScript</strong></td><td>Node.js 20</td><td><code>npm install @openping/sdk</code></td><td><D to="sdk-typescript">TypeScript SDK</D></td></tr>
+            <tr><td><strong>Go</strong></td><td>Go 1.23</td><td><code>go get github.com/openping-in/OpenPing-SDK/go</code></td><td><D to="sdk-go">Go SDK</D></td></tr>
+            <tr><td><strong>PHP</strong></td><td>PHP 8.1</td><td>From GitHub</td><td><D to="sdk-php">PHP SDK</D></td></tr>
+            <tr><td><strong>Rust</strong></td><td>Current stable</td><td>From GitHub</td><td><D to="sdk-rust">Rust SDK</D></td></tr>
           </tbody>
         </table>
-        <p>All five have the same methods. Only <D to="integrate" hash="what-you-cannot-do-yet">sending files</D> does not work in Go and Rust yet. They are version 0.1.0 and install from <a href="https://github.com/openping-in/OpenPing-SDK" target="_blank" rel="noreferrer">GitHub</a>. They are not on PyPI, npm, Packagist or crates.io yet.</p>
+        <p>All five have the same methods and the same version, 0.1.1. PHP and Rust install from <a href="https://github.com/openping-in/OpenPing-SDK" target="_blank" rel="noreferrer">GitHub</a> for now.</p>
         <p>Another language? Call the API yourself, as in the test above. <a href="https://github.com/openping-in/OpenPing-SDK/blob/main/openapi.json" target="_blank" rel="noreferrer">openapi.json</a> has every path and field, and opens in Postman.</p>
       </Section>
       <Section title="Next">
         <ul>
           <li><D to="integrate">Add OpenPing to your app</D>: what to build, and what you cannot do yet.</li>
           <li><D to="api-reference">API reference</D>: every method, state and error.</li>
+          <li><D to="api-fields">API fields</D>: what to send and what you get back.</li>
         </ul>
       </Section>
     </Doc>
