@@ -10,17 +10,18 @@ function Page() {
     <Doc slug="sdk-typescript">
       <InShort>
         <ul>
-          <li>Install the SDK from GitHub. It is not on a package site yet.</li>
+          <li>Install the SDK with <code>npm install @openping/sdk</code>.</li>
           <li>Save two values: your OpenPing address and your token.</li>
           <li>The code parts below go in one file, one after the other.</li>
         </ul>
       </InShort>
       <Section title="Install">
-        <p>You need: Node.js 22.18 or newer, in a project with <code>"type": "module"</code> in <code>package.json</code>. Plain JavaScript works too: leave out the types.</p>
-        <pre><code>{`git clone https://github.com/openping-in/OpenPing-SDK.git
-(cd OpenPing-SDK/typescript && npm install)
-npm install ./OpenPing-SDK/typescript`}</code></pre>
-        <p>The second line builds the SDK. Keep the <code>OpenPing-SDK</code> folder, because your project links to it.</p>
+        <p>You need: Node.js 20 or newer. To run the <code>.ts</code> file below without a build step, use 22.18 or newer, in a project with <code>"type": "module"</code> in <code>package.json</code>. Plain JavaScript works too: leave out the types.</p>
+        <pre><code>{`npm install @openping/sdk`}</code></pre>
+        <p>Use it only in code that runs on your server, such as an Express or Next.js route. In the browser, everyone could read your token.</p>
+        <p>The package is on <a href="https://www.npmjs.com/package/@openping/sdk" target="_blank" rel="noreferrer">npm</a>. To get a newer version later:</p>
+        <pre><code>{`npm install @openping/sdk@latest`}</code></pre>
+        <Callout kind="tip">While the version starts with 0, a change in the second number can change how a method works. Read the <a href="https://github.com/openping-in/OpenPing-SDK/releases" target="_blank" rel="noreferrer">list of changes</a> before you update.</Callout>
       </Section>
       <Section title="Save your address and token">
         <p>Put them in a file called <code>.env</code>. <D to="api" hash="make-a-token">Make a token</D> first.</p>
@@ -122,6 +123,125 @@ console.log(report.total, report.delivered_total, report.read_total)`}</code></p
 await answerNewChats()`}</code></pre>
         <p><code>can_reply</code> is true for 24 hours after the person’s last message. After that, send a template.</p>
       </Section>
+      <Section title="Send a picture or file">
+        <p>First upload the file, then send it. This works only while <code>can_reply</code> is true.</p>
+        <pre><code>{`import { readFile, writeFile } from "node:fs/promises"
+import { basename } from "node:path"
+
+async function sendFile(chatId: string, kind: "image" | "video" | "audio" | "document", path: string, mime: string, caption = "") {
+  const file = new File([await readFile(path)], basename(path), { type: mime })
+  const asset = await inbox.upload({ kind, file })
+  await inbox.send({ cid: chatId, sendBody: { type: kind, assetId: asset.id, text: caption } })
+}
+
+await sendFile(chatId, "image", "receipt.png", "image/png", "Your receipt")`}</code></pre>
+        <p>The kind is <code>image</code>, <code>video</code>, <code>audio</code>, <code>document</code> or <code>sticker</code>. Audio and stickers have no caption. Give the right type, such as <code>image/png</code>. OpenPing checks it. See <D to="api-fields" hash="files">the types and sizes</D>.</p>
+      </Section>
+      <Section title="Save files people send you">
+        <p>A message with a file has <code>media</code>. When its state is <code>READY</code>, you can get the file.</p>
+        <pre><code>{`async function saveFiles(chatId: string) {
+  const { messages } = await inbox.messages({ cid: chatId })
+  for (const { media } of messages) {
+    if (media?.state !== "READY") continue
+    const file = await inbox.download({ assetId: media.id })
+    await writeFile(media.id, Buffer.from(await file.arrayBuffer()))
+  }
+}
+
+await saveFiles(chatId)`}</code></pre>
+        <Callout kind="warn"><code>media</code> also has a <code>filename</code>. The other person chose it, so do not use it as a path on your server. The code here uses the id.</Callout>
+      </Section>
+      <Section title="Import a contact file">
+        <p>Use a <code>.csv</code> or <code>.xlsx</code> file with a <code>name</code> and a <code>phone</code> column. OpenPing reads it in the background, so wait until it is done.</p>
+        <pre><code>{`import { openAsBlob } from "node:fs"
+
+async function importContacts(path: string) {
+  let { upload } = await contacts.createUpload({ fileName: basename(path), body: await openAsBlob(path) })
+  while (upload.status === "IMPORTING") {
+    await new Promise((done) => setTimeout(done, 1000))
+    upload = (await contacts.getUpload({ uploadId: upload.id })).upload
+  }
+  if (upload.status !== "DONE") throw new Error(\`The import ended as \${upload.status}\`)
+  return upload
+}
+
+const peopleFile = await importContacts("people.csv")
+console.log(peopleFile.contacts, "contacts")`}</code></pre>
+        <p>Other column names? See <D to="integrate" hash="import-a-big-list">Import a big list</D>.</p>
+      </Section>
+      <Section title="Plan, pause or stop a campaign">
+        <p>This one goes to the people from the file, one day from now. A column such as <code>city</code> works in a template too: write <code>contact.city</code>.</p>
+        <pre><code>{`const { id: templateId } = await findTemplate("order_shipped")
+const { broadcast: planned } = await broadcasts.createBroadcast(
+  {
+    broadcastCreate: {
+      name: "New year offer",
+      templateId,
+      uploadId: peopleFile.id,
+      variables: { body: { 1: "contact.name", 2: "1042" } },
+      scheduledAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+    },
+  },
+  async ({ init }) => ({ headers: { ...init.headers, "Idempotency-Key": "new-year-2027" } }),
+)
+
+await broadcasts.pauseBroadcast({ broadcastId: planned.id })
+await broadcasts.cancelBroadcast({ broadcastId: planned.id })`}</code></pre>
+        <p><code>pauseBroadcast</code> stops it for now, and <code>retryBroadcast</code> continues it. <code>cancelBroadcast</code> stops it for good.</p>
+        <Callout kind="warn">If you pause a planned campaign and then continue it, it starts right away. It does not wait for its time.</Callout>
+      </Section>
+      <Section title="Save a report as a file">
+        <p>The CSV has one line for each person, with the result and the reason if it failed.</p>
+        <pre><code>{`await writeFile("report.csv", await broadcasts.exportBroadcast({ broadcastId: campaignId }))`}</code></pre>
+      </Section>
+      <Section title="Make a template">
+        <p>Meta must approve it before you can send it. That can take some minutes or a day.</p>
+        <pre><code>{`import { TemplatesApi } from "@openping/sdk"
+
+const templates = new TemplatesApi(config)
+const { template: made } = await templates.createTemplate({
+  templateCreate: {
+    name: "order_ready",
+    category: "UTILITY",
+    language: "en_US",
+    body: { text: "Hi {{1}}, your order {{2}} is ready.", examples: ["Priya", "1042"] },
+    buttons: [{
+      type: "URL",
+      text: "See order",
+      url: "https://example.com/orders/{{1}}",
+      example: "https://example.com/orders/1042",
+    }],
+  },
+})
+console.log(made.status) // PENDING until Meta decides`}</code></pre>
+        <p>Give one example for each blank. Read the state again later with <code>listTemplates</code>. If Meta says no, the reason is in <code>rejected_reason</code>. See <D to="api-fields" hash="templates">all the fields</D>.</p>
+      </Section>
+      <Section title="Stop messages to a person">
+        <p>Use this when someone turns off messages in your app. Campaigns then skip them, and <code>send</code> gives the error 409.</p>
+        <pre><code>{`async function findContact(number: string) {
+  const found = await contacts.listContacts({ q: number })
+  return found.contacts[0]
+}
+
+const person = await findContact("1234000001")
+await contacts.optOutContact({ contactId: person.id }) // no more messages
+await contacts.optInContact({ contactId: person.id }) // allowed again`}</code></pre>
+        <p>If they answer STOP in WhatsApp, OpenPing does this by itself. See <D to="opt-outs">Opt-outs</D>.</p>
+      </Section>
+      <Section title="Get all your contacts">
+        <p>A list gives at most 200 rows at a time. Ask again until you have them all.</p>
+        <pre><code>{`async function* allContacts() {
+  for (let offset = 0; ; offset += 200) {
+    const page = await contacts.listContacts({ limit: 200, offset, order: "asc" })
+    yield* page.contacts
+    if (offset + 200 >= page.total) return
+  }
+}
+
+let count = 0
+for await (const contact of allContacts()) count++
+console.log(count)`}</code></pre>
+      </Section>
       <Section title="Handle errors">
         <pre><code>{`try {
   await inbox.send({ cid: chatId, sendBody: { type: "text", text: "Hello" } })
@@ -140,7 +260,7 @@ await answerNewChats()`}</code></pre>
             <tr><td>Answer</td><td>A plain object, with the API’s own names: <code>report.read_total</code></td></tr>
           </tbody>
         </table>
-        <p>See <D to="api-reference">every method</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/typescript" target="_blank" rel="noreferrer">TypeScript source code</a>.</p>
+        <p>See <D to="api-reference">every method</D>, <D to="api-fields">every field</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/typescript" target="_blank" rel="noreferrer">TypeScript source code</a>.</p>
       </Section>
     </Doc>
   )
