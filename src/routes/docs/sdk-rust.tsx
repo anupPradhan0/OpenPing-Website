@@ -10,15 +10,15 @@ function Page() {
     <Doc slug="sdk-rust">
       <InShort>
         <ul>
-          <li>Install the SDK from GitHub. It is not on a package site yet.</li>
+          <li>Install the SDK from GitHub. It is not on crates.io yet.</li>
           <li>Save two values: your OpenPing address and your token.</li>
           <li>The code parts below go in one file, one after the other.</li>
         </ul>
       </InShort>
       <Section title="Install">
         <p>You need: A current stable Rust, and OpenSSL’s development files on Linux.</p>
-        <pre><code>{`cargo add openping --git https://github.com/openping-in/OpenPing-SDK
-cargo add tokio --features macros,rt-multi-thread
+        <pre><code>{`cargo add openping --git https://github.com/openping-in/OpenPing-SDK --tag v0.1.1
+cargo add tokio --features macros,rt-multi-thread,time
 cargo add serde_json
 cargo add reqwest@0.13 --no-default-features`}</code></pre>
       </Section>
@@ -155,6 +155,146 @@ async fn send_message(config: &Configuration) -> Result<(String, String)> {
 }`}</code></pre>
         <p><code>can_reply</code> is true for 24 hours after the person’s last message. After that, send a template.</p>
       </Section>
+      <Section title="Send a picture or file">
+        <p>First upload the file, then send it. This works only while <code>can_reply</code> is true.</p>
+        <pre><code>{`async fn send_file(config: &Configuration, chat_id: &str, path: &str, caption: &str) -> Result<()> {
+    let asset = inbox_api::upload(config, "image", path.into()).await?;
+    let body = SendBody {
+        r#type: Some(openping::models::send_body::Type::Image),
+        asset_id: Some(Some(text(&asset["id"]))),
+        text: Some(caption.into()),
+        ..Default::default()
+    };
+    inbox_api::send(config, chat_id, body).await?;
+    Ok(())
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`send_file(&config, &chat_id, "receipt.png", "Your receipt").await?;`}</code></pre>
+        <p>The kind is <code>image</code>, <code>video</code>, <code>audio</code>, <code>document</code> or <code>sticker</code>. Audio and stickers have no caption. For a PDF, use the kind <code>document</code> in both places. See <D to="api-fields" hash="files">the types and sizes</D>.</p>
+      </Section>
+      <Section title="Save files people send you">
+        <p>A message with a file has <code>media</code>. When its state is <code>READY</code>, you can get the file.</p>
+        <pre><code>{`async fn save_files(config: &Configuration, chat_id: &str) -> Result<()> {
+    let thread = inbox_api::messages(config, chat_id, None, None).await?;
+    for message in thread["messages"].as_array().into_iter().flatten() {
+        let media = &message["media"];
+        if media["state"] == "READY" {
+            let id = text(&media["id"]);
+            let file = inbox_api::download(config, &id).await?;
+            std::fs::write(&id, file.bytes().await?)?;
+        }
+    }
+    Ok(())
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`save_files(&config, &chat_id).await?;`}</code></pre>
+        <Callout kind="warn"><code>media</code> also has a <code>filename</code>. The other person chose it, so do not use it as a path on your server. The code here uses the id.</Callout>
+      </Section>
+      <Section title="Import a contact file">
+        <p>Use a <code>.csv</code> or <code>.xlsx</code> file with a <code>name</code> and a <code>phone</code> column. OpenPing reads it in the background, so wait until it is done.</p>
+        <pre><code>{`async fn import_contacts(config: &Configuration, path: &str) -> Result<String> {
+    let made = contacts_api::create_upload(config, "people.csv", path.into(), None).await?;
+    let id = text(&made["upload"]["id"]);
+    loop {
+        let upload = &contacts_api::get_upload(config, &id).await?["upload"];
+        match text(&upload["status"]).as_str() {
+            "IMPORTING" => tokio::time::sleep(std::time::Duration::from_secs(1)).await,
+            "DONE" => return Ok(id),
+            other => return Err(format!("The import ended as {other}").into()),
+        }
+    }
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`let people_file = import_contacts(&config, "people.csv").await?;`}</code></pre>
+        <p>Other column names? See <D to="integrate" hash="import-a-big-list">Import a big list</D>.</p>
+      </Section>
+      <Section title="Plan, pause or stop a campaign">
+        <p>This one goes to the people from the file, one day from now. A column such as <code>city</code> works in a template too: write <code>contact.city</code>.</p>
+        <pre><code>{`async fn plan_campaign(config: &Configuration, upload_id: String, at: &str, key: &str) -> Result<String> {
+    let mut body = BroadcastCreate::new("New year offer".into(), find_template(config, "order_shipped").await?);
+    body.upload_id = Some(Some(upload_id));
+    body.variables = Some(HashMap::from([("body".into(), json!({ "1": "contact.name", "2": "1042" }))]));
+    body.scheduled_at = Some(Some(at.parse()?));
+
+    let headers = HashMap::from([("Idempotency-Key".to_owned(), key.to_owned())]);
+    let once = Configuration {
+        client: reqwest::Client::builder().default_headers((&headers).try_into()?).build()?,
+        ..config.clone()
+    };
+    let made = broadcasts_api::create_broadcast(&once, body).await?;
+    Ok(text(&made["broadcast"]["id"]))
+}
+
+async fn stop_campaign(config: &Configuration, id: &str) -> Result<()> {
+    broadcasts_api::pause_broadcast(config, id).await?;
+    broadcasts_api::cancel_broadcast(config, id).await?;
+    Ok(())
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`let planned = plan_campaign(&config, people_file, "2027-01-01T09:00:00+05:30", "new-year-2027").await?;`}</code></pre>
+        <p><code>pause_broadcast</code> stops it for now, and <code>retry_broadcast</code> continues it. <code>cancel_broadcast</code> stops it for good.</p>
+        <Callout kind="warn">If you pause a planned campaign and then continue it, it starts right away. It does not wait for its time.</Callout>
+      </Section>
+      <Section title="Save a report as a file">
+        <p>The CSV has one line for each person, with the result and the reason if it failed.</p>
+        <pre><code>{`async fn save_report(config: &Configuration, id: &str) -> Result<()> {
+    std::fs::write("report.csv", broadcasts_api::export_broadcast(config, id).await?)?;
+    Ok(())
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`save_report(&config, &id).await?;`}</code></pre>
+      </Section>
+      <Section title="Make a template">
+        <p>Meta must approve it before you can send it. That can take some minutes or a day.</p>
+        <pre><code>{`use openping::apis::templates_api;
+use openping::models::{BodyComponent, ButtonsInner, TemplateCreate, UrlButton, template_create::Category};
+
+async fn make_template(config: &Configuration) -> Result<String> {
+    let mut body = BodyComponent::new("Hi {{1}}, your order {{2}} is ready.".into());
+    body.examples = Some(vec!["Priya".into(), "1042".into()]);
+    let mut button = UrlButton::new("See order".into(), "https://example.com/orders/{{1}}".into());
+    button.example = Some(Some("https://example.com/orders/1042".into()));
+
+    let mut template = TemplateCreate::new("order_ready".into(), Category::Utility);
+    template.body = Some(Some(Box::new(body)));
+    template.buttons = Some(vec![ButtonsInner::Url(Box::new(button))]);
+    let made = templates_api::create_template(config, template).await?;
+    Ok(text(&made["template"]["status"])) // PENDING until Meta decides
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`let status = make_template(&config).await?;`}</code></pre>
+        <p>Give one example for each blank. Read the state again later with <code>list_templates</code>. If Meta says no, the reason is in <code>rejected_reason</code>. See <D to="api-fields" hash="templates">all the fields</D>.</p>
+      </Section>
+      <Section title="Stop messages to a person">
+        <p>Use this when someone turns off messages in your app. Campaigns then skip them, and <code>send</code> gives the error 409.</p>
+        <pre><code>{`async fn stop_messages(config: &Configuration, number: &str) -> Result<()> {
+    let found = contacts_api::list_contacts(config, None, None, Some(number), None, None).await?;
+    if let Some(person) = found["contacts"].get(0) {
+        contacts_api::opt_out_contact(config, &text(&person["id"])).await?;
+    }
+    Ok(()) // opt_in_contact allows messages again
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`stop_messages(&config, "1234000001").await?;`}</code></pre>
+        <p>If they answer STOP in WhatsApp, OpenPing does this by itself. See <D to="opt-outs">Opt-outs</D>.</p>
+      </Section>
+      <Section title="Get all your contacts">
+        <p>A list gives at most 200 rows at a time. Ask again until you have them all.</p>
+        <pre><code>{`async fn all_contacts(config: &Configuration) -> Result<Vec<Value>> {
+    let mut all = Vec::new();
+    loop {
+        let page = contacts_api::list_contacts(config, Some(200), Some(all.len() as i32), None, None, Some("asc")).await?;
+        let rows = page["contacts"].as_array().cloned().unwrap_or_default();
+        let done = rows.is_empty();
+        all.extend(rows);
+        if done || all.len() as i64 >= page["total"].as_i64().unwrap_or(0) {
+            return Ok(all);
+        }
+    }
+}`}</code></pre>
+        <p>Call it from <code>main</code>:</p>
+        <pre><code>{`let everyone = all_contacts(&config).await?;`}</code></pre>
+      </Section>
       <Section title="Handle errors">
         <pre><code>{`async fn say_hello(config: &Configuration, chat_id: &str) {
     let hello = SendBody { text: Some("Hello".into()), ..Default::default() };
@@ -175,7 +315,7 @@ async fn send_message(config: &Configuration) -> Result<(String, String)> {
             <tr><td>Answer</td><td>A <code>serde_json::Value</code>: <code>answer["total"]</code></td></tr>
           </tbody>
         </table>
-        <p>See <D to="api-reference">every method</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/rust" target="_blank" rel="noreferrer">Rust source code</a>.</p>
+        <p>See <D to="api-reference">every method</D>, <D to="api-fields">every field</D>, or the <a href="https://github.com/openping-in/OpenPing-SDK/tree/main/rust" target="_blank" rel="noreferrer">Rust source code</a>.</p>
       </Section>
     </Doc>
   )
