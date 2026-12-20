@@ -71,7 +71,20 @@ export const DOCS: { group: string; icon: IconName; pages: DocPage[] }[] = [
     icon: "settings",
     pages: [
       { slug: "settings", nav: "Settings", title: "Settings", text: "Your profile, your password, your business details and your connection." },
-      { slug: "api", nav: "API", title: "Use OpenPing from your own code", text: "Make a token and call the OpenPing API." },
+    ],
+  },
+  {
+    group: "Developers",
+    icon: "code",
+    pages: [
+      { slug: "api", nav: "API and SDKs", title: "Use OpenPing from your own code", text: "Make a token, save two values, and pick your language." },
+      { slug: "integrate", nav: "Add it to your app", title: "Add OpenPing to your app", text: "How your app and OpenPing work together, what to save, and what you cannot do yet." },
+      { slug: "sdk-python", nav: "Python", title: "Python SDK", text: "Install it, send a message, run a campaign and answer chats from Python." },
+      { slug: "sdk-typescript", nav: "TypeScript", title: "TypeScript and JavaScript SDK", text: "Install it, send a message, run a campaign and answer chats from Node.js." },
+      { slug: "sdk-go", nav: "Go", title: "Go SDK", text: "Install it, send a message, run a campaign and answer chats from Go." },
+      { slug: "sdk-php", nav: "PHP", title: "PHP SDK", text: "Install it, send a message, run a campaign and answer chats from PHP." },
+      { slug: "sdk-rust", nav: "Rust", title: "Rust SDK", text: "Install it, send a message, run a campaign and answer chats from Rust." },
+      { slug: "api-reference", nav: "Every method", title: "API reference", text: "Every method in the SDKs, with its path, the states and the errors." },
     ],
   },
   {

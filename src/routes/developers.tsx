@@ -141,7 +141,7 @@ const FEATURES: { icon: IconName; title: string; text: string; doc: string }[] =
   { icon: "flow", title: "Automation", text: "Build keyword flows with buttons, questions, media and templates.", doc: "automation" },
   { icon: "templates", title: "Templates", text: "Write templates, send them to Meta and keep their status in sync.", doc: "templates" },
   { icon: "contacts", title: "Contacts", text: "Import big lists, remove doubles and respect STOP replies.", doc: "contacts" },
-  { icon: "code", title: "API", text: "Use access tokens to work with contacts, campaigns and chats from your code.", doc: "api" },
+  { icon: "code", title: "API and SDKs", text: "Work with contacts, campaigns and chats from Python, TypeScript, Go, PHP or Rust.", doc: "api" },
 ]
 
 const STACK = ["Python", "FastAPI", "PostgreSQL", "RabbitMQ", "ClickHouse", "Redis", "Temporal", "React", "TypeScript", "Tailwind CSS"]

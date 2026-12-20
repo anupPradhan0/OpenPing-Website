@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { Callout, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
+import { Callout, D, Doc, InShort, Section, Shot, Step, Steps } from "@/components/docs"
 import { docHead } from "@/lib/docs"
 
 export const Route = createFileRoute("/docs/api")({ ssr: true, head: () => docHead("api"), component: Page })
@@ -11,11 +11,12 @@ function Page() {
       <InShort>
         <ul>
           <li>This page is for developers. You do not need it to use OpenPing.</li>
-          <li>Make a token, put it in a header, and call the API.</li>
-          <li>Keep the token secret. It can do everything you can do.</li>
+          <li>Make a token, save it with your OpenPing address, and call OpenPing from your server.</li>
+          <li>There are SDKs for Python, TypeScript, Go, PHP and Rust.</li>
         </ul>
       </InShort>
       <Section title="Make a token">
+        <p>First <D to="connect-whatsapp">connect WhatsApp</D>. Then make the token:</p>
         <Steps>
           <Step title="Open Settings and click Personal access tokens">
             <Shot name="tok-open" />
@@ -24,41 +25,65 @@ function Page() {
             <Shot name="tok-form" />
           </Step>
           <Step title="Copy the token">
-            <p>OpenPing shows it only once.</p>
+            <p>It starts with <code>op_pat_</code>. OpenPing shows it only once.</p>
           </Step>
         </Steps>
-        <Callout kind="warn">Keep it on your server, never in a web page or an app. If someone else sees it, click <strong>Revoke</strong>.</Callout>
+        <Callout kind="warn">The token can do almost everything you can do, also send messages and disconnect your number. Keep it on your server, never in a web page or a phone app. If someone else sees it, click <strong>Revoke</strong>.</Callout>
+        <ul>
+          <li>A token cannot change your password, your profile or other tokens.</li>
+          <li>When you change your password, all your tokens stop.</li>
+          <li>When a token expires, calls get the error 401. Make a new one before that day.</li>
+          <li>In the Enterprise Edition, the token has the same <D to="team">permissions</D> as the person who made it. Super admins cannot use tokens.</li>
+        </ul>
       </Section>
-      <Section title="Make a request">
-        <p>Use your own OpenPing address, and keep <code>/api</code> in it.</p>
-        <h3>List your contacts</h3>
-        <pre><code>{`curl "https://your-openping-address/api/contacts?limit=10" \\
-  -H "Authorization: Bearer op_pat_..."`}</code></pre>
-        <h3>Add a contact</h3>
-        <pre><code>{`curl -X POST "https://your-openping-address/api/contacts" \\
-  -H "Authorization: Bearer op_pat_..." \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "name": "Priya",
-    "phone": { "country_code": "91", "number": "1234000001" }
-  }'`}</code></pre>
-      </Section>
-      <Section title="What you can call">
+      <Section title="Your address">
+        <p>It is the address where you open OpenPing, with <code>/api</code> after it.</p>
         <table>
-          <thead><tr><th>Path</th><th>What it is for</th></tr></thead>
+          <thead><tr><th>You open OpenPing at</th><th>Your address</th></tr></thead>
           <tbody>
-            <tr><td><code>/contacts</code></td><td>List and add contacts, opt them out or in</td></tr>
-            <tr><td><code>/contacts/uploads</code></td><td>Import contact files</td></tr>
-            <tr><td><code>/templates</code></td><td>List, create, change, delete and sync templates</td></tr>
-            <tr><td><code>/broadcasts</code></td><td>Create campaigns, test, pause, resume, cancel, and get reports</td></tr>
-            <tr><td><code>/inbox</code></td><td>Read chats and answer</td></tr>
-            <tr><td><code>/flows</code></td><td>Manage automations</td></tr>
+            <tr><td><code>app.openping.in</code></td><td><code>https://app.openping.in/api</code></td></tr>
+            <tr><td>Your reseller’s or your own domain</td><td><code>https://that-domain/api</code></td></tr>
+            <tr><td><D to="self-host">Your own computer</D></td><td><code>http://localhost:8000</code>, without <code>/api</code></td></tr>
           </tbody>
         </table>
-        <p>The API calls a campaign a <strong>broadcast</strong>. Every path and field is in <a href="https://github.com/openping-in/OpenPing-SDK/blob/main/openapi.json" target="_blank" rel="noreferrer">openapi.json</a>. You can open it in Postman.</p>
       </Section>
-      <Section title="Ready-made libraries">
-        <p>There are libraries for Python, TypeScript, Go, PHP and Rust in <a href="https://github.com/openping-in/OpenPing-SDK" target="_blank" rel="noreferrer">OpenPing-SDK</a>. They are not on PyPI or npm yet, so use them from GitHub.</p>
+      <Section title="What to save">
+        <p>Your app needs only these two values. Save them in a <code>.env</code> file, or in the secret settings of your host.</p>
+        <pre><code>{`OPENPING_URL=https://app.openping.in/api
+OPENPING_TOKEN=op_pat_your_token`}</code></pre>
+        <ul>
+          <li>Add <code>.env</code> to <code>.gitignore</code>, so it never goes to GitHub.</li>
+          <li>You do not need a Meta token, a phone number ID or an app secret. OpenPing has them.</li>
+          <li>The SDKs do not read these names by themselves. The examples show how to pass them in.</li>
+        </ul>
+      </Section>
+      <Section title="Test the token">
+        <p>You need no SDK for this. In a terminal:</p>
+        <pre><code>{`set -a; . ./.env; set +a
+
+curl "$OPENPING_URL/auth/me" \\
+  -H "Authorization: Bearer $OPENPING_TOKEN"`}</code></pre>
+        <Callout kind="done">You see your own name and email. If you see <code>Invalid or expired API token</code>, copy the token again.</Callout>
+      </Section>
+      <Section title="Pick your language">
+        <table>
+          <thead><tr><th>Language</th><th>You need</th><th>Guide</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Python</strong></td><td>Python 3.11</td><td><D to="sdk-python">Python SDK</D></td></tr>
+            <tr><td><strong>TypeScript, JavaScript</strong></td><td>Node.js 22.18</td><td><D to="sdk-typescript">TypeScript SDK</D></td></tr>
+            <tr><td><strong>Go</strong></td><td>Go 1.23</td><td><D to="sdk-go">Go SDK</D></td></tr>
+            <tr><td><strong>PHP</strong></td><td>PHP 8.1</td><td><D to="sdk-php">PHP SDK</D></td></tr>
+            <tr><td><strong>Rust</strong></td><td>Current stable</td><td><D to="sdk-rust">Rust SDK</D></td></tr>
+          </tbody>
+        </table>
+        <p>All five have the same methods. Only <D to="integrate" hash="what-you-cannot-do-yet">sending files</D> does not work in Go and Rust yet. They are version 0.1.0 and install from <a href="https://github.com/openping-in/OpenPing-SDK" target="_blank" rel="noreferrer">GitHub</a>. They are not on PyPI, npm, Packagist or crates.io yet.</p>
+        <p>Another language? Call the API yourself, as in the test above. <a href="https://github.com/openping-in/OpenPing-SDK/blob/main/openapi.json" target="_blank" rel="noreferrer">openapi.json</a> has every path and field, and opens in Postman.</p>
+      </Section>
+      <Section title="Next">
+        <ul>
+          <li><D to="integrate">Add OpenPing to your app</D>: what to build, and what you cannot do yet.</li>
+          <li><D to="api-reference">API reference</D>: every method, state and error.</li>
+        </ul>
       </Section>
     </Doc>
   )
