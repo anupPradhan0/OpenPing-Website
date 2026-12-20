@@ -16,6 +16,8 @@ import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsApiRouteImport } from './routes/docs/api'
+import { Route as DocsApiFieldsRouteImport } from './routes/docs/api-fields'
+import { Route as DocsApiReferenceRouteImport } from './routes/docs/api-reference'
 import { Route as DocsAutomationRouteImport } from './routes/docs/automation'
 import { Route as DocsAutomationRepliesRouteImport } from './routes/docs/automation-replies'
 import { Route as DocsAutomationStepsRouteImport } from './routes/docs/automation-steps'
@@ -32,11 +34,17 @@ import { Route as DocsFirstCampaignRouteImport } from './routes/docs/first-campa
 import { Route as DocsFixAProblemRouteImport } from './routes/docs/fix-a-problem'
 import { Route as DocsImportContactsRouteImport } from './routes/docs/import-contacts'
 import { Route as DocsInboxRouteImport } from './routes/docs/inbox'
+import { Route as DocsIntegrateRouteImport } from './routes/docs/integrate'
 import { Route as DocsOptOutsRouteImport } from './routes/docs/opt-outs'
 import { Route as DocsOverviewRouteImport } from './routes/docs/overview'
 import { Route as DocsPipelinesRouteImport } from './routes/docs/pipelines'
 import { Route as DocsResellersRouteImport } from './routes/docs/resellers'
 import { Route as DocsRetargetRouteImport } from './routes/docs/retarget'
+import { Route as DocsSdkGoRouteImport } from './routes/docs/sdk-go'
+import { Route as DocsSdkPhpRouteImport } from './routes/docs/sdk-php'
+import { Route as DocsSdkPythonRouteImport } from './routes/docs/sdk-python'
+import { Route as DocsSdkRustRouteImport } from './routes/docs/sdk-rust'
+import { Route as DocsSdkTypescriptRouteImport } from './routes/docs/sdk-typescript'
 import { Route as DocsSelfHostRouteImport } from './routes/docs/self-host'
 import { Route as DocsSendACampaignRouteImport } from './routes/docs/send-a-campaign'
 import { Route as DocsSendingLimitsRouteImport } from './routes/docs/sending-limits'
@@ -81,6 +89,16 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
 const DocsApiRoute = DocsApiRouteImport.update({
   id: '/api',
   path: '/api',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiFieldsRoute = DocsApiFieldsRouteImport.update({
+  id: '/api-fields',
+  path: '/api-fields',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiReferenceRoute = DocsApiReferenceRouteImport.update({
+  id: '/api-reference',
+  path: '/api-reference',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsAutomationRoute = DocsAutomationRouteImport.update({
@@ -163,6 +181,11 @@ const DocsInboxRoute = DocsInboxRouteImport.update({
   path: '/inbox',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsIntegrateRoute = DocsIntegrateRouteImport.update({
+  id: '/integrate',
+  path: '/integrate',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsOptOutsRoute = DocsOptOutsRouteImport.update({
   id: '/opt-outs',
   path: '/opt-outs',
@@ -186,6 +209,31 @@ const DocsResellersRoute = DocsResellersRouteImport.update({
 const DocsRetargetRoute = DocsRetargetRouteImport.update({
   id: '/retarget',
   path: '/retarget',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSdkGoRoute = DocsSdkGoRouteImport.update({
+  id: '/sdk-go',
+  path: '/sdk-go',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSdkPhpRoute = DocsSdkPhpRouteImport.update({
+  id: '/sdk-php',
+  path: '/sdk-php',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSdkPythonRoute = DocsSdkPythonRouteImport.update({
+  id: '/sdk-python',
+  path: '/sdk-python',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSdkRustRoute = DocsSdkRustRouteImport.update({
+  id: '/sdk-rust',
+  path: '/sdk-rust',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSdkTypescriptRoute = DocsSdkTypescriptRouteImport.update({
+  id: '/sdk-typescript',
+  path: '/sdk-typescript',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsSelfHostRoute = DocsSelfHostRouteImport.update({
@@ -246,6 +294,8 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/api': typeof DocsApiRoute
+  '/docs/api-fields': typeof DocsApiFieldsRoute
+  '/docs/api-reference': typeof DocsApiReferenceRoute
   '/docs/automation': typeof DocsAutomationRoute
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
@@ -262,11 +312,17 @@ export interface FileRoutesByFullPath {
   '/docs/fix-a-problem': typeof DocsFixAProblemRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
+  '/docs/integrate': typeof DocsIntegrateRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/resellers': typeof DocsResellersRoute
   '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/sdk-go': typeof DocsSdkGoRoute
+  '/docs/sdk-php': typeof DocsSdkPhpRoute
+  '/docs/sdk-python': typeof DocsSdkPythonRoute
+  '/docs/sdk-rust': typeof DocsSdkRustRoute
+  '/docs/sdk-typescript': typeof DocsSdkTypescriptRoute
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -285,6 +341,8 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/api': typeof DocsApiRoute
+  '/docs/api-fields': typeof DocsApiFieldsRoute
+  '/docs/api-reference': typeof DocsApiReferenceRoute
   '/docs/automation': typeof DocsAutomationRoute
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
@@ -301,11 +359,17 @@ export interface FileRoutesByTo {
   '/docs/fix-a-problem': typeof DocsFixAProblemRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
+  '/docs/integrate': typeof DocsIntegrateRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/resellers': typeof DocsResellersRoute
   '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/sdk-go': typeof DocsSdkGoRoute
+  '/docs/sdk-php': typeof DocsSdkPhpRoute
+  '/docs/sdk-python': typeof DocsSdkPythonRoute
+  '/docs/sdk-rust': typeof DocsSdkRustRoute
+  '/docs/sdk-typescript': typeof DocsSdkTypescriptRoute
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -326,6 +390,8 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/roadmap': typeof RoadmapRoute
   '/docs/api': typeof DocsApiRoute
+  '/docs/api-fields': typeof DocsApiFieldsRoute
+  '/docs/api-reference': typeof DocsApiReferenceRoute
   '/docs/automation': typeof DocsAutomationRoute
   '/docs/automation-replies': typeof DocsAutomationRepliesRoute
   '/docs/automation-steps': typeof DocsAutomationStepsRoute
@@ -342,11 +408,17 @@ export interface FileRoutesById {
   '/docs/fix-a-problem': typeof DocsFixAProblemRoute
   '/docs/import-contacts': typeof DocsImportContactsRoute
   '/docs/inbox': typeof DocsInboxRoute
+  '/docs/integrate': typeof DocsIntegrateRoute
   '/docs/opt-outs': typeof DocsOptOutsRoute
   '/docs/overview': typeof DocsOverviewRoute
   '/docs/pipelines': typeof DocsPipelinesRoute
   '/docs/resellers': typeof DocsResellersRoute
   '/docs/retarget': typeof DocsRetargetRoute
+  '/docs/sdk-go': typeof DocsSdkGoRoute
+  '/docs/sdk-php': typeof DocsSdkPhpRoute
+  '/docs/sdk-python': typeof DocsSdkPythonRoute
+  '/docs/sdk-rust': typeof DocsSdkRustRoute
+  '/docs/sdk-typescript': typeof DocsSdkTypescriptRoute
   '/docs/self-host': typeof DocsSelfHostRoute
   '/docs/send-a-campaign': typeof DocsSendACampaignRoute
   '/docs/sending-limits': typeof DocsSendingLimitsRoute
@@ -368,6 +440,8 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/api'
+    | '/docs/api-fields'
+    | '/docs/api-reference'
     | '/docs/automation'
     | '/docs/automation-replies'
     | '/docs/automation-steps'
@@ -384,11 +458,17 @@ export interface FileRouteTypes {
     | '/docs/fix-a-problem'
     | '/docs/import-contacts'
     | '/docs/inbox'
+    | '/docs/integrate'
     | '/docs/opt-outs'
     | '/docs/overview'
     | '/docs/pipelines'
     | '/docs/resellers'
     | '/docs/retarget'
+    | '/docs/sdk-go'
+    | '/docs/sdk-php'
+    | '/docs/sdk-python'
+    | '/docs/sdk-rust'
+    | '/docs/sdk-typescript'
     | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -407,6 +487,8 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/api'
+    | '/docs/api-fields'
+    | '/docs/api-reference'
     | '/docs/automation'
     | '/docs/automation-replies'
     | '/docs/automation-steps'
@@ -423,11 +505,17 @@ export interface FileRouteTypes {
     | '/docs/fix-a-problem'
     | '/docs/import-contacts'
     | '/docs/inbox'
+    | '/docs/integrate'
     | '/docs/opt-outs'
     | '/docs/overview'
     | '/docs/pipelines'
     | '/docs/resellers'
     | '/docs/retarget'
+    | '/docs/sdk-go'
+    | '/docs/sdk-php'
+    | '/docs/sdk-python'
+    | '/docs/sdk-rust'
+    | '/docs/sdk-typescript'
     | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -447,6 +535,8 @@ export interface FileRouteTypes {
     | '/features'
     | '/roadmap'
     | '/docs/api'
+    | '/docs/api-fields'
+    | '/docs/api-reference'
     | '/docs/automation'
     | '/docs/automation-replies'
     | '/docs/automation-steps'
@@ -463,11 +553,17 @@ export interface FileRouteTypes {
     | '/docs/fix-a-problem'
     | '/docs/import-contacts'
     | '/docs/inbox'
+    | '/docs/integrate'
     | '/docs/opt-outs'
     | '/docs/overview'
     | '/docs/pipelines'
     | '/docs/resellers'
     | '/docs/retarget'
+    | '/docs/sdk-go'
+    | '/docs/sdk-php'
+    | '/docs/sdk-python'
+    | '/docs/sdk-rust'
+    | '/docs/sdk-typescript'
     | '/docs/self-host'
     | '/docs/send-a-campaign'
     | '/docs/sending-limits'
@@ -538,6 +634,20 @@ declare module '@tanstack/react-router' {
       path: '/api'
       fullPath: '/docs/api'
       preLoaderRoute: typeof DocsApiRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api-fields': {
+      id: '/docs/api-fields'
+      path: '/api-fields'
+      fullPath: '/docs/api-fields'
+      preLoaderRoute: typeof DocsApiFieldsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api-reference': {
+      id: '/docs/api-reference'
+      path: '/api-reference'
+      fullPath: '/docs/api-reference'
+      preLoaderRoute: typeof DocsApiReferenceRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/automation': {
@@ -652,6 +762,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsInboxRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/integrate': {
+      id: '/docs/integrate'
+      path: '/integrate'
+      fullPath: '/docs/integrate'
+      preLoaderRoute: typeof DocsIntegrateRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/opt-outs': {
       id: '/docs/opt-outs'
       path: '/opt-outs'
@@ -685,6 +802,41 @@ declare module '@tanstack/react-router' {
       path: '/retarget'
       fullPath: '/docs/retarget'
       preLoaderRoute: typeof DocsRetargetRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/sdk-go': {
+      id: '/docs/sdk-go'
+      path: '/sdk-go'
+      fullPath: '/docs/sdk-go'
+      preLoaderRoute: typeof DocsSdkGoRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/sdk-php': {
+      id: '/docs/sdk-php'
+      path: '/sdk-php'
+      fullPath: '/docs/sdk-php'
+      preLoaderRoute: typeof DocsSdkPhpRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/sdk-python': {
+      id: '/docs/sdk-python'
+      path: '/sdk-python'
+      fullPath: '/docs/sdk-python'
+      preLoaderRoute: typeof DocsSdkPythonRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/sdk-rust': {
+      id: '/docs/sdk-rust'
+      path: '/sdk-rust'
+      fullPath: '/docs/sdk-rust'
+      preLoaderRoute: typeof DocsSdkRustRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/sdk-typescript': {
+      id: '/docs/sdk-typescript'
+      path: '/sdk-typescript'
+      fullPath: '/docs/sdk-typescript'
+      preLoaderRoute: typeof DocsSdkTypescriptRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/self-host': {
@@ -762,6 +914,8 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteChildren {
   DocsApiRoute: typeof DocsApiRoute
+  DocsApiFieldsRoute: typeof DocsApiFieldsRoute
+  DocsApiReferenceRoute: typeof DocsApiReferenceRoute
   DocsAutomationRoute: typeof DocsAutomationRoute
   DocsAutomationRepliesRoute: typeof DocsAutomationRepliesRoute
   DocsAutomationStepsRoute: typeof DocsAutomationStepsRoute
@@ -778,11 +932,17 @@ interface DocsRouteChildren {
   DocsFixAProblemRoute: typeof DocsFixAProblemRoute
   DocsImportContactsRoute: typeof DocsImportContactsRoute
   DocsInboxRoute: typeof DocsInboxRoute
+  DocsIntegrateRoute: typeof DocsIntegrateRoute
   DocsOptOutsRoute: typeof DocsOptOutsRoute
   DocsOverviewRoute: typeof DocsOverviewRoute
   DocsPipelinesRoute: typeof DocsPipelinesRoute
   DocsResellersRoute: typeof DocsResellersRoute
   DocsRetargetRoute: typeof DocsRetargetRoute
+  DocsSdkGoRoute: typeof DocsSdkGoRoute
+  DocsSdkPhpRoute: typeof DocsSdkPhpRoute
+  DocsSdkPythonRoute: typeof DocsSdkPythonRoute
+  DocsSdkRustRoute: typeof DocsSdkRustRoute
+  DocsSdkTypescriptRoute: typeof DocsSdkTypescriptRoute
   DocsSelfHostRoute: typeof DocsSelfHostRoute
   DocsSendACampaignRoute: typeof DocsSendACampaignRoute
   DocsSendingLimitsRoute: typeof DocsSendingLimitsRoute
@@ -798,6 +958,8 @@ interface DocsRouteChildren {
 
 const DocsRouteChildren: DocsRouteChildren = {
   DocsApiRoute: DocsApiRoute,
+  DocsApiFieldsRoute: DocsApiFieldsRoute,
+  DocsApiReferenceRoute: DocsApiReferenceRoute,
   DocsAutomationRoute: DocsAutomationRoute,
   DocsAutomationRepliesRoute: DocsAutomationRepliesRoute,
   DocsAutomationStepsRoute: DocsAutomationStepsRoute,
@@ -814,11 +976,17 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsFixAProblemRoute: DocsFixAProblemRoute,
   DocsImportContactsRoute: DocsImportContactsRoute,
   DocsInboxRoute: DocsInboxRoute,
+  DocsIntegrateRoute: DocsIntegrateRoute,
   DocsOptOutsRoute: DocsOptOutsRoute,
   DocsOverviewRoute: DocsOverviewRoute,
   DocsPipelinesRoute: DocsPipelinesRoute,
   DocsResellersRoute: DocsResellersRoute,
   DocsRetargetRoute: DocsRetargetRoute,
+  DocsSdkGoRoute: DocsSdkGoRoute,
+  DocsSdkPhpRoute: DocsSdkPhpRoute,
+  DocsSdkPythonRoute: DocsSdkPythonRoute,
+  DocsSdkRustRoute: DocsSdkRustRoute,
+  DocsSdkTypescriptRoute: DocsSdkTypescriptRoute,
   DocsSelfHostRoute: DocsSelfHostRoute,
   DocsSendACampaignRoute: DocsSendACampaignRoute,
   DocsSendingLimitsRoute: DocsSendingLimitsRoute,
