@@ -84,6 +84,7 @@ export const DOCS: { group: string; icon: IconName; pages: DocPage[] }[] = [
       { slug: "sdk-go", nav: "Go", title: "Go SDK", text: "Install it, send a message, run a campaign and answer chats from Go." },
       { slug: "sdk-php", nav: "PHP", title: "PHP SDK", text: "Install it, send a message, run a campaign and answer chats from PHP." },
       { slug: "sdk-rust", nav: "Rust", title: "Rust SDK", text: "Install it, send a message, run a campaign and answer chats from Rust." },
+      { slug: "api-fields", nav: "Every field", title: "API fields", text: "What to send, what you get back, and the limits for files and lists." },
       { slug: "api-reference", nav: "Every method", title: "API reference", text: "Every method in the SDKs, with its path, the states and the errors." },
     ],
   },
