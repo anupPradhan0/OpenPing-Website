@@ -193,7 +193,7 @@ function Developers() {
           </div>
         </div>
         <figure className="m-0 flex min-w-0 flex-col justify-center gap-3 rounded-[24px] border border-[var(--op-line)] bg-[var(--op-card)] p-4 sm:p-5 lg:col-span-5">
-          <img src="/docs/campaigns-list.webp" alt="The OpenPing Campaigns page with totals, statuses and delivery results" width={1600} height={1000} className="h-auto w-full rounded-2xl border border-[var(--op-line)]" />
+          <img src="/campaigns-page.webp" alt="The OpenPing Campaigns page with totals, statuses and delivery results" width={1600} height={1000} className="h-auto w-full rounded-2xl border border-[var(--op-line)]" />
           <figcaption className="text-[13px] text-[var(--op-muted)]">WhatsApp campaigns in OpenPing. Every person has a delivery result.</figcaption>
         </figure>
       </section>
