@@ -19,4 +19,4 @@ OpenPing has a free open-source edition (Apache 2.0): https://github.com/openpin
 - [Features](https://openping.in/features): campaigns, inbox, contacts and templates
 - [Open source](https://openping.in/developers): run the free, self-hosted edition with Docker, and how it compares with AiSensy, Wati, Interakt, Gallabox and DoubleTick
 - [What’s available](https://openping.in/roadmap): WhatsApp, workspace and reseller tools
-- [Documentation](https://openping.in/docs): step-by-step guides for every page of the app
+- [Documentation](https://docs.openping.in): step-by-step guides for every page of the app
