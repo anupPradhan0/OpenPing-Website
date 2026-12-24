@@ -1,9 +1,8 @@
-import { Link, createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 
-import { docPath } from "@/components/docs"
 import { SiteLayout, siteOutline, sitePrimary } from "@/components/site"
 import { Glyph, ICON, type IconName } from "@/components/site-cards"
-import { REPO_URL, SITE_URL, seo } from "@/lib/seo"
+import { DOCS_URL, REPO_URL, SITE_URL, seo } from "@/lib/seo"
 
 const TITLE = "Open-source AiSensy and Wati alternative | OpenPing"
 const DESCRIPTION =
@@ -217,7 +216,7 @@ function Developers() {
           <div className={`${card} min-w-0`}>
             <h3 className="m-0 text-[17px] font-semibold">What to do next</h3>
             <p className="m-0 mt-2 text-[14px] leading-relaxed text-[var(--op-ink-3)]">
-              <Link to={docPath("connect-whatsapp")} className={textLink}>Connect your WhatsApp number</Link>. Meta can send replies and delivery updates only to a public https address, so use a tunnel or a server for that part.
+              <a href={`${DOCS_URL}/connect-whatsapp`} className={textLink}>Connect your WhatsApp number</a>. Meta can send replies and delivery updates only to a public https address, so use a tunnel or a server for that part.
             </p>
             <p className="m-0 mt-3 text-[14px] leading-relaxed text-[var(--op-ink-3)]">
               To answer chats from the Inbox, set <code className="font-mono text-[13px]">INBOX_REPLIES_ENABLED=true</code> in <code className="font-mono text-[13px]">api/.env</code> and run <code className="font-mono text-[13px]">docker compose up -d</code>.
@@ -233,7 +232,7 @@ function Developers() {
           </div>
         </div>
         <p className="m-0 mt-4 text-[14px] leading-relaxed text-[var(--op-muted)]">
-          This setup is for trying and developing. Before you put it on the internet, change the example passwords and add https. More in the <Link to={docPath("self-host")} className={textLink}>install guide</Link>.
+          This setup is for trying and developing. Before you put it on the internet, change the example passwords and add https. More in the <a href={`${DOCS_URL}/self-host`} className={textLink}>install guide</a>.
         </p>
       </section>
 
@@ -267,14 +266,14 @@ function Developers() {
 
       <section className="rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10">
         <h2 className={h2}>What you get for free</h2>
-        <p className={lead}>All of this is in the open-source repository. See <Link to={docPath("editions")} className={textLink}>what the Enterprise Edition adds</Link>.</p>
+        <p className={lead}>All of this is in the open-source repository. See <a href={`${DOCS_URL}/editions`} className={textLink}>what the Enterprise Edition adds</a>.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
-            <Link key={f.title} to={docPath(f.doc)} className={`${card} flex flex-col gap-3 text-[var(--op-ink)] no-underline hover:border-[var(--op-line-3)]`}>
+            <a key={f.title} href={`${DOCS_URL}/${f.doc}`} className={`${card} flex flex-col gap-3 text-[var(--op-ink)] no-underline hover:border-[var(--op-line-3)]`}>
               <Glyph d={ICON[f.icon]} size={38} />
               <h3 className="m-0 text-[17px] font-semibold">{f.title}</h3>
               <p className="m-0 text-[14px] leading-relaxed text-[var(--op-muted)]">{f.text}</p>
-            </Link>
+            </a>
           ))}
         </div>
         <h3 className="m-0 mt-8 text-[15px] font-semibold">Built with</h3>
