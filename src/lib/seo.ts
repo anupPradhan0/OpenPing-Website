@@ -1,7 +1,7 @@
 // Head tags for the public pages. Site-wide defaults (image, site name, card type) live in __root.tsx.
 
 export const SITE_URL = "https://openping.in"
-// The documentation is its own Mintlify site: https://github.com/openping-in/OpenPing--Documentation
+// The documentation is its own Mintlify site: https://github.com/openping-in/OpenPing-Documentation
 export const DOCS_URL = "https://docs.openping.in"
 export const REPO_URL = "https://github.com/openping-in/OpenPing"
 // The app is deployed separately; set VITE_APP_URL at build time. `?.`: vite.config.ts imports this file too.
