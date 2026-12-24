@@ -3,10 +3,9 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
-import { docPages } from "./src/lib/docs"
 import { SITE_URL } from "./src/lib/seo"
 
-const PAGES = ["/", "/features", "/developers", "/roadmap", "/docs", ...docPages().map((p) => `/docs/${p.slug}`)]
+const PAGES = ["/", "/features", "/developers", "/roadmap"]
 
 export default defineConfig({
   server: { port: 3005 },
