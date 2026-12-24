@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import { seo } from "@/lib/seo"
+import { DOCS_URL, seo } from "@/lib/seo"
 import { SiteLayout, sitePrimary } from "@/components/site"
 import { CampaignsCard, ContactsCard, Glyph, ICON, InboxCard, TemplatesCard, type IconName } from "@/components/site-cards"
 
@@ -253,7 +253,7 @@ function Features() {
               Send campaigns, follow conversations, manage contacts and submit message templates for Meta approval.
             </p>
           </div>
-          <Link to="/docs/connect-whatsapp" className={`${sitePrimary} w-full sm:w-fit`}>Connect WhatsApp</Link>
+          <a href={`${DOCS_URL}/connect-whatsapp`} className={`${sitePrimary} w-full sm:w-fit`}>Connect WhatsApp</a>
         </div>
         <nav aria-label="Jump to a feature" className="grid grid-cols-2 gap-3 lg:col-span-6">
           {AREAS.map((a, i) => <JumpTile key={a.id} area={a} i={i} />)}

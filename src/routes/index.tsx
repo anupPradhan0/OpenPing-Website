@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 
 import { CampaignsCard, ContactsCard, DeliveryCard, InboxCard, WorkspaceCard, StepsCard, TemplatesCard } from "@/components/site-cards"
-import { LOGIN_URL, SITE_URL, seo } from "@/lib/seo"
+import { DOCS_URL, LOGIN_URL, SITE_URL, seo } from "@/lib/seo"
 import { SiteLayout, sitePrimary } from "@/components/site"
 
 export const Route = createFileRoute("/")({
@@ -100,12 +100,12 @@ function Home() {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link to="/docs/connect-whatsapp" className={sitePrimary}>
+            <a href={`${DOCS_URL}/connect-whatsapp`} className={sitePrimary}>
               <span className="-ml-3 flex size-8 items-center justify-center rounded-full bg-white/18">
                 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--op-card)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </span>
               Connect WhatsApp
-            </Link>
+            </a>
             <a href={LOGIN_URL} className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-[var(--op-rust)] px-6 text-[15px] font-semibold text-[var(--op-rust)] no-underline hover:bg-[var(--op-peach-2)]">
               Sign in
             </a>

@@ -1,4 +1,7 @@
 {
   "outputDirectory": "dist/client",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/docs/:path*", "destination": "https://docs.openping.in/:path*", "permanent": true }
+  ]
 }

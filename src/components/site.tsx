@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router"
 
 import { Logo } from "@/components/logo"
-import { LOGIN_URL, REPO_URL } from "@/lib/seo"
+import { DOCS_URL, LOGIN_URL, REPO_URL } from "@/lib/seo"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 // Public site chrome (home, features, developers, roadmap) in the dashboard's warm style.
@@ -10,7 +10,6 @@ const NAV = [
   { to: "/features", label: "Features" },
   { to: "/developers", label: "Open source" },
   { to: "/roadmap", label: "What’s available" },
-  { to: "/docs", label: "Docs" },
 ] as const
 
 export const sitePrimary =
@@ -32,15 +31,16 @@ function SiteHeader() {
             {n.label}
           </Link>
         ))}
+        <a href={DOCS_URL} className={link}>Docs</a>
       </nav>
       <div className="flex items-center gap-2">
         <ThemeToggle />
         <a href={LOGIN_URL} className="hidden rounded-full px-4 py-2 text-[15px] font-semibold text-[var(--op-ink)] no-underline hover:bg-[var(--op-card)] sm:block">
           Sign in
         </a>
-        <Link to="/docs/connect-whatsapp" className="hidden min-h-10 items-center rounded-full bg-[#C2410C] px-4 text-sm font-semibold whitespace-nowrap text-white no-underline min-[440px]:inline-flex">
+        <a href={`${DOCS_URL}/connect-whatsapp`} className="hidden min-h-10 items-center rounded-full bg-[#C2410C] px-4 text-sm font-semibold whitespace-nowrap text-white no-underline min-[440px]:inline-flex">
           Connect WhatsApp
-        </Link>
+        </a>
         {/* Native disclosure for the phone menu; no JS state needed. */}
         <details className="relative md:hidden">
           <summary aria-label="Menu" className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-[var(--op-card)] [&::-webkit-details-marker]:hidden">
@@ -52,6 +52,9 @@ function SiteHeader() {
                 {n.label}
               </Link>
             ))}
+            <a href={DOCS_URL} className="rounded-xl px-3 py-2.5 text-[15px] text-[var(--op-ink)] no-underline hover:bg-[var(--op-panel)]">
+              Docs
+            </a>
             <a href={LOGIN_URL} className="rounded-xl px-3 py-2.5 text-[15px] font-semibold text-[var(--op-ink)] no-underline hover:bg-[var(--op-panel)]">
               Sign in
             </a>
@@ -82,9 +85,9 @@ function SiteFooter() {
         </div>
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-[var(--op-muted)]">Get started</span>
-          <Link to="/docs" className="text-[var(--op-ink)] no-underline hover:underline">Documentation</Link>
+          <a href={DOCS_URL} className="text-[var(--op-ink)] no-underline hover:underline">Documentation</a>
           <Link to="/developers" className="text-[var(--op-ink)] no-underline hover:underline">Run it yourself</Link>
-          <Link to="/docs/connect-whatsapp" className="text-[var(--op-ink)] no-underline hover:underline">Connect WhatsApp</Link>
+          <a href={`${DOCS_URL}/connect-whatsapp`} className="text-[var(--op-ink)] no-underline hover:underline">Connect WhatsApp</a>
           <a href={REPO_URL} target="_blank" rel="noreferrer" className="text-[var(--op-ink)] no-underline hover:underline">GitHub</a>
           <a href={LOGIN_URL} className="text-[var(--op-ink)] no-underline hover:underline">Sign in</a>
         </div>
