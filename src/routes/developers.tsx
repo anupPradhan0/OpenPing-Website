@@ -218,9 +218,6 @@ function Developers() {
             <p className="m-0 mt-2 text-[14px] leading-relaxed text-[var(--op-ink-3)]">
               <a href={`${DOCS_URL}/connect-whatsapp`} className={textLink}>Connect your WhatsApp number</a>. Meta can send replies and delivery updates only to a public https address, so use a tunnel or a server for that part.
             </p>
-            <p className="m-0 mt-3 text-[14px] leading-relaxed text-[var(--op-ink-3)]">
-              To answer chats from the Inbox, set <code className="font-mono text-[13px]">INBOX_REPLIES_ENABLED=true</code> in <code className="font-mono text-[13px]">api/.env</code> and run <code className="font-mono text-[13px]">docker compose up -d</code>.
-            </p>
           </div>
           <div className={`${card} min-w-0`}>
             <h3 className="m-0 text-[17px] font-semibold">Addresses on your computer</h3>
