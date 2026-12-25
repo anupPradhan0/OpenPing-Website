@@ -16,4 +16,4 @@ PostHog analytics are off by default. To turn them on, set `VITE_POSTHOG_PROJECT
 
 ## Documentation
 
-The guides are a separate Mintlify site: [OpenPing--Documentation](https://github.com/openping-in/OpenPing--Documentation), live at `docs.openping.in`. `vercel.json` redirects old `/docs/...` links there. The app and the SDKs still use those links, so keep the redirect.
+The guides are a separate Mintlify site: [OpenPing-Documentation](https://github.com/openping-in/OpenPing-Documentation), live at `docs.openping.in`. `vercel.json` redirects old `/docs/...` links there. The app and the SDKs still use those links, so keep the redirect.
